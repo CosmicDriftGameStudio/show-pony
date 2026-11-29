@@ -12,8 +12,8 @@
 // RUNTIME: seeds/ is copied into the Docker image WITHOUT src/ and WITHOUT
 // @cosmicdrift/* in node_modules — only type-only framework imports + inline QNs.
 
-import type { SeedMigration } from "@cosmicdrift/kumiko-framework/es-ops";
 import type { TenantId } from "@cosmicdrift/kumiko-framework/engine";
+import type { SeedMigration } from "@cosmicdrift/kumiko-framework/es-ops";
 import {
   ACME_TENANT_ID,
   DEMO_TENANT_ID,
@@ -29,7 +29,9 @@ const BRANDING_DESCRIPTION = "branding:config:description";
 const BRANDING_ACCENT_COLOR = "branding:config:accent-color";
 
 function seedWarn(label: string, err: unknown): void {
-  console.warn(`show-pony seed: ${label} skipped — ${err instanceof Error ? err.message : String(err)}`);
+  console.warn(
+    `show-pony seed: ${label} skipped — ${err instanceof Error ? err.message : String(err)}`,
+  );
 }
 
 async function seedInviteBranding(

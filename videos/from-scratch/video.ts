@@ -18,6 +18,7 @@ import type { Locator, Page } from "@playwright/test";
 import { SQL } from "bun";
 import { z } from "zod";
 import { seedDemoHostTenant } from "../../e2e/seeds/demo-host";
+import { showPonyTranslations } from "../../src/features/show-pony/i18n/keys";
 import { rsvpTable } from "../../src/features/show-pony/schema/rsvp";
 import { TIER_MAX_EVENTS, TIER_MAX_GUESTS } from "../../src/marketing/pricing";
 import { CARD_BACKGROUND_GRADIENT, introCard, outroCard } from "../_cards";
@@ -458,7 +459,9 @@ function mailCardHtml(mail: CapturedMail): string {
 
 async function fillGuestForm(page: Page, ctx: VideoSceneContext): Promise<void> {
   await ctx.tools.type(page.getByRole("textbox", { name: "Name" }), GUEST_NAME);
-  await ctx.tools.click(page.getByRole("button", { name: "I'm in" }));
+  await ctx.tools.click(
+    page.getByRole("button", { name: showPonyTranslations["showpony:public.rsvp.status.yes"].en }),
+  );
   const plusN = page.locator("#rsvp-plus-n");
   await plusN.fill("1");
   await ctx.tools.type(page.getByRole("textbox", { name: /Email/i }), GUEST_EMAIL);
@@ -838,8 +841,16 @@ export default defineVideo({
         await expect(page.getByRole("heading", { name: /Rooftop Launch/i })).toBeVisible();
         await ctx.tools.hold(800);
         await fillGuestForm(page, ctx);
-        await ctx.tools.click(page.getByRole("button", { name: "Send RSVP" }));
-        await expect(page.getByText(/Thanks, Ava Chen/)).toBeVisible();
+        await ctx.tools.click(
+          page.getByRole("button", {
+            name: showPonyTranslations["showpony:public.rsvp.submit"].en,
+          }),
+        );
+        await expect(
+          page.getByText(
+            showPonyTranslations["showpony:public.rsvp.thanks"].en.replace("{name}", GUEST_NAME),
+          ),
+        ).toBeVisible();
         await ctx.tools.hold(1500);
       },
     },
@@ -1023,9 +1034,19 @@ export default defineVideo({
         await page.goto(guestUrl(ctx));
         await expect(page.getByRole("heading", { name: /Rooftop Launch/i })).toBeVisible();
         await ctx.tools.type(page.getByRole("textbox", { name: "Name" }), "Sam Taylor");
-        await ctx.tools.click(page.getByRole("button", { name: "I'm in" }));
-        await ctx.tools.click(page.getByRole("button", { name: "Send RSVP" }));
-        const refusal = page.getByText("The guest list is full.");
+        await ctx.tools.click(
+          page.getByRole("button", {
+            name: showPonyTranslations["showpony:public.rsvp.status.yes"].en,
+          }),
+        );
+        await ctx.tools.click(
+          page.getByRole("button", {
+            name: showPonyTranslations["showpony:public.rsvp.submit"].en,
+          }),
+        );
+        const refusal = page.getByText(
+          showPonyTranslations["showpony:errors.guestLimitReached"].en,
+        );
         await expect(refusal).toBeVisible();
         await ctx.tools.focus(refusal);
         await ctx.tools.hold(1500);
