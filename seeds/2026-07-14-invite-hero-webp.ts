@@ -1,6 +1,7 @@
 // Patch existing demo DBs: swap seeded SVG hero URLs for WebP photography.
-import type { SeedMigration } from "@cosmicdrift/kumiko-framework/es-ops";
+
 import type { TenantId } from "@cosmicdrift/kumiko-framework/engine";
+import type { SeedMigration } from "@cosmicdrift/kumiko-framework/es-ops";
 import { ACME_TENANT_ID, DEMO_TENANT_ID } from "./_demo-event-db";
 
 const INVITE_HERO_IMAGE_URL = "showpony:config:invite-hero-image-url";
