@@ -3,6 +3,34 @@
 Kumiko upgrades of this app, written by `kumiko-upgrade --apply`. Newest first.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.427.0-next-20261130120112-0363ef6] - 2026-11-30
+
+### Changed
+
+- @cosmicdrift/kumiko-*: 0.425.1 → 0.427.0-next-20261130120112-0363ef6
+
+### Breaking
+
+- 0.427.0 · Image fields without accept take only jpg, jpeg, png, gif, webp, avif, heic and heif
+- 0.427.0 · Bulk form actions need a bounded ids field in the handler schema
+- 0.427.0 · no-raw-hooks also checks .ts files under web/ and public/
+- 0.427.0 · Managed workflows render the infra reusables at reusables-v3.0.0 and need the org secret GH_PACKAGES_READ_TOKEN
+- 0.426.0 · Sealed signature PDF belongs to its request
+- 0.426.0 · Action form facts render as a name-value list
+
+### Manual migrations
+
+- [not-applicable] 0.427.0:c5493186 · 0.427.0 · Image fields without accept take only jpg, jpeg, png, gif, webp, avif, heic and heif
+- [not-applicable] 0.427.0:cc5d1d0b · 0.427.0 · Bulk form actions need a bounded ids field in the handler schema
+- [not-applicable] 0.427.0:57fddf8d · 0.427.0 · no-raw-hooks also checks .ts files under web/ and public/
+- [not-applicable] 0.427.0:e5bfa825 · 0.427.0 · Managed workflows render the infra reusables at reusables-v3.0.0 and need the org secret GH_PACKAGES_READ_TOKEN
+- [not-applicable] 0.426.0:d1c34e20 · 0.426.0 · Sealed signature PDF belongs to its request
+- [not-applicable] 0.426.0:e275bb71 · 0.426.0 · Action form facts render as a name-value list
+
+### Codemods applied
+
+- 0.427.0 · scripts/codemod/security-baseline-stack.ts · Scaffolded apps mount crypto-shredding, rate-limiting and audit next to sessions
+
 ## [0.425.1] - 2026-11-20
 
 ### Changed
