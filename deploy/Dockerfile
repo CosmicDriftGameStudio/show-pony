@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1.28
+# syntax=docker/dockerfile:1.29
 # kumiko-managed
 #
 # Production-Image for show-pony.
@@ -12,7 +12,7 @@
 #
 # Build context: repository root (the full source tree is only used in the build stage).
 
-ARG BUN_VERSION=1.4.4
+ARG BUN_VERSION=1.4.5
 # Build identity — passed in by the CI workflow via --build-arg. Defaults
 # for local container builds.
 ARG BUILD_VERSION=dev
@@ -34,12 +34,13 @@ RUN bun run build
 # Runs on the build host (bun aborts under QEMU); --os/--cpu fetch the target's
 # native packages. `--frozen-lockfile` installs exactly the locked externals
 # from the bun.lock kumiko-build wrote and fails on drift instead of resolving
-# newer versions.
+# newer versions. `--ignore-scripts`: lifecycle scripts would build for the host
+# CPU, so only prebuilt optionalDependencies of the target reach the image.
 FROM --platform=$BUILDPLATFORM oven/bun:${BUN_VERSION}-alpine AS deps
 ARG TARGETARCH
 WORKDIR /app
 COPY --from=build /app/dist-server ./
-RUN bun install --production --frozen-lockfile --os=linux --cpu="$(case "$TARGETARCH" in amd64) echo x64 ;; arm64) echo arm64 ;; *) echo "unsupported TARGETARCH '$TARGETARCH'" >&2; exit 1 ;; esac)"
+RUN bun install --production --frozen-lockfile --os=linux --cpu="$(case "$TARGETARCH" in amd64) echo x64 ;; arm64) echo arm64 ;; *) echo "unsupported TARGETARCH '$TARGETARCH'" >&2; exit 1 ;; esac)" --ignore-scripts
 
 # ----- runtime: bun-alpine, knows only the bundle artefact ------------------
 FROM oven/bun:${BUN_VERSION}-alpine AS runtime
