@@ -72,9 +72,8 @@ async function submitGuest(eventId: string, name: string): Promise<string> {
   );
   expect(res.status).toBe(200);
   const rows = await selectMany(stack.db, rsvpTable, { eventId });
-  const row = rows.find((r) => r.id !== undefined);
-  expect(row).toBeDefined();
-  return String(row?.id);
+  expect(rows).toHaveLength(1);
+  return String(rows[0]?.id);
 }
 
 function slug(name: string): string {

@@ -12,7 +12,8 @@ import {
 export const RSVP_STATUSES = ["yes", "no", "maybe"] as const;
 export type RsvpStatus = (typeof RSVP_STATUSES)[number];
 
-export const RSVP_RETENTION_AFTER_EVENT = "12m";
+// "1y" is 365 days; "12m" would be 12 x 30 = 360.
+export const RSVP_RETENTION_AFTER_EVENT = "1y";
 
 // RSVP: arrives through the anonymous public write. name is required, email
 // optional (only for the confirmation mail). plusN = extra guests, status =
