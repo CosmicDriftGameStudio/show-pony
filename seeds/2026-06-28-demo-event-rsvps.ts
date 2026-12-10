@@ -62,29 +62,50 @@ const GUESTS = [
   { name: "Diego Santos", status: "no", plusN: 0 },
 ] as const;
 
+// systemQueryAs throws on failure: abort before any write, a thrown boot seed crash-loops the pod.
+async function findDemoEvents(ctx: Parameters<SeedMigration["run"]>[0]) {
+  try {
+    return {
+      existingRooftop: await findEventBySlug(ctx, DEMO_TENANT_ID, "rooftop-launch"),
+      warmup: await findEventBySlug(ctx, DEMO_TENANT_ID, "warmup-drinks"),
+      acme: await findEventBySlug(ctx, ACME_TENANT_ID, "acme-offsite"),
+    };
+  } catch (err) {
+    seedWarn("demo content (event lookup failed)", err);
+    return null;
+  }
+}
+
+async function grantDemoTenantTier(ctx: Parameters<SeedMigration["run"]>[0]): Promise<void> {
+  // Demo tenant shows 2 events (Rooftop + Warmup) — the free-tier default
+  // (no tier-assignment after a DB wipe, no billing sync) only allows 1
+  // (TIER_MAX_EVENTS.free, see pricing.ts). Without this grant the second
+  // event:create fails with `unprocessable: upgrade_required`.
+  // tenantIdOverride deliberately omitted: set-tenant-tier is system-scoped,
+  // its cross-tenant override mechanic only works with SYSTEM_TENANT_ID as
+  // the actor tenant (see set-tenant-tier.write.ts's own comment).
+  try {
+    await ctx.systemWriteAs(
+      "tier-engine:write:set-tenant-tier",
+      { tenantId: DEMO_TENANT_ID, tier: "starter" },
+      undefined,
+      ["SystemAdmin"],
+    );
+  } catch (err) {
+    seedWarn("demo tenant tier grant", err);
+  }
+}
+
 export default {
   description:
     "demo tenant content: Rooftop Launch Party + sample RSVPs (demo) + seeded event (acme)",
   run: async (ctx) => {
-    // Demo tenant shows 2 events (Rooftop + Warmup) — the free-tier default
-    // (no tier-assignment after a DB wipe, no billing sync) only allows 1
-    // (TIER_MAX_EVENTS.free, see pricing.ts). Without this grant the second
-    // event:create fails with `unprocessable: upgrade_required`.
-    // tenantIdOverride deliberately omitted: set-tenant-tier is system-scoped,
-    // its cross-tenant override mechanic only works with SYSTEM_TENANT_ID as
-    // the actor tenant (see set-tenant-tier.write.ts's own comment).
-    try {
-      await ctx.systemWriteAs(
-        "tier-engine:write:set-tenant-tier",
-        { tenantId: DEMO_TENANT_ID, tier: "starter" },
-        undefined,
-        ["SystemAdmin"],
-      );
-    } catch (err) {
-      seedWarn("demo tenant tier grant", err);
-    }
+    const found = await findDemoEvents(ctx);
+    if (!found) return;
+    const { existingRooftop, warmup, acme } = found;
 
-    const existingRooftop = await findEventBySlug(ctx, DEMO_TENANT_ID, "rooftop-launch");
+    await grantDemoTenantTier(ctx);
+
     let freshRooftopId: string | undefined;
     if (existingRooftop) {
       try {
@@ -129,7 +150,6 @@ export default {
       freshRooftopId = createdId;
     }
 
-    const warmup = await findEventBySlug(ctx, DEMO_TENANT_ID, "warmup-drinks");
     if (!warmup) {
       try {
         await ctx.systemWriteAs(
@@ -170,7 +190,6 @@ export default {
       }
     }
 
-    const acme = await findEventBySlug(ctx, ACME_TENANT_ID, "acme-offsite");
     if (acme) {
       try {
         await ctx.systemWriteAs(

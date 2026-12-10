@@ -6,7 +6,11 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { createRegistry } from "@cosmicdrift/kumiko-framework/engine";
+import { composeFeatures } from "@cosmicdrift/kumiko-server-runtime/compose-features";
+import { EVENT_LIST_QN } from "../../seeds/_demo-event-db";
 import seed from "../../seeds/2026-06-28-demo-event-rsvps";
+import { buildAppFeatures, HAS_AUTH } from "../run-config";
 
 type SeedCtx = Parameters<typeof seed.run>[0];
 
@@ -52,9 +56,13 @@ describe("demo seed boot-safety", () => {
     expect(runtimeImports).toBeNull();
   });
 
-  test("inline event list QN matches the registered handler name (drift pin)", () => {
-    const source = readFileSync(join(import.meta.dirname, "../../seeds/_demo-event-db.ts"), "utf8");
-    expect(source).toContain('EVENT_LIST_QN = "showpony:query:event:list"');
+  test("seed helper's event list QN is a registered query handler in the real app registry", () => {
+    const registry = createRegistry(
+      composeFeatures(buildAppFeatures({ baseDomain: "show-pony.test" }), {
+        includeBundled: HAS_AUTH,
+      }),
+    );
+    expect([...registry.getAllQueryHandlers().keys()]).toContain(EVENT_LIST_QN);
   });
 
   test("DEMO_TENANT_ID / ACME_TENANT_ID literals match bin/demo-tenants.ts (drift pin)", async () => {
@@ -73,6 +81,22 @@ describe("demo seed boot-safety", () => {
     expect(source).toContain(`BRANDING_TITLE = "${BRANDING_QN.title}"`);
     expect(source).toContain(`BRANDING_DESCRIPTION = "${BRANDING_QN.description}"`);
     expect(source).toContain(`BRANDING_ACCENT_COLOR = "${BRANDING_QN.accentColor}"`);
+  });
+
+  test("a failing event lookup does NOT crash the seed and writes nothing", async () => {
+    const calls: string[] = [];
+    const ctx = {
+      systemQueryAs: async () => {
+        throw new Error("unknown query handler");
+      },
+      systemWriteAs: async (handler: string) => {
+        calls.push(handler);
+        return { isSuccess: true as const, data: { id: "evt" } };
+      },
+    } as unknown as SeedCtx;
+
+    await expect(seed.run(ctx)).resolves.toBeUndefined();
+    expect(calls).toEqual([]);
   });
 
   test("seed runs against a ctx that exposes no raw db runner", async () => {

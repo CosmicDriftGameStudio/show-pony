@@ -17,7 +17,7 @@ export function idOf(data: unknown): string | undefined {
   return typeof data.id === "string" ? data.id : undefined;
 }
 
-const EVENT_LIST_QN = "showpony:query:event:list";
+export const EVENT_LIST_QN = "showpony:query:event:list";
 
 function firstRowOf(result: unknown): unknown {
   if (typeof result !== "object" || result === null || !("rows" in result)) return undefined;

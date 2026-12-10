@@ -65,7 +65,7 @@ export const eventDetailHandler = defineEntityDetailHandler("event", eventEntity
     "Reads one event of the tenant by id with title, slug, start time, location, description and guest limit; open to every signed-in member of the tenant.",
 });
 
-export const RSVP_DELETE_HANDLER = "showpony:write:rsvp:delete";
+const RSVP_DELETE_HANDLER = "showpony:write:rsvp:delete";
 
 // RSVPs have no meaning without their event. Going through the rsvp delete handler (not the
 // executor) runs its postDelete hook, which crypto-shreds the guest's key in the same transaction.
