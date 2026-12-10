@@ -11,7 +11,7 @@ export const ACME_TENANT_ID = "00000000-0000-4000-8000-0000000000a2" as TenantId
 
 export type EventRow = { id: string; version: number };
 
-// Seeds ship without @cosmicdrift/* at runtime, so the shared type guards can't be imported here.
+// guard:dup-ok seeds ship without @cosmicdrift/* at runtime, so a shared type guard can't be imported here
 export function idOf(data: unknown): string | undefined {
   if (typeof data !== "object" || data === null || !("id" in data)) return undefined;
   return typeof data.id === "string" ? data.id : undefined;
