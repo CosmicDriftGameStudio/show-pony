@@ -3,6 +3,52 @@
 Kumiko upgrades of this app, written by `kumiko-upgrade --apply`. Newest first.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.428.0-next-20261210075254-b5f1311] - 2026-12-10
+
+### Changed
+
+- @cosmicdrift/kumiko-*: 0.427.0 → 0.428.0-next-20261210075254-b5f1311
+
+### Breaking
+
+- 0.428.0 · Export download tokens record their owner, and my-audit-log hides payloads of former tenants
+- 0.428.0 · auth-mfa needs the read_user_mfa_email table in every app
+- 0.428.0 · Subscriptions carry several positions with settable quantities
+- 0.428.0 · kumiko_events, kumiko_snapshots and kumiko_archived_streams refuse writes from application runners
+- 0.428.0 · Application code cannot call the raw append, archiveStream and transferAggregateStreams
+- 0.428.0 · Boot rejects personal embedded fields, unreasoned embedded text sub-fields, mistyped keepFor and renames of PII event fields
+- 0.428.0 · Text sub-fields of embedded fields need allowPlaintext with a reason
+- 0.428.0 · Transferable entities reject tenant-keyed personal fields
+- 0.428.0 · kumiko events prune defaults to a dry run
+- 0.428.0 · The kumiko_ table prefix is reserved for framework tables, and ctx.events.snapshot validates its input
+- 0.428.0 · Lint covers aliased imports of the raw event-store primitives, seed folders, and getUnscopedStreamMaxVersionForSeed
+- 0.428.0 · Boot rejects typeToConfirm, confirm, banner and layout options that had no effect
+- 0.428.0 · guard-raw-sql finds every spelling of .unsafe and asRawClient, and ignores comments properly
+- 0.428.0 · guard-direct-entity-writes sees aliased, namespaced and method-form helpers and scans .tsx
+- 0.428.0 · SQL migrations are checked for writes to the event store and for RLS weakening
+- 0.428.0 · pre-push refuses the push when the kumiko-guards binary cannot be resolved
+- 0.428.0 · The server bundle build fails for a runtime dependency without a version pin (since 0.427.0)
+
+### Manual migrations
+
+- [not-applicable] 0.428.0:eaaec152 · 0.428.0 · Export download tokens record their owner, and my-audit-log hides payloads of former tenants
+- [not-applicable] 0.428.0:27169801 · 0.428.0 · auth-mfa needs the read_user_mfa_email table in every app
+- [migrated] 0.428.0:577421f5 · 0.428.0 · Subscriptions carry several positions with settable quantities
+- [not-applicable] 0.428.0:753f32fd · 0.428.0 · kumiko_events, kumiko_snapshots and kumiko_archived_streams refuse writes from application runners
+- [not-applicable] 0.428.0:cbdd1d31 · 0.428.0 · Application code cannot call the raw append, archiveStream and transferAggregateStreams
+- [not-applicable] 0.428.0:bbc2a32b · 0.428.0 · Boot rejects personal embedded fields, unreasoned embedded text sub-fields, mistyped keepFor and renames of PII event fields
+- [not-applicable] 0.428.0:d131eea3 · 0.428.0 · Text sub-fields of embedded fields need allowPlaintext with a reason
+- [not-applicable] 0.428.0:786a817a · 0.428.0 · Transferable entities reject tenant-keyed personal fields
+- [not-applicable] 0.428.0:4cff8b33 · 0.428.0 · kumiko events prune defaults to a dry run
+- [not-applicable] 0.428.0:69d69850 · 0.428.0 · The kumiko_ table prefix is reserved for framework tables, and ctx.events.snapshot validates its input
+- [not-applicable] 0.428.0:3d64bce7 · 0.428.0 · Lint covers aliased imports of the raw event-store primitives, seed folders, and getUnscopedStreamMaxVersionForSeed
+- [not-applicable] 0.428.0:46e65a06 · 0.428.0 · Boot rejects typeToConfirm, confirm, banner and layout options that had no effect
+- [not-applicable] 0.428.0:ca20e0a2 · 0.428.0 · guard-raw-sql finds every spelling of .unsafe and asRawClient, and ignores comments properly
+- [not-applicable] 0.428.0:0ab6b1a8 · 0.428.0 · guard-direct-entity-writes sees aliased, namespaced and method-form helpers and scans .tsx
+- [not-applicable] 0.428.0:e7ff1767 · 0.428.0 · SQL migrations are checked for writes to the event store and for RLS weakening
+- [not-applicable] 0.428.0:1d6e802a · 0.428.0 · pre-push refuses the push when the kumiko-guards binary cannot be resolved
+- [not-applicable] 0.428.0:5563f49e · 0.428.0 · The server bundle build fails for a runtime dependency without a version pin (since 0.427.0)
+
 ## [0.427.0] - 2026-12-01
 
 ### Changed

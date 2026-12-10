@@ -12,11 +12,7 @@ type SeedCtx = Parameters<typeof seed.run>[0];
 
 const SEED_PATH = join(import.meta.dirname, "../../seeds/2026-06-28-demo-event-rsvps.ts");
 
-function emptyDb(): SeedCtx["db"] {
-  return {
-    unsafe: async () => [],
-  } as unknown as SeedCtx["db"];
-}
+const noEventsFound = async () => ({ rows: [], totalCount: 0 });
 
 // Guard scope: the runtime constraint (seeds/ ships without src/ and without
 // @cosmicdrift/* in node_modules) applies transitively — a banned import
@@ -56,21 +52,9 @@ describe("demo seed boot-safety", () => {
     expect(runtimeImports).toBeNull();
   });
 
-  test("_demo-event-db.ts's hardcoded table literal matches the real event table (drift pin)", async () => {
-    const { eventTable } = await import("../features/show-pony/schema/event");
+  test("inline event list QN matches the registered handler name (drift pin)", () => {
     const source = readFileSync(join(import.meta.dirname, "../../seeds/_demo-event-db.ts"), "utf8");
-    expect(source).toContain(`FROM ${eventTable.tableName}`);
-  });
-
-  test("findEventBySlug rejects quote/injection-shaped slug or tenantId instead of interpolating them", async () => {
-    const { findEventBySlug } = await import("../../seeds/_demo-event-db");
-    const raw = { unsafe: async () => [] };
-    await expect(findEventBySlug(raw, "tenant" as never, "x' OR '1'='1")).rejects.toThrow(
-      /unsafe slug value/,
-    );
-    await expect(findEventBySlug(raw, "' OR '1'='1" as never, "rooftop-launch")).rejects.toThrow(
-      /unsafe tenantId value/,
-    );
+    expect(source).toContain('EVENT_LIST_QN = "showpony:query:event:list"');
   });
 
   test("DEMO_TENANT_ID / ACME_TENANT_ID literals match bin/demo-tenants.ts (drift pin)", async () => {
@@ -91,11 +75,10 @@ describe("demo seed boot-safety", () => {
     expect(source).toContain(`BRANDING_ACCENT_COLOR = "${BRANDING_QN.accentColor}"`);
   });
 
-  test("ctx.db as the callable runner the prod boot passes (postgres.js transaction) is accepted", async () => {
+  test("seed runs against a ctx that exposes no raw db runner", async () => {
     const calls: string[] = [];
     const ctx = {
-      // The es-ops runner hands over its transaction handle: a tagged-template function carrying .unsafe.
-      db: Object.assign(async () => [], { unsafe: async () => [] }),
+      systemQueryAs: noEventsFound,
       systemWriteAs: async (handler: string) => {
         calls.push(handler);
         return { isSuccess: true as const, data: { id: "evt" } };
@@ -109,7 +92,7 @@ describe("demo seed boot-safety", () => {
   test("rsvp:submit failures do NOT crash the seed — best-effort guests", async () => {
     const calls: string[] = [];
     const ctx = {
-      db: emptyDb(),
+      systemQueryAs: noEventsFound,
       systemWriteAs: async (handler: string) => {
         calls.push(handler);
         if (handler === "showpony:write:rsvp:submit") {
@@ -127,21 +110,10 @@ describe("demo seed boot-safety", () => {
   test("patches rooftop description and submits no RSVPs when slug already exists (idempotent retry)", async () => {
     const calls: string[] = [];
     const ctx = {
-      db: {
-        unsafe: async (sql: string) => {
-          const slug = /slug = '([^']+)'/.exec(sql)?.[1];
-          const tenantId = /tenant_id = '([^']+)'/.exec(sql)?.[1];
-          if (slug === "rooftop-launch") {
-            return [{ id: "existing-rooftop", version: 1 }];
-          }
-          if (slug === "warmup-drinks") {
-            return [{ id: "existing-warmup", version: 1 }];
-          }
-          if (slug === "acme-offsite" && tenantId) {
-            return [{ id: "existing-acme", version: 1 }];
-          }
-          return [];
-        },
+      systemQueryAs: async (_handler: string, payload: { filter: { value: string } }) => {
+        const slug = payload.filter.value;
+        const known = ["rooftop-launch", "warmup-drinks", "acme-offsite"];
+        return { rows: known.includes(slug) ? [{ id: `existing-${slug}`, version: 1 }] : [] };
       },
       systemWriteAs: async (handler: string) => {
         calls.push(handler);
@@ -158,14 +130,10 @@ describe("demo seed boot-safety", () => {
   test("event:update and branding failures do NOT crash — best-effort patch", async () => {
     const calls: string[] = [];
     const ctx = {
-      db: {
-        unsafe: async (sql: string) => {
-          const slug = /slug = '([^']+)'/.exec(sql)?.[1];
-          if (slug === "rooftop-launch") return [{ id: "existing-rooftop", version: 1 }];
-          if (slug === "warmup-drinks") return [{ id: "existing-warmup", version: 1 }];
-          if (slug === "acme-offsite") return [{ id: "existing-acme", version: 1 }];
-          return [];
-        },
+      systemQueryAs: async (_handler: string, payload: { filter: { value: string } }) => {
+        const slug = payload.filter.value;
+        const known = ["rooftop-launch", "warmup-drinks", "acme-offsite"];
+        return { rows: known.includes(slug) ? [{ id: `existing-${slug}`, version: 1 }] : [] };
       },
       systemWriteAs: async (handler: string) => {
         calls.push(handler);
@@ -190,7 +158,7 @@ describe("demo seed boot-safety", () => {
 
   test("a Rooftop event:create failure DOES crash the seed — Rooftop is critical", async () => {
     const ctx = {
-      db: emptyDb(),
+      systemQueryAs: noEventsFound,
       systemWriteAs: async (handler: string, payload: unknown) => {
         if (
           handler === "showpony:write:event:create" &&
@@ -208,7 +176,7 @@ describe("demo seed boot-safety", () => {
   test("a Winter Warmup event:create failure does NOT crash — best-effort", async () => {
     const calls: string[] = [];
     const ctx = {
-      db: emptyDb(),
+      systemQueryAs: noEventsFound,
       systemWriteAs: async (handler: string, payload: unknown) => {
         calls.push(handler);
         if (
@@ -229,7 +197,7 @@ describe("demo seed boot-safety", () => {
   test("event:create payload never includes an id (regression pin for the duplicate-events incident)", async () => {
     const payloads: Array<{ handler: string; payload: unknown }> = [];
     const ctx = {
-      db: emptyDb(),
+      systemQueryAs: noEventsFound,
       systemWriteAs: async (handler: string, payload: unknown) => {
         payloads.push({ handler, payload });
         return { isSuccess: true as const, data: { id: "evt" } };
@@ -249,7 +217,7 @@ describe("demo seed boot-safety", () => {
     const payloads: Array<{ handler: string; payload: unknown }> = [];
     const ctx = {
       // findEventBySlug always misses — simulates read-model lag right after create.
-      db: emptyDb(),
+      systemQueryAs: noEventsFound,
       systemWriteAs: async (handler: string, payload: unknown) => {
         payloads.push({ handler, payload });
         if (handler === "showpony:write:event:create") {

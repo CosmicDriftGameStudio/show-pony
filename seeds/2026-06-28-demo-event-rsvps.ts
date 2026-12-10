@@ -14,13 +14,7 @@
 
 import type { TenantId } from "@cosmicdrift/kumiko-framework/engine";
 import type { SeedMigration } from "@cosmicdrift/kumiko-framework/es-ops";
-import {
-  ACME_TENANT_ID,
-  DEMO_TENANT_ID,
-  findEventBySlug,
-  idOf,
-  toRawSqlRunner,
-} from "./_demo-event-db";
+import { ACME_TENANT_ID, DEMO_TENANT_ID, findEventBySlug, idOf } from "./_demo-event-db";
 
 const INVITE_HERO_IMAGE_URL = "showpony:config:invite-hero-image-url";
 const INVITE_HERO_STYLE = "showpony:config:invite-hero-style";
@@ -72,8 +66,6 @@ export default {
   description:
     "demo tenant content: Rooftop Launch Party + sample RSVPs (demo) + seeded event (acme)",
   run: async (ctx) => {
-    const raw = toRawSqlRunner(ctx.db);
-
     // Demo tenant shows 2 events (Rooftop + Warmup) — the free-tier default
     // (no tier-assignment after a DB wipe, no billing sync) only allows 1
     // (TIER_MAX_EVENTS.free, see pricing.ts). Without this grant the second
@@ -92,7 +84,7 @@ export default {
       seedWarn("demo tenant tier grant", err);
     }
 
-    const existingRooftop = await findEventBySlug(raw, DEMO_TENANT_ID, "rooftop-launch");
+    const existingRooftop = await findEventBySlug(ctx, DEMO_TENANT_ID, "rooftop-launch");
     let freshRooftopId: string | undefined;
     if (existingRooftop) {
       try {
@@ -137,7 +129,7 @@ export default {
       freshRooftopId = createdId;
     }
 
-    const warmup = await findEventBySlug(raw, DEMO_TENANT_ID, "warmup-drinks");
+    const warmup = await findEventBySlug(ctx, DEMO_TENANT_ID, "warmup-drinks");
     if (!warmup) {
       try {
         await ctx.systemWriteAs(
@@ -178,7 +170,7 @@ export default {
       }
     }
 
-    const acme = await findEventBySlug(raw, ACME_TENANT_ID, "acme-offsite");
+    const acme = await findEventBySlug(ctx, ACME_TENANT_ID, "acme-offsite");
     if (acme) {
       try {
         await ctx.systemWriteAs(

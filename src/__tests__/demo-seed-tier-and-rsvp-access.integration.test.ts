@@ -16,7 +16,7 @@ import { setupAppTestStack } from "@cosmicdrift/kumiko-dev-server/testing";
 import { createTenantDb } from "@cosmicdrift/kumiko-framework/db";
 import { createSeedMigrationContext } from "@cosmicdrift/kumiko-framework/es-ops";
 import { type TestStack, unsafePushTables } from "@cosmicdrift/kumiko-testing/stack";
-import { DEMO_TENANT_ID } from "../../seeds/_demo-event-db";
+import { DEMO_TENANT_ID, findEventBySlug } from "../../seeds/_demo-event-db";
 import { resolveTierCaps, tierAssignmentTable } from "../features/show-pony/tier-resolver";
 import { buildAppFeatures, resolveBaseDomainFromEnv } from "../run-config";
 
@@ -121,5 +121,22 @@ describe("demo seed fix: set-tenant-tier grant + rsvp:submit extraRoles", () => 
       ["anonymous"],
     );
     expect(rsvp.isSuccess).toBe(true);
+  });
+
+  test("findEventBySlug reads id and version through the event list query", async () => {
+    const ctx = createSeedMigrationContext({ dispatcher: stack.dispatcher, dbRunner: stack.db });
+    const created = await ctx.systemWriteAs(
+      "showpony:write:event:create",
+      eventPayload("find-by-slug-target"),
+      DEMO_TENANT_ID,
+      ["Admin"],
+    );
+    if (!created.isSuccess) throw new Error(`event:create failed: ${created.error?.code}`);
+    const createdId = (created.data as { id: string }).id;
+
+    const found = await findEventBySlug(ctx, DEMO_TENANT_ID, "find-by-slug-target");
+    expect(found?.id).toBe(createdId);
+    expect(found?.version).toBeGreaterThan(0);
+    expect(await findEventBySlug(ctx, DEMO_TENANT_ID, "no-such-slug")).toBeNull();
   });
 });
