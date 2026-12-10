@@ -19,6 +19,7 @@ import {
   createConfigFeature,
   createConfigResolver,
 } from "@cosmicdrift/kumiko-bundled-features/config";
+import { createCryptoShreddingFeature } from "@cosmicdrift/kumiko-bundled-features/crypto-shredding";
 import {
   createDeliveryFeature,
   createDeliveryTestContext,
@@ -75,6 +76,7 @@ beforeEach(async () => {
       ...composeRendererStack(),
       createDeliveryFeature(),
       createChannelEmailFeature({ transport: emailTransport, resolveEmail: async () => null }),
+      createCryptoShreddingFeature(),
       showPonyFeature,
     ],
     {

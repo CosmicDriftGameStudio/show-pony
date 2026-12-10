@@ -11,7 +11,7 @@ import {
 import { reraiseAsKumikoError } from "@cosmicdrift/kumiko-framework/errors";
 import { withStockCap } from "../cap-guard";
 import { eventEntity, eventTable } from "../schema/event";
-import { rsvpExecutor, rsvpTable } from "../schema/rsvp";
+import { rsvpTable } from "../schema/rsvp";
 
 // Events carry no guest PII (description is explicitly personal: false), so
 // the risk here is destruction, not confidentiality — any tenant member
@@ -65,11 +65,14 @@ export const eventDetailHandler = defineEntityDetailHandler("event", eventEntity
     "Reads one event of the tenant by id with title, slug, start time, location, description and guest limit; open to every signed-in member of the tenant.",
 });
 
-// RSVPs have no meaning without their event; deleting them in the event's delete transaction leaves no orphaned guests.
+const RSVP_DELETE_HANDLER = "showpony:write:rsvp:delete";
+
+// RSVPs have no meaning without their event. Going through the rsvp delete handler (not the
+// executor) runs its postDelete hook, which crypto-shreds the guest's key in the same transaction.
 export async function deleteEventRsvps(payload: DeleteContext, ctx: HandlerContext): Promise<void> {
   const rsvps = await ctx.db.selectMany<{ id: string }>(rsvpTable, { eventId: payload.id });
   for (const rsvp of rsvps) {
-    const result = await rsvpExecutor.delete({ id: rsvp.id }, ctx.user, ctx.db);
+    const result = await ctx.dispatch.write(RSVP_DELETE_HANDLER, { id: rsvp.id });
     if (!result.isSuccess) throw reraiseAsKumikoError(result.error);
   }
 }

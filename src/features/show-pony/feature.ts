@@ -1,5 +1,7 @@
 // show-pony — event + RSVP feature (server registration only).
 
+import { subjectForgetAfterDeleteHook } from "@cosmicdrift/kumiko-bundled-features/crypto-shredding";
+import { configuredPiiSubjectKms } from "@cosmicdrift/kumiko-framework/crypto";
 import {
   access,
   defineEntityDeleteHandler,
@@ -38,7 +40,16 @@ const rsvpAdminAccess = { access: { roles: access.admin } } as const;
 export { eventEntity, rsvpEntity, rsvpTable } from "./schema";
 
 export const showPonyFeature = defineFeature("showpony", (r) => {
-  r.requires({ features: ["config", "branding", "managed-pages", "delivery", "channel-email"] });
+  r.requires({
+    features: [
+      "config",
+      "branding",
+      "managed-pages",
+      "delivery",
+      "channel-email",
+      "crypto-shredding",
+    ],
+  });
 
   r.config({ keys: INVITE_BRANDING_KEYS });
 
@@ -84,6 +95,13 @@ export const showPonyFeature = defineFeature("showpony", (r) => {
       ...rsvpAdminAccess,
       description:
         "Deletes one guest reply of the tenant by id, for example spam or a duplicate; Admin only, because the row carries guest personal data.",
+    }),
+  );
+  r.hook(
+    subjectForgetAfterDeleteHook({
+      target: "rsvp:delete",
+      subjectsOf: (rsvpId) => (configuredPiiSubjectKms() ? [{ kind: "user", userId: rsvpId }] : []),
+      reason: "guest reply deleted: crypto-shred the guest's name, email and note",
     }),
   );
 

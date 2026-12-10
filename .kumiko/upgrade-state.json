@@ -1,6 +1,6 @@
 {
-  "version": "0.427.0",
-  "appliedAt": "2026-11-30T23:06:13.69212Z",
+  "version": "0.428.0-next-20261210075254-b5f1311",
+  "appliedAt": "2026-12-10T08:19:54.229396Z",
   "codemods": [
     {
       "version": "0.372.0",
@@ -3629,6 +3629,142 @@
       "resolution": "not-applicable",
       "reason": "biome clean on the new rule (no raw useEffect in web/public .ts); no signature requests and no actionForm facts in the app (grep: only a webhook signature test)",
       "resolvedAt": "2026-11-30T12:27:31.436038Z"
+    },
+    {
+      "id": "0.428.0:eaaec152",
+      "version": "0.428.0",
+      "title": "Export download tokens record their owner, and my-audit-log hides payloads of former tenants",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"read_export_download_tokens\", \"my-audit-log\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-10T08:19:51.793905Z"
+    },
+    {
+      "id": "0.428.0:27169801",
+      "version": "0.428.0",
+      "title": "auth-mfa needs the read_user_mfa_email table in every app",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"createAuthMfaFeature\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-10T08:19:51.793905Z"
+    },
+    {
+      "id": "0.428.0:d131eea3",
+      "version": "0.428.0",
+      "title": "Text sub-fields of embedded fields need allowPlaintext with a reason",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"embedded fields with text sub-fields\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-10T08:19:51.793905Z"
+    },
+    {
+      "id": "0.428.0:786a817a",
+      "version": "0.428.0",
+      "title": "Transferable entities reject tenant-keyed personal fields",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"transferable entities with tenant-keyed personal fields\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-10T08:19:51.793905Z"
+    },
+    {
+      "id": "0.428.0:4cff8b33",
+      "version": "0.428.0",
+      "title": "kumiko events prune defaults to a dry run",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"kumiko events prune\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-10T08:19:51.793905Z"
+    },
+    {
+      "id": "0.428.0:69d69850",
+      "version": "0.428.0",
+      "title": "The kumiko_ table prefix is reserved for framework tables, and ctx.events.snapshot validates its input",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"defineUnmanagedTable\", \"r.storeTable\", \"ctx.events.snapshot\", \"unsafeProjectionUpsert\", \"transferAggregateStreams\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-10T08:19:51.793905Z"
+    },
+    {
+      "id": "0.428.0:3d64bce7",
+      "version": "0.428.0",
+      "title": "Lint covers aliased imports of the raw event-store primitives, seed folders, and getUnscopedStreamMaxVersionForSeed",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"restricted-event-store-appenders\", \"admin-api\", \"es-literal-writes\", \"restricted-event-store-symbols\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-10T08:19:51.793905Z"
+    },
+    {
+      "id": "0.428.0:46e65a06",
+      "version": "0.428.0",
+      "title": "Boot rejects typeToConfirm, confirm, banner and layout options that had no effect",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"typeToConfirm\", \"bannerAction\", \"confirmTitle\", \"subtitleField\", \"tabBadge\", \"sectionStyle\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-10T08:19:51.793905Z"
+    },
+    {
+      "id": "0.428.0:ca20e0a2",
+      "version": "0.428.0",
+      "title": "guard-raw-sql finds every spelling of .unsafe and asRawClient, and ignores comments properly",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"guard-raw-sql\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-10T08:19:51.793905Z"
+    },
+    {
+      "id": "0.428.0:0ab6b1a8",
+      "version": "0.428.0",
+      "title": "guard-direct-entity-writes sees aliased, namespaced and method-form helpers and scans .tsx",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"guard-direct-entity-writes\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-10T08:19:51.793905Z"
+    },
+    {
+      "id": "0.428.0:e7ff1767",
+      "version": "0.428.0",
+      "title": "SQL migrations are checked for writes to the event store and for RLS weakening",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"guard-rls-session-settings\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-10T08:19:51.793905Z"
+    },
+    {
+      "id": "0.428.0:1d6e802a",
+      "version": "0.428.0",
+      "title": "pre-push refuses the push when the kumiko-guards binary cannot be resolved",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"pre-push hook\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-10T08:19:51.793905Z"
+    },
+    {
+      "id": "0.428.0:577421f5",
+      "version": "0.428.0",
+      "title": "Subscriptions carry several positions with settable quantities",
+      "resolution": "migrated",
+      "reason": "generated migration 0038_subscription-items (items jsonb default [])",
+      "resolvedAt": "2026-12-10T08:22:48.450872Z"
+    },
+    {
+      "id": "0.428.0:753f32fd",
+      "version": "0.428.0",
+      "title": "kumiko_events, kumiko_snapshots and kumiko_archived_streams refuse writes from application runners",
+      "resolution": "not-applicable",
+      "reason": "no production writes to the store tables; only reads and test-only append",
+      "resolvedAt": "2026-12-10T08:22:48.766285Z"
+    },
+    {
+      "id": "0.428.0:cbdd1d31",
+      "version": "0.428.0",
+      "title": "Application code cannot call the raw append, archiveStream and transferAggregateStreams",
+      "resolution": "not-applicable",
+      "reason": "no raw append/archiveStream/transferAggregateStreams in production code, lint clean",
+      "resolvedAt": "2026-12-10T08:22:49.119524Z"
+    },
+    {
+      "id": "0.428.0:bbc2a32b",
+      "version": "0.428.0",
+      "title": "Boot rejects personal embedded fields, unreasoned embedded text sub-fields, mistyped keepFor and renames of PII event fields",
+      "resolution": "not-applicable",
+      "reason": "no embedded or keepFor fields, boot validation clean",
+      "resolvedAt": "2026-12-10T08:22:49.80622Z"
+    },
+    {
+      "id": "0.428.0:5563f49e",
+      "version": "0.428.0",
+      "title": "The server bundle build fails for a runtime dependency without a version pin (since 0.427.0)",
+      "resolution": "not-applicable",
+      "reason": "kumiko-build succeeds, all runtime deps pinned",
+      "resolvedAt": "2026-12-10T08:22:50.121823Z"
     }
   ]
 }

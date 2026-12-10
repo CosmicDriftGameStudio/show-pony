@@ -7,6 +7,7 @@ import {
   createConfigFeature,
   createConfigResolver,
 } from "@cosmicdrift/kumiko-bundled-features/config";
+import { createCryptoShreddingFeature } from "@cosmicdrift/kumiko-bundled-features/crypto-shredding";
 import { createManagedPagesFeature } from "@cosmicdrift/kumiko-bundled-features/managed-pages";
 import { seedTenant, setupAppTestStack } from "@cosmicdrift/kumiko-dev-server/testing";
 import { createSystemUser, type SessionUser } from "@cosmicdrift/kumiko-framework/engine";
@@ -39,6 +40,7 @@ beforeAll(async () => {
       createBrandingFeature(),
       managedPages,
       ...deliveryFeatures(createInMemoryTransport()),
+      createCryptoShreddingFeature(),
       showPonyFeature,
     ],
     {

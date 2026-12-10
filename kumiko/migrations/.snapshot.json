@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-18T00:38:17.948Z",
+  "generatedAt": "2026-12-10T08:22:26.948Z",
   "tables": [
     {
       "tableName": "read_config_values",
@@ -826,6 +826,12 @@
           "name": "cancel_at",
           "pgType": "timestamptz",
           "notNull": false
+        },
+        {
+          "name": "items",
+          "pgType": "jsonb",
+          "notNull": true,
+          "defaultSql": "'[]'::jsonb"
         }
       ],
       "indexes": [

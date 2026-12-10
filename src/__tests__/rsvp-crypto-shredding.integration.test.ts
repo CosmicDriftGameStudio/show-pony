@@ -20,13 +20,18 @@ import { seedTenant, setupAppTestStack } from "@cosmicdrift/kumiko-dev-server/te
 import {
   configureBlindIndexKey,
   configurePiiSubjectKms,
+  decryptPiiFieldValues,
   InMemoryKmsAdapter,
   isPiiCiphertext,
   PII_ERASED_SENTINEL,
 } from "@cosmicdrift/kumiko-framework/crypto";
-import { asRawClient } from "@cosmicdrift/kumiko-framework/db";
+import { asRawClient, selectMany } from "@cosmicdrift/kumiko-framework/db";
 import type { SessionUser } from "@cosmicdrift/kumiko-framework/engine";
-import { append, backfillEventPiiEncryptionBatch } from "@cosmicdrift/kumiko-framework/event-store";
+import {
+  append,
+  backfillEventPiiEncryptionBatch,
+  eventsTable,
+} from "@cosmicdrift/kumiko-framework/event-store";
 import {
   listProjectionsWithState,
   rebuildProjection,
@@ -61,6 +66,7 @@ let host: SessionUser;
 let dpo: SessionUser;
 
 let stack: TestStack;
+let kms: InMemoryKmsAdapter;
 
 type RsvpRow = { id: string; name: string; email?: string | null; note?: string | null };
 
@@ -142,7 +148,8 @@ async function setupRsvpStack(): Promise<void> {
 // test would carry subject keys no adapter knows and break the list query and the rebuild.
 beforeEach(async () => {
   await setupRsvpStack();
-  configurePiiSubjectKms(new InMemoryKmsAdapter());
+  kms = new InMemoryKmsAdapter();
+  configurePiiSubjectKms(kms);
   configureBlindIndexKey(BIDX_KEY);
 });
 
@@ -219,6 +226,48 @@ describe("crypto-shredding:forget-subject — operator erasure for RSVP guests",
 
     const still = await listRows();
     expect(still.find((r) => r.id === id)?.name).toBe("Keep Me");
+  });
+});
+
+describe("deleting guest data shreds the guest's key", () => {
+  async function createdEventName(id: string): Promise<unknown> {
+    const rows = (await selectMany(stack.db, eventsTable, {
+      aggregateId: id,
+      type: "rsvp.created",
+    })) as Array<{ payload: Record<string, unknown> }>;
+    expect(rows).toHaveLength(1);
+    const decrypted = await decryptPiiFieldValues(
+      { name: rows[0]?.payload["name"] },
+      ["name"],
+      kms,
+      { requestId: "test" },
+    );
+    return decrypted["name"];
+  }
+
+  test("deleting one RSVP erases its key and leaves other guests readable", async () => {
+    const targetId = await submitGuest("Del Target", "del@pilot.test", "Bye");
+    const bystanderId = await submitGuest("Del Bystander", "by@pilot.test", "Stay");
+    expect(await createdEventName(targetId)).toBe("Del Target");
+
+    await stack.http.writeOk("showpony:write:rsvp:delete", { id: targetId }, host);
+    await drainEventConsumers(stack, [SUBJECT_KEY_ERASER]);
+
+    expect((await listRows()).map((r) => r.id)).toEqual([bystanderId]);
+    expect(await createdEventName(targetId)).toBe(PII_ERASED_SENTINEL);
+    expect(await createdEventName(bystanderId)).toBe("Del Bystander");
+  });
+
+  test("deleting an event erases the keys of all its RSVPs", async () => {
+    const first = await submitGuest("Cascade One", "c1@pilot.test", "One");
+    const second = await submitGuest("Cascade Two", "c2@pilot.test", "Two");
+
+    await stack.http.writeOk("showpony:write:event:delete", { id: eventId }, host);
+    await drainEventConsumers(stack, [SUBJECT_KEY_ERASER]);
+
+    expect(await listRows()).toEqual([]);
+    expect(await createdEventName(first)).toBe(PII_ERASED_SENTINEL);
+    expect(await createdEventName(second)).toBe(PII_ERASED_SENTINEL);
   });
 });
 
