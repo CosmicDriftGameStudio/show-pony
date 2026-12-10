@@ -6,10 +6,13 @@ import {
   createReferenceField,
   createSelectField,
   createTextField,
+  createTimestampField,
 } from "@cosmicdrift/kumiko-framework/engine";
 
 export const RSVP_STATUSES = ["yes", "no", "maybe"] as const;
 export type RsvpStatus = (typeof RSVP_STATUSES)[number];
+
+export const RSVP_RETENTION_AFTER_EVENT = "12m";
 
 // RSVP: arrives through the anonymous public write. name is required, email
 // optional (only for the confirmation mail). plusN = extra guests, status =
@@ -20,6 +23,11 @@ export const rsvpEntity = createEntity({
   description:
     "One guest reply to an event of the same tenant: the event's id, the guest's name, optional email and note, attendance status (yes, no or maybe) and the number of additional guests. Name, email and note are guest personal data.",
   indexes: [{ columns: ["tenantId", "eventId"] }],
+  retention: {
+    keepFor: RSVP_RETENTION_AFTER_EVENT,
+    strategy: "hardDelete",
+    reference: "eventStartsAt",
+  },
   fields: {
     eventId: createReferenceField({
       entity: "event",
@@ -45,6 +53,8 @@ export const rsvpEntity = createEntity({
       find: "exact",
       format: "email",
     }),
+    // Copy of the event start: retention anchors on a column of this row, not on the event.
+    eventStartsAt: createTimestampField({}),
     status: createSelectField({
       options: RSVP_STATUSES,
       default: "yes",

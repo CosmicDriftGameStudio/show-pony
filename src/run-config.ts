@@ -15,6 +15,7 @@ import {
   type EmailTransport,
 } from "@cosmicdrift/kumiko-bundled-features/channel-email";
 import { createComplianceProfilesFeature } from "@cosmicdrift/kumiko-bundled-features/compliance-profiles";
+import { createDataRetentionFeature } from "@cosmicdrift/kumiko-bundled-features/data-retention";
 import { createDeliveryFeature } from "@cosmicdrift/kumiko-bundled-features/delivery";
 import { createHostRoutingFeature } from "@cosmicdrift/kumiko-bundled-features/host-routing";
 import { createJobsFeature } from "@cosmicdrift/kumiko-bundled-features/jobs";
@@ -89,6 +90,7 @@ export function buildAppFeatures(routing: AppFeaturesRouting): FeatureDefinition
       resolveEmail: async () => null,
     }),
     createJobsFeature(),
+    createDataRetentionFeature(),
     createTierEngineFeature({ defaultTier: DEFAULT_TIER, tierMap: SHOWPONY_TIER_MAP }),
     createComplianceProfilesFeature(),
     createTenantLifecycleFeature(),

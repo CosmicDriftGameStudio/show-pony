@@ -1,6 +1,7 @@
 import { access, defineWriteHandler } from "@cosmicdrift/kumiko-framework/engine";
 import { withStockCap } from "../cap-guard";
 import { GUEST_LIMIT_REACHED } from "../rsvp-errors.shared";
+import { eventTable } from "../schema/event";
 import { rsvpExecutor, rsvpTable } from "../schema/rsvp";
 import { rsvpSubmitSchema } from "../schema/rsvp-submit";
 
@@ -12,7 +13,14 @@ export const rsvpCappedInsertHandler = withStockCap(
     name: "rsvp:submit",
     schema: rsvpSubmitSchema,
     access: { roles: [...access.anonymous], personalData: "public-intake" },
-    handler: (event, ctx) => rsvpExecutor.create(event.payload, event.user, ctx.db),
+    handler: async (event, ctx) => {
+      const hostEvent = await ctx.db.fetchOne(eventTable, { id: event.payload.eventId });
+      return rsvpExecutor.create(
+        { ...event.payload, eventStartsAt: hostEvent?.startsAt },
+        event.user,
+        ctx.db,
+      );
+    },
   }),
   {
     table: rsvpTable,
