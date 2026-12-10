@@ -10,6 +10,7 @@ import {
   createConfigFeature,
   createConfigResolver,
 } from "@cosmicdrift/kumiko-bundled-features/config";
+import { createCryptoShreddingFeature } from "@cosmicdrift/kumiko-bundled-features/crypto-shredding";
 import { createDeliveryTestContext } from "@cosmicdrift/kumiko-bundled-features/delivery";
 import { createManagedPagesFeature } from "@cosmicdrift/kumiko-bundled-features/managed-pages";
 import { seedNotificationTemplates } from "@cosmicdrift/kumiko-bundled-features/template-resolver/seeding";
@@ -35,6 +36,7 @@ beforeAll(async () => {
       createBrandingFeature(),
       managedPages,
       ...deliveryFeatures(emailTransport),
+      createCryptoShreddingFeature(),
       showPonyFeature,
     ],
     {
