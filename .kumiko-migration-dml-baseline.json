@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "perFile": {
+    "kumiko/migrations/0015_content-foundation-merge.sql": 1
+  }
+}

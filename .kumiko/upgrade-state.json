@@ -1,6 +1,6 @@
 {
-  "version": "0.428.0-next-20261210075254-b5f1311",
-  "appliedAt": "2026-12-10T08:19:54.229396Z",
+  "version": "0.428.0-next-20261210192201-a398bad",
+  "appliedAt": "2026-12-11T07:29:34.514063Z",
   "codemods": [
     {
       "version": "0.372.0",
@@ -3765,6 +3765,22 @@
       "resolution": "not-applicable",
       "reason": "kumiko-build succeeds, all runtime deps pinned",
       "resolvedAt": "2026-12-10T08:22:50.121823Z"
+    },
+    {
+      "id": "0.428.0:1f2d7741",
+      "version": "0.428.0",
+      "title": "New Migration-DML Guard: SQL migrations must not run DML on read_* and kumiko_* tables without a marker",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"migration-dml\", \"INSERT INTO read_\", \"UPDATE read_\", \"DELETE FROM read_\", \"kumiko_pending_rebuilds\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-11T07:29:34.157519Z"
+    },
+    {
+      "id": "0.428.0:3ed6a665",
+      "version": "0.428.0",
+      "title": "guard-direct-entity-writes scans app testing folders, scripts and bin, and accepts apply only inside a projection registration",
+      "resolution": "not-applicable",
+      "reason": "Guard gelaufen, 0 Verstöße",
+      "resolvedAt": "2026-12-11T07:29:37.603095Z"
     }
   ]
 }

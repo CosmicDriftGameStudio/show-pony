@@ -3,6 +3,22 @@
 Kumiko upgrades of this app, written by `kumiko-upgrade --apply`. Newest first.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.428.0-next-20261210192201-a398bad] - 2026-12-11
+
+### Changed
+
+- @cosmicdrift/kumiko-*: 0.428.0-next-20261210075254-b5f1311 → 0.428.0-next-20261210192201-a398bad
+
+### Breaking
+
+- 0.428.0 · New Migration-DML Guard: SQL migrations must not run DML on read_* and kumiko_* tables without a marker
+- 0.428.0 · guard-direct-entity-writes scans app testing folders, scripts and bin, and accepts apply only inside a projection registration
+
+### Manual migrations
+
+- [not-applicable] 0.428.0:1f2d7741 · 0.428.0 · New Migration-DML Guard: SQL migrations must not run DML on read_* and kumiko_* tables without a marker
+- [not-applicable] 0.428.0:3ed6a665 · 0.428.0 · guard-direct-entity-writes scans app testing folders, scripts and bin, and accepts apply only inside a projection registration
+
 ## [0.428.0-next-20261210075254-b5f1311] - 2026-12-10
 
 ### Changed
