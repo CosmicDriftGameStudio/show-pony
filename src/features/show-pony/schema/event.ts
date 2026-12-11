@@ -7,6 +7,7 @@ import {
   createTimestampField,
   type HandlerContext,
 } from "@cosmicdrift/kumiko-framework/engine";
+import type { Temporal } from "@cosmicdrift/kumiko-types/temporal";
 
 // The slug is unique per tenant (DB index), because the host comes from the subdomain.
 export const eventEntity = createEntity({
@@ -44,7 +45,13 @@ export const eventTable = buildEntityTable(eventEntity);
 
 // Only the columns the callers read. fetchOne still runs SELECT * (kumiko's
 // query handlers don't strip output either), it just narrows what callers see.
-export type EventRow = { id: string; slug: string; title: string; guestLimit: number | null };
+export type EventRow = {
+  id: string;
+  slug: string;
+  title: string;
+  guestLimit: number | null;
+  startsAt: Temporal.Instant;
+};
 
 export function findEventById(ctx: HandlerContext, id: string): Promise<EventRow | undefined> {
   return ctx.db.fetchOne<EventRow>(eventTable, { id });

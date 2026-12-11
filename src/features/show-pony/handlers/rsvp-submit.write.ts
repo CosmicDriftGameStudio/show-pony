@@ -76,7 +76,14 @@ export const rsvpSubmitHandler = defineWriteHandler({
     const rejection = await rejectDuplicateOrOverbooking(ctx, event.payload, found);
     if (rejection) return rejection;
 
-    const result = await rsvpCappedInsertHandler.handler({ ...event, prepared: undefined }, ctx);
+    const result = await rsvpCappedInsertHandler.handler(
+      {
+        ...event,
+        payload: { ...event.payload, eventStartsAt: found.startsAt },
+        prepared: undefined,
+      },
+      ctx,
+    );
     if (result.isSuccess) await sendRsvpConfirmation(ctx, event.payload, found);
     return result;
   },

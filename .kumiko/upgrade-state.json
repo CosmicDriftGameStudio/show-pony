@@ -1,6 +1,6 @@
 {
-  "version": "0.428.0-next-20261210192201-a398bad",
-  "appliedAt": "2026-12-11T07:29:34.514063Z",
+  "version": "0.428.0-next-20261211111822-6b41812",
+  "appliedAt": "2026-12-11T11:36:33.560718Z",
   "codemods": [
     {
       "version": "0.372.0",
@@ -3781,6 +3781,30 @@
       "resolution": "not-applicable",
       "reason": "Guard gelaufen, 0 Verstöße",
       "resolvedAt": "2026-12-11T07:29:37.603095Z"
+    },
+    {
+      "id": "0.428.0:38fe142e",
+      "version": "0.428.0",
+      "title": "Event-store tables are append-only in the database",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"withEsMaintenance\", \"enableEsMaintenance\", \"resetTestTables\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-11T11:36:33.08192Z"
+    },
+    {
+      "id": "0.428.0:fa47d1c6",
+      "version": "0.428.0",
+      "title": "ctx.events.archive needs expectedVersion or blindArchiveReason",
+      "resolution": "not-applicable",
+      "reason": "grep: no ctx.events.archive/restore call in repo",
+      "resolvedAt": "2026-12-11T11:36:39.364337Z"
+    },
+    {
+      "id": "0.428.0:b8f725d8",
+      "version": "0.428.0",
+      "title": "ctx.events.archive and ctx.events.restore need the streamArchive escape-hatch grant",
+      "resolution": "not-applicable",
+      "reason": "grep: no ctx.events.archive/restore call in repo",
+      "resolvedAt": "2026-12-11T11:36:39.550127Z"
     }
   ]
 }

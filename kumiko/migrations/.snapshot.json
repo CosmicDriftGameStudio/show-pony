@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-10T08:22:26.948Z",
+  "generatedAt": "2026-12-10T17:13:48.750Z",
   "tables": [
     {
       "tableName": "read_config_values",
@@ -693,6 +693,11 @@
           "notNull": false
         },
         {
+          "name": "event_starts_at",
+          "pgType": "timestamptz",
+          "notNull": false
+        },
+        {
           "name": "status",
           "pgType": "text",
           "notNull": false,
@@ -1259,6 +1264,83 @@
           "columns": [
             "user_id",
             "tenant_id"
+          ],
+          "unique": true
+        }
+      ],
+      "source": "managed",
+      "entityEventVersion": 1
+    },
+    {
+      "tableName": "read_tenant_retention_overrides",
+      "columns": [
+        {
+          "name": "id",
+          "pgType": "uuid",
+          "notNull": true,
+          "defaultSql": "gen_random_uuid()",
+          "primaryKey": true
+        },
+        {
+          "name": "tenant_id",
+          "pgType": "uuid",
+          "notNull": true
+        },
+        {
+          "name": "version",
+          "pgType": "integer",
+          "notNull": true,
+          "defaultSql": "1"
+        },
+        {
+          "name": "inserted_at",
+          "pgType": "timestamptz",
+          "notNull": true,
+          "defaultSql": "now()"
+        },
+        {
+          "name": "modified_at",
+          "pgType": "timestamptz",
+          "notNull": false
+        },
+        {
+          "name": "inserted_by_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "modified_by_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "entity_name",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "config",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "reason",
+          "pgType": "text",
+          "notNull": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "read_tenant_retention_overrides_tenant_id_idx",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "read_tenant_retention_overrides_tenant_id_entity_name_unique",
+          "columns": [
+            "tenant_id",
+            "entity_name"
           ],
           "unique": true
         }
@@ -2435,6 +2517,18 @@
       ]
     },
     "read_tenant_memberships": {
+      "policies": [
+        {
+          "name": "kumiko_tenant_isolation",
+          "command": "ALL",
+          "kind": "PERMISSIVE",
+          "rolesSql": "PUBLIC",
+          "using": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'",
+          "withCheck": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'"
+        }
+      ]
+    },
+    "read_tenant_retention_overrides": {
       "policies": [
         {
           "name": "kumiko_tenant_isolation",
