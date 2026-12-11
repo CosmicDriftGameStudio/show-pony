@@ -3,6 +3,24 @@
 Kumiko upgrades of this app, written by `kumiko-upgrade --apply`. Newest first.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.428.0-next-20261211111822-6b41812] - 2026-12-11
+
+### Changed
+
+- @cosmicdrift/kumiko-*: 0.428.0-next-20261210192201-a398bad → 0.428.0-next-20261211111822-6b41812
+
+### Breaking
+
+- 0.428.0 · ctx.events.archive needs expectedVersion or blindArchiveReason
+- 0.428.0 · ctx.events.archive and ctx.events.restore need the streamArchive escape-hatch grant
+- 0.428.0 · Event-store tables are append-only in the database
+
+### Manual migrations
+
+- [not-applicable] 0.428.0:fa47d1c6 · 0.428.0 · ctx.events.archive needs expectedVersion or blindArchiveReason
+- [not-applicable] 0.428.0:b8f725d8 · 0.428.0 · ctx.events.archive and ctx.events.restore need the streamArchive escape-hatch grant
+- [not-applicable] 0.428.0:38fe142e · 0.428.0 · Event-store tables are append-only in the database
+
 ## [0.428.0-next-20261210192201-a398bad] - 2026-12-11
 
 ### Changed
