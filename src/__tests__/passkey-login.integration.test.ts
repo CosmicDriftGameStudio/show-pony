@@ -189,13 +189,13 @@ describe("passkey registration and sign-in", () => {
 });
 
 describe("passkeyRelyingParty", () => {
-  test("a plain-http dev origin falls back to localhost with the same port", () => {
+  test("a plain-http dev origin on *.localhost keeps the base domain as relying party", () => {
     expect(
       passkeyRelyingParty({
         baseDomain: "show-pony.localhost",
         appBaseUrl: "http://show-pony.localhost:4180",
       }),
-    ).toEqual({ rpId: "localhost", origins: ["http://localhost:4180"] });
+    ).toEqual({ rpId: "show-pony.localhost", origins: ["http://show-pony.localhost:4180"] });
   });
 
   test("an https origin keeps the base domain as relying party", () => {

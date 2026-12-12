@@ -72,18 +72,11 @@ export function resolveBaseDomainFromEnv(env: Record<string, string | undefined>
   return env["BASE_DOMAIN"] ?? "show-pony.localhost";
 }
 
-// auth-passkey accepts plain http only for the exact host "localhost", so a dev origin on
-// *.localhost boots with localhost as relying party but its ceremonies fail in the browser
-// (page origin differs). BASE_DOMAIN=localhost makes page, rpId and origin agree.
 export function passkeyRelyingParty(routing: AppFeaturesRouting): {
   readonly rpId: string;
   readonly origins: readonly string[];
 } {
   const appOrigin = new URL(routing.appBaseUrl ?? `https://${routing.baseDomain}`);
-  if (appOrigin.protocol === "http:") {
-    const port = appOrigin.port === "" ? "" : `:${appOrigin.port}`;
-    return { rpId: "localhost", origins: [`http://localhost${port}`] };
-  }
   return { rpId: routing.baseDomain, origins: [appOrigin.origin] };
 }
 

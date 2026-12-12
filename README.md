@@ -38,7 +38,7 @@ Then:
 
 `*.localhost` resolves to `127.0.0.1` automatically — no hosts-file edits.
 
-Passkeys need the page origin to be `http://localhost:4180`: start with `BASE_DOMAIN=localhost bun dev` and open that address (guest pages then live on `<key>.localhost:4180`). Under `show-pony.localhost` the app boots, but passkey sign-in and registration fail in the browser.
+Passkeys work on `show-pony.localhost:4180` as well: browsers treat `*.localhost` as a secure context.
 
 ## What it shows
 
