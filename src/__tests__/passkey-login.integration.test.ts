@@ -1,5 +1,5 @@
-// Real HTTP round-trip of the sign-in side on the full show-pony feature set: the login screen is told
-// to offer a passkey, the passkey route answers with a challenge for the configured relying party,
+// Real HTTP round-trip of the sign-in side on the full show-pony feature set: a signed-in user with a
+// tenant is told the app offers a passkey (the tenantless apex login page is covered in e2e/login-page.spec.ts), the passkey route answers with a challenge for the configured relying party,
 // and a password login still works for an account without a second factor.
 
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
