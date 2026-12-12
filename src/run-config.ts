@@ -6,7 +6,6 @@
 // (config/user/tenant/auth-email-password/secrets).
 
 import { createAdminShellFeature } from "@cosmicdrift/kumiko-bundled-features/admin-shell";
-import { createAuthFoundationFeature } from "@cosmicdrift/kumiko-bundled-features/auth-foundation";
 import { createBrandingFeature } from "@cosmicdrift/kumiko-bundled-features/branding";
 import { createCapOverviewFeature } from "@cosmicdrift/kumiko-bundled-features/cap-overview";
 import {
@@ -32,6 +31,7 @@ import { templateEditAccess } from "@cosmicdrift/kumiko-bundled-features/templat
 import { createTenantLifecycleFeature } from "@cosmicdrift/kumiko-bundled-features/tenant-lifecycle";
 import { createTierEngineFeature } from "@cosmicdrift/kumiko-bundled-features/tier-engine";
 import {
+  composeAuthStack,
   composeRendererStack,
   composeSecurityStack,
 } from "@cosmicdrift/kumiko-dev-server/compose-stacks";
@@ -48,6 +48,7 @@ import { showPonyFeature } from "./features/show-pony/feature";
 import { TENANT_EDITABLE_TEMPLATES } from "./features/show-pony/tenant-editable-templates";
 import { DEFAULT_TIER, SHOWPONY_TIER_MAP, TIER_NAMES } from "./features/show-pony/tier-map";
 import { showPonyLegalLayout } from "./marketing/layouts/legal";
+import { SITE_NAME } from "./marketing/layouts/shared";
 import { showPonyHostRoutingOptions } from "./tenant-routing";
 
 /** Overview screens + nav only — app-shell owns workspaces host/platform. */
@@ -71,11 +72,30 @@ export function resolveBaseDomainFromEnv(env: Record<string, string | undefined>
   return env["BASE_DOMAIN"] ?? "show-pony.localhost";
 }
 
+// auth-passkey accepts plain http only for the exact host "localhost", so a dev origin on
+// *.localhost boots with localhost as relying party but its ceremonies fail in the browser
+// (page origin differs). BASE_DOMAIN=localhost makes page, rpId and origin agree.
+export function passkeyRelyingParty(routing: AppFeaturesRouting): {
+  readonly rpId: string;
+  readonly origins: readonly string[];
+} {
+  const appOrigin = new URL(routing.appBaseUrl ?? `https://${routing.baseDomain}`);
+  if (appOrigin.protocol === "http:") {
+    const port = appOrigin.port === "" ? "" : `:${appOrigin.port}`;
+    return { rpId: "localhost", origins: [`http://localhost${port}`] };
+  }
+  return { rpId: routing.baseDomain, origins: [appOrigin.origin] };
+}
+
 export function buildAppFeatures(routing: AppFeaturesRouting): FeatureDefinition[] {
   return [
     localeDe(),
-    createAuthFoundationFeature(),
-    ...composeSecurityStack(),
+    ...composeAuthStack({
+      mfa: { issuer: SITE_NAME, factors: ["totp"] },
+      passkey: { rpName: SITE_NAME, ...passkeyRelyingParty(routing) },
+      accountSecurity: { nav: { icon: "user", order: 90 } },
+    }),
+    ...composeSecurityStack({ includeSessions: false }),
     createHostRoutingFeature(showPonyHostRoutingOptions(routing.baseDomain)),
     ...composeRendererStack({ templateResolver: { tenantEditable: TENANT_EDITABLE_TEMPLATES } }),
     createDocumentDesignerFeature({ access: templateEditAccess(TENANT_EDITABLE_TEMPLATES) }),

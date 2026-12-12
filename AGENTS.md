@@ -18,6 +18,7 @@ Composed in `src/run-config.ts` (`buildAppFeatures`):
 
 - App features: `show-pony` (events, RSVPs, billing plan catalog) and `app-shell` in `src/features/`.
 - Bundled: auth-foundation, host-routing (tenant by subdomain), legal-pages (imprint, privacy, terms), managed-pages, delivery, channel-email (in-memory transport), jobs, tier-engine, compliance-profiles, tenant-lifecycle, secrets, metrics, readiness (system check for SystemAdmin in the platform workspace only, show-pony has no tenant probes), admin-shell, the security stack (sessions, crypto-shredding, rate-limiting, audit), the renderer stack and the German locale.
+- Sign-in: auth-mfa (optional authenticator app, no required policy, no mail factor because the demo sends no account mail), auth-passkey (passkey sign-in and management, relying party is the base domain) and account-security (the "Account & Security" screen, in the host and platform workspaces).
 
 Mount more in `src/run-config.ts`. App code lives in `src/features/<name>/`.
 
@@ -26,7 +27,7 @@ Mount more in `src/run-config.ts`. App code lives in `src/features/<name>/`.
 | Command | What it does |
 |---|---|
 | `docker compose up -d` | local Postgres, Redis and Meilisearch (port 17700) |
-| `bun dev` | run the app on `show-pony.localhost:4180` |
+| `bun dev` | run the app on `show-pony.localhost:4180` (passkey ceremonies fail there; use `BASE_DOMAIN=localhost bun dev` on `localhost:4180` to try passkeys) |
 | `bun start` | prod boot (`bin/main.ts`); env contract in `bin/env-schema.ts`, local values in `.env.example` |
 | `bun run typecheck` | `tsc` for the app and `e2e/` |
 | `bun run lint` | Biome |

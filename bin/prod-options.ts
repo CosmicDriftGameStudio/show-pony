@@ -81,6 +81,9 @@ export const heroAssetRoute: ExtraRouteDefinition = {
   },
 };
 
+// Sign-in ceremonies, not data changes, like /api/auth/login which the read-only gate already admits.
+const PASSKEY_SIGN_IN_PATHS = ["/api/auth/passkey/login-options", "/api/auth/passkey/login-verify"];
+
 export function buildDemoModeOption(
   env: { readonly DEMO_READ_ONLY?: string | undefined },
   baseDomain: string,
@@ -88,5 +91,6 @@ export function buildDemoModeOption(
   return {
     readOnly: env.DEMO_READ_ONLY === "true" || env.DEMO_READ_ONLY === "1",
     notice: buildDemoNotice(baseDomain),
+    allowedWritePaths: PASSKEY_SIGN_IN_PATHS,
   };
 }
