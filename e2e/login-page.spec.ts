@@ -1,5 +1,5 @@
-// The apex has no tenant, so the login page cannot ask the server which sign-in ways exist; the
-// passkey button has to show there without that answer.
+// The apex has no tenant; the server still answers which sign-in ways exist there, so the passkey
+// button shows without the app naming it.
 import { expect, test } from "@cosmicdrift/kumiko-testing/e2e";
 import { APEX_URL } from "./loops/env";
 

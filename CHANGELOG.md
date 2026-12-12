@@ -3,6 +3,12 @@
 Kumiko upgrades of this app, written by `kumiko-upgrade --apply`. Newest first.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.428.0-next-20261212114230-42c7194] - 2026-12-12
+
+### Changed
+
+- @cosmicdrift/kumiko-*: 0.428.0-next-20261212080005-7ee834c → 0.428.0-next-20261212114230-42c7194
+
 ## [0.428.0-next-20261212080005-7ee834c] - 2026-12-12
 
 ### Changed
