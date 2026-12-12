@@ -33,9 +33,7 @@ createKumikoApp({
     emailPasswordClient({
       mfaVerifyScreen: MfaVerifyScreen,
       authShell: (card) => <MarketingShell>{card}</MarketingShell>,
-      // passkey is set here because the apex has no tenant: the login page's own question to the
-      // server (login-options) answers tenant_required there and would hide the button.
-      loginScreenProps: { subtitle: <DemoLoginHint />, passkey: true },
+      loginScreenProps: { subtitle: <DemoLoginHint /> },
     }),
     configClient({
       translations: {
