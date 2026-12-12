@@ -5,6 +5,8 @@
 import { adminShellClient } from "@cosmicdrift/kumiko-bundled-features/admin-shell/web";
 import { auditClient } from "@cosmicdrift/kumiko-bundled-features/audit/web";
 import { emailPasswordClient } from "@cosmicdrift/kumiko-bundled-features/auth-email-password/web";
+import { authMfaClient, MfaVerifyScreen } from "@cosmicdrift/kumiko-bundled-features/auth-mfa/web";
+import { authPasskeyClient } from "@cosmicdrift/kumiko-bundled-features/auth-passkey/web";
 import { billingFoundationClient } from "@cosmicdrift/kumiko-bundled-features/billing-foundation/web";
 import { brandingClient } from "@cosmicdrift/kumiko-bundled-features/branding/web";
 import { capOverviewClient } from "@cosmicdrift/kumiko-bundled-features/cap-overview/web";
@@ -27,6 +29,7 @@ createKumikoApp({
   clientFeatures: [
     localeDeClient(),
     emailPasswordClient({
+      mfaVerifyScreen: MfaVerifyScreen,
       authShell: (card) => <MarketingShell>{card}</MarketingShell>,
       loginScreenProps: { subtitle: <DemoLoginHint /> },
     }),
@@ -46,6 +49,8 @@ createKumikoApp({
         },
       },
     }),
+    authMfaClient(),
+    authPasskeyClient(),
     adminShellClient(),
     appShellClient,
     billingFoundationClient(),

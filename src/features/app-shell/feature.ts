@@ -16,11 +16,13 @@ const HOST_NAV_MEMBERS = [
   "showpony:nav:invite-branding",
   "showpony:nav:account",
   "showpony:nav:billing",
+  "account-security:nav:account-security",
 ] as const;
 
 const PLATFORM_NAV_MEMBERS = [
   "admin-shell:nav:platform-overview",
   "config:nav:audience-system",
+  "account-security:nav:account-security",
 ] as const;
 
 /** Tenant-scoped host tools — excludes global SystemAdmin (platform workspace). */

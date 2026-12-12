@@ -21,4 +21,12 @@ describe("buildDemoModeOption", () => {
   test.each([undefined, "false", "0"])("DEMO_READ_ONLY=%p keeps writes enabled", (value) => {
     expect(buildDemoModeOption({ DEMO_READ_ONLY: value }, "x.test").readOnly).toBe(false);
   });
+
+  test("admits the passkey sign-in routes but no registration", () => {
+    const { allowedWritePaths } = buildDemoModeOption({ DEMO_READ_ONLY: "true" }, "x.test");
+    expect(allowedWritePaths).toEqual([
+      "/api/auth/passkey/login-options",
+      "/api/auth/passkey/login-verify",
+    ]);
+  });
 });

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-10T17:13:48.750Z",
+  "generatedAt": "2026-12-12T05:39:55.875Z",
   "tables": [
     {
       "tableName": "read_config_values",
@@ -1608,6 +1608,286 @@
       "entityEventVersion": 1
     },
     {
+      "tableName": "read_user_mfa",
+      "columns": [
+        {
+          "name": "id",
+          "pgType": "uuid",
+          "notNull": true,
+          "defaultSql": "gen_random_uuid()",
+          "primaryKey": true
+        },
+        {
+          "name": "tenant_id",
+          "pgType": "uuid",
+          "notNull": true
+        },
+        {
+          "name": "version",
+          "pgType": "integer",
+          "notNull": true,
+          "defaultSql": "1"
+        },
+        {
+          "name": "inserted_at",
+          "pgType": "timestamptz",
+          "notNull": true,
+          "defaultSql": "now()"
+        },
+        {
+          "name": "modified_at",
+          "pgType": "timestamptz",
+          "notNull": false
+        },
+        {
+          "name": "inserted_by_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "modified_by_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "user_id",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "totp_secret",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "recovery_codes",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "enabled_at",
+          "pgType": "timestamptz",
+          "notNull": true
+        },
+        {
+          "name": "last_used_at",
+          "pgType": "timestamptz",
+          "notNull": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "read_user_mfa_tenant_id_idx",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "read_user_mfa_user_unique",
+          "columns": [
+            "user_id",
+            "tenant_id"
+          ],
+          "unique": true
+        }
+      ],
+      "source": "managed",
+      "piiSubjectFields": [
+        "totpSecret",
+        "recoveryCodes"
+      ],
+      "entityEventVersion": 1
+    },
+    {
+      "tableName": "read_user_mfa_email",
+      "columns": [
+        {
+          "name": "id",
+          "pgType": "uuid",
+          "notNull": true,
+          "defaultSql": "gen_random_uuid()",
+          "primaryKey": true
+        },
+        {
+          "name": "tenant_id",
+          "pgType": "uuid",
+          "notNull": true
+        },
+        {
+          "name": "version",
+          "pgType": "integer",
+          "notNull": true,
+          "defaultSql": "1"
+        },
+        {
+          "name": "inserted_at",
+          "pgType": "timestamptz",
+          "notNull": true,
+          "defaultSql": "now()"
+        },
+        {
+          "name": "modified_at",
+          "pgType": "timestamptz",
+          "notNull": false
+        },
+        {
+          "name": "inserted_by_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "modified_by_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "user_id",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "enabled_at",
+          "pgType": "timestamptz",
+          "notNull": true
+        },
+        {
+          "name": "last_used_at",
+          "pgType": "timestamptz",
+          "notNull": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "read_user_mfa_email_tenant_id_idx",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "read_user_mfa_email_user_unique",
+          "columns": [
+            "user_id",
+            "tenant_id"
+          ],
+          "unique": true
+        }
+      ],
+      "source": "managed",
+      "entityEventVersion": 1
+    },
+    {
+      "tableName": "read_user_passkey",
+      "columns": [
+        {
+          "name": "id",
+          "pgType": "uuid",
+          "notNull": true,
+          "defaultSql": "gen_random_uuid()",
+          "primaryKey": true
+        },
+        {
+          "name": "tenant_id",
+          "pgType": "uuid",
+          "notNull": true
+        },
+        {
+          "name": "version",
+          "pgType": "integer",
+          "notNull": true,
+          "defaultSql": "1"
+        },
+        {
+          "name": "inserted_at",
+          "pgType": "timestamptz",
+          "notNull": true,
+          "defaultSql": "now()"
+        },
+        {
+          "name": "modified_at",
+          "pgType": "timestamptz",
+          "notNull": false
+        },
+        {
+          "name": "inserted_by_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "modified_by_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "user_id",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "credential_id",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "public_key",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "sign_count",
+          "pgType": "double precision",
+          "notNull": true
+        },
+        {
+          "name": "transports",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "name",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "backed_up",
+          "pgType": "boolean",
+          "notNull": true,
+          "defaultSql": "false"
+        },
+        {
+          "name": "last_used_at",
+          "pgType": "timestamptz",
+          "notNull": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "read_user_passkey_tenant_id_idx",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "read_user_passkey_credential_unique",
+          "columns": [
+            "credential_id"
+          ],
+          "unique": true
+        },
+        {
+          "name": "read_user_passkey_user_idx",
+          "columns": [
+            "user_id"
+          ]
+        }
+      ],
+      "source": "managed",
+      "piiSubjectFields": [
+        "name"
+      ],
+      "tenancy": "global",
+      "entityEventVersion": 1
+    },
+    {
       "tableName": "read_users",
       "columns": [
         {
@@ -2576,6 +2856,42 @@
         }
       ]
     },
+    "read_user_mfa": {
+      "policies": [
+        {
+          "name": "kumiko_tenant_isolation",
+          "command": "ALL",
+          "kind": "PERMISSIVE",
+          "rolesSql": "PUBLIC",
+          "using": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'",
+          "withCheck": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'"
+        }
+      ]
+    },
+    "read_user_mfa_email": {
+      "policies": [
+        {
+          "name": "kumiko_tenant_isolation",
+          "command": "ALL",
+          "kind": "PERMISSIVE",
+          "rolesSql": "PUBLIC",
+          "using": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'",
+          "withCheck": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'"
+        }
+      ]
+    },
+    "read_user_passkey": {
+      "policies": [
+        {
+          "name": "kumiko_tenant_isolation",
+          "command": "ALL",
+          "kind": "PERMISSIVE",
+          "rolesSql": "PUBLIC",
+          "using": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'",
+          "withCheck": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'"
+        }
+      ]
+    },
     "read_users": {
       "policies": [
         {
@@ -2659,6 +2975,120 @@
           "withCheck": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::text OR current_setting('kumiko.scope', true) = 'system'"
         }
       ]
+    }
+  },
+  "eventSchemas": {
+    "audit:event:escape-hatch-used": {
+      "version": 1,
+      "fingerprint": "56fac77fdc76847e4c3820e715ef6218b69f912f14ec37de08198ed3fb368b63"
+    },
+    "billing-foundation:event:checkout-opened": {
+      "version": 1,
+      "fingerprint": "a67dc2cb35e4e3d790ec6d4eef9393bdc02311560bda27c67b382f460ccbd1e6"
+    },
+    "billing-foundation:event:invoice-paid": {
+      "version": 1,
+      "fingerprint": "29e28f81e750bcb59e8cc21e82641c86d9903805692ce2fc171fec2a5f8b622c"
+    },
+    "billing-foundation:event:invoice-payment-failed": {
+      "version": 1,
+      "fingerprint": "29e28f81e750bcb59e8cc21e82641c86d9903805692ce2fc171fec2a5f8b622c"
+    },
+    "billing-foundation:event:payment-received": {
+      "version": 1,
+      "fingerprint": "5c5765b8c6e81299c79c282bddefb7eabde617e19bd7dda4748aace6a7f69ac3"
+    },
+    "billing-foundation:event:plan-switch-requested": {
+      "version": 1,
+      "fingerprint": "4d1a1bd5282b64069f68db123677271cbb697085b70ea9443640047b54721445"
+    },
+    "billing-foundation:event:subscription-canceled": {
+      "version": 1,
+      "fingerprint": "29e28f81e750bcb59e8cc21e82641c86d9903805692ce2fc171fec2a5f8b622c"
+    },
+    "billing-foundation:event:subscription-created": {
+      "version": 1,
+      "fingerprint": "29e28f81e750bcb59e8cc21e82641c86d9903805692ce2fc171fec2a5f8b622c"
+    },
+    "billing-foundation:event:subscription-updated": {
+      "version": 1,
+      "fingerprint": "29e28f81e750bcb59e8cc21e82641c86d9903805692ce2fc171fec2a5f8b622c"
+    },
+    "crypto-shredding:event:forget-denied": {
+      "version": 1,
+      "fingerprint": "6c4ab16b438a399f7848b1cc400f1fb3222104a4b1d48c28107624ca836b8959"
+    },
+    "crypto-shredding:event:subject-forgotten": {
+      "version": 1,
+      "fingerprint": "5c6e14f07ac144b5133ea22cd26c7bb37e90450fd7cc3223fcfb7fa6605ad45d"
+    },
+    "delivery:event:address-unsubscribed": {
+      "version": 1,
+      "fingerprint": "9d6151922f77fd55a90e766144081eebddf2bf3925a005bbecf71f2a9aa8cc16"
+    },
+    "delivery:event:attempt": {
+      "version": 1,
+      "fingerprint": "a2667d7f6b2a22742bb089c2ae4edf37d38d70330dfef84e6fdb8e3b42687e54"
+    },
+    "delivery:event:attempt-address-erased": {
+      "version": 1,
+      "fingerprint": "71fc596a20f27da3dec80050e5d1f553eba34aea24c2853b853488a811e6b892"
+    },
+    "jobs:event:consumer-state-changed": {
+      "version": 1,
+      "fingerprint": "f1cd54f4d782924c3f0e3a27ba122889d26dd21bfefef3a49b5aa2c0bd3fb7dd"
+    },
+    "secrets:event:read": {
+      "version": 1,
+      "fingerprint": "20c07d4496602b4e738b3be83d6e7269baa50ebf1f8b705dad2fcaf050c7b298"
+    },
+    "sessions:event:session-revoked": {
+      "version": 1,
+      "fingerprint": "e1e4c90448b332f92d7fa72b3e6ee8a5f9cfaaa427f8fd0315eea156fc8046e5"
+    },
+    "tenant-lifecycle:event:destruction-cancelled": {
+      "version": 1,
+      "fingerprint": "b47f0609495591be1170837a7388e923795848dfddf42d4f524ec59afeb62fa2"
+    },
+    "tenant-lifecycle:event:destruction-requested": {
+      "version": 1,
+      "fingerprint": "34c0a29eff59fb706aced52e1ffba5ad9e2cfcf161b18251dae6dc86abf503f6"
+    },
+    "tenant-lifecycle:event:tenant-destruction-completed": {
+      "version": 1,
+      "fingerprint": "e0db6fe53006623f39b60b68e2211192470a6e32a3a878763a61d42bd9a4b79f"
+    },
+    "tenant-lifecycle:event:tenant-destruction-failed": {
+      "version": 1,
+      "fingerprint": "3d36f5e42fb415d581a29aa224c34571b128f9f1ad417602c17e1a5cece73905"
+    },
+    "tenant-lifecycle:event:tenant-destruction-stage-abandoned": {
+      "version": 1,
+      "fingerprint": "2d719d16c7cdadd1323b2c542974e72837409213c01fe690b5449c80b3a4e7b7"
+    },
+    "tenant-lifecycle:event:tenant-destruction-stage-failed": {
+      "version": 1,
+      "fingerprint": "2d719d16c7cdadd1323b2c542974e72837409213c01fe690b5449c80b3a4e7b7"
+    },
+    "tenant-lifecycle:event:tenant-destruction-stage-progressed": {
+      "version": 1,
+      "fingerprint": "6c67363f710b1f26f904978955e773f0a4fc0d469c23da3b8710c837d92395a7"
+    },
+    "tenant-lifecycle:event:tenant-destruction-stage-started": {
+      "version": 1,
+      "fingerprint": "6c1c380bed83e6e795b39b6fbfda04cd5df79b97729177a5276fa39c2667f46f"
+    },
+    "tenant-lifecycle:event:tenant-destruction-stage-succeeded": {
+      "version": 1,
+      "fingerprint": "94fde50117bca8940187fd65ca6c746e7114ec01dd57e9a47f9b5e4891f5ec17"
+    },
+    "tenant-lifecycle:event:tenant-destruction-started": {
+      "version": 1,
+      "fingerprint": "1617e9a2bcac48957af5e7d5ece50412b54522d2b654e61455e805bc6e8e0e69"
+    },
+    "tenant:event:member-signed-out": {
+      "version": 1,
+      "fingerprint": "c40e3da1e04121422a71b6a657322277de3f200525ad52e5dfca32edf5041676"
     }
   }
 }
