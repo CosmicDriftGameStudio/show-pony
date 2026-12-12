@@ -27,6 +27,8 @@ import { MarketingShell } from "./marketing/MarketingShell";
 createKumikoApp({
   shell: AppShell,
   clientFeatures: [
+    // First on purpose: the first bundle that knows a key wins, and app-shell overrides framework texts.
+    appShellClient,
     localeDeClient(),
     emailPasswordClient({
       mfaVerifyScreen: MfaVerifyScreen,
@@ -54,7 +56,6 @@ createKumikoApp({
     authMfaClient(),
     authPasskeyClient(),
     adminShellClient(),
-    appShellClient,
     billingFoundationClient(),
     capOverviewClient(),
     tenantClient(),
