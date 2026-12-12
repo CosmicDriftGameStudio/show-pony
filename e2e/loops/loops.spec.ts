@@ -122,9 +122,7 @@ test("06-create-event", async ({ browser, seedTenant }, testInfo) => {
     async (page, { hold, type }) => {
       await tenant.loginAs(page, host);
       await page.goto(`${APEX_URL}/host/event-edit`);
-      await expect(
-        page.getByRole("heading", { name: /Edit event|Event bearbeiten/i }),
-      ).toBeVisible();
+      await expect(page.getByRole("heading", { name: /New event|Neues Event/i })).toBeVisible();
       await hold(10);
       await type(page.getByRole("textbox", { name: /Title/i }), "Summer Rooftop Meetup", 2);
       await type(page.getByRole("textbox", { name: /Slug/i }), "summer-rooftop-meetup", 2);

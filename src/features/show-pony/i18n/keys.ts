@@ -16,6 +16,7 @@ export const showPonyTranslations = {
 
   "screen:event-list.title": { de: "Events", en: "Events" },
   "screen:event-edit.title": { de: "Event bearbeiten", en: "Edit event" },
+  "screen:event-edit.create.title": { de: "Neues Event", en: "New event" },
   "screen:rsvp-list.title": { de: "Gästeliste", en: "Guest list" },
   "screen:invite-branding-settings.title": {
     de: "Invite-Branding",
