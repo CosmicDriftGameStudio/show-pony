@@ -23,7 +23,7 @@ import type { ExtraRouteDefinition } from "@cosmicdrift/kumiko-framework/api";
 import { countWhere, createTenantDb } from "@cosmicdrift/kumiko-framework/db";
 import type { TenantId } from "@cosmicdrift/kumiko-framework/engine";
 import { createTestUser, testTenantId } from "@cosmicdrift/kumiko-framework/seeding";
-import { resolveBillingOption } from "@cosmicdrift/kumiko-server-runtime";
+import { resolveBillingOption } from "@cosmicdrift/kumiko-server-runtime/boot-options/billing";
 import { type TestStack, unsafePushTables } from "@cosmicdrift/kumiko-testing/stack";
 import Stripe from "stripe";
 import { z } from "zod";

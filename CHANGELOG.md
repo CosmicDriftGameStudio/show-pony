@@ -3,6 +3,40 @@
 Kumiko upgrades of this app, written by `kumiko-upgrade --apply`. Newest first.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.429.0] - 2026-12-16
+
+### Changed
+
+- @cosmicdrift/kumiko-*: 0.428.0-next-20261212114230-42c7194 → 0.429.0
+
+### Breaking
+
+- 0.429.0 · AuthProviderBuildDeps is split, session store and tenant providers take AuthProviderBaseDeps
+- 0.429.0 · resolveTokenVerifier needs redis and effectiveFeatures
+- 0.429.0 · Credential revokers receive the registry
+- 0.429.0 · Two new admin navs need a place in apps with their own workspaces
+- 0.429.0 · Mounting audit twice with different `toggleable` options fails at boot
+- 0.429.0 · AuthPaths has a loginLink entry
+- 0.429.0 · Invitations are limited per tenant and per address
+- 0.429.0 · Token sessions no longer manage or read tokens
+- 0.429.0 · PAT sessions are bound to their tenant; events record the write channel
+- 0.429.0 · resolveBillingOption is imported from its own path
+- 0.429.0 · Required number fields without a default start empty instead of 0
+
+### Manual migrations
+
+- [not-applicable] 0.429.0:0b12b9ae · 0.429.0 · AuthProviderBuildDeps is split, session store and tenant providers take AuthProviderBaseDeps
+- [not-applicable] 0.429.0:20fa9603 · 0.429.0 · resolveTokenVerifier needs redis and effectiveFeatures
+- [not-applicable] 0.429.0:1b41a673 · 0.429.0 · Credential revokers receive the registry
+- [migrated] 0.429.0:4c9bbc66 · 0.429.0 · Two new admin navs need a place in apps with their own workspaces
+- [not-applicable] 0.429.0:036af5c6 · 0.429.0 · Mounting audit twice with different `toggleable` options fails at boot
+- [not-applicable] 0.429.0:e2290746 · 0.429.0 · AuthPaths has a loginLink entry
+- [not-applicable] 0.429.0:0b8444bd · 0.429.0 · Invitations are limited per tenant and per address
+- [not-applicable] 0.429.0:44628d54 · 0.429.0 · Token sessions no longer manage or read tokens
+- [not-applicable] 0.429.0:351827ea · 0.429.0 · PAT sessions are bound to their tenant; events record the write channel
+- [migrated] 0.429.0:d9f24087 · 0.429.0 · resolveBillingOption is imported from its own path
+- [not-applicable] 0.429.0:2a89065c · 0.429.0 · Required number fields without a default start empty instead of 0
+
 ## [0.428.0-next-20261212114230-42c7194] - 2026-12-12
 
 ### Changed

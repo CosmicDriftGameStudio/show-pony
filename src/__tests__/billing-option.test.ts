@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { resolveBillingOption } from "@cosmicdrift/kumiko-server-runtime";
+import { resolveBillingOption } from "@cosmicdrift/kumiko-server-runtime/boot-options/billing";
 import { buildShowPonyBillingOption } from "../features/show-pony/billing/billing-option";
 import { priceToTierFromEnv, TIER_NAMES } from "../features/show-pony/tier-map";
 
