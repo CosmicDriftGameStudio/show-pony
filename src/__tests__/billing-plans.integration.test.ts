@@ -29,7 +29,7 @@ import type { ExtraRouteDefinition } from "@cosmicdrift/kumiko-framework/api";
 import { createTenantDb } from "@cosmicdrift/kumiko-framework/db";
 import type { TenantId } from "@cosmicdrift/kumiko-framework/engine";
 import { createTestUser } from "@cosmicdrift/kumiko-framework/seeding";
-import { resolveBillingOption } from "@cosmicdrift/kumiko-server-runtime";
+import { resolveBillingOption } from "@cosmicdrift/kumiko-server-runtime/boot-options/billing";
 import { type TestStack, unsafePushTables } from "@cosmicdrift/kumiko-testing/stack";
 import { buildShowPonyBillingOption } from "../features/show-pony/billing/billing-option";
 import { createShowPonyBillingFoundationFeature } from "../features/show-pony/billing/plan-catalog";

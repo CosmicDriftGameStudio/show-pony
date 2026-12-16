@@ -1,6 +1,6 @@
 {
-  "version": "0.428.0-next-20261212114230-42c7194",
-  "appliedAt": "2026-12-12T12:15:04.538609Z",
+  "version": "0.429.0",
+  "appliedAt": "2026-12-16T21:26:08.171273Z",
   "codemods": [
     {
       "version": "0.372.0",
@@ -3805,6 +3805,94 @@
       "resolution": "not-applicable",
       "reason": "grep: no ctx.events.archive/restore call in repo",
       "resolvedAt": "2026-12-11T11:36:39.550127Z"
+    },
+    {
+      "id": "0.429.0:0b12b9ae",
+      "version": "0.429.0",
+      "title": "AuthProviderBuildDeps is split, session store and tenant providers take AuthProviderBaseDeps",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"AuthProviderBuildDeps\", \"AuthProviderBaseDeps\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-16T21:26:05.955559Z"
+    },
+    {
+      "id": "0.429.0:20fa9603",
+      "version": "0.429.0",
+      "title": "resolveTokenVerifier needs redis and effectiveFeatures",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"resolveTokenVerifier\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-16T21:26:05.955559Z"
+    },
+    {
+      "id": "0.429.0:1b41a673",
+      "version": "0.429.0",
+      "title": "Credential revokers receive the registry",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"CredentialRevoker\", \"revokeAllUserCredentials\", \"revokeAllPatTokensForUser\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-16T21:26:05.955559Z"
+    },
+    {
+      "id": "0.429.0:e2290746",
+      "version": "0.429.0",
+      "title": "AuthPaths has a loginLink entry",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"AuthPaths\", \"DEFAULT_AUTH_PATHS\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-16T21:26:05.955559Z"
+    },
+    {
+      "id": "0.429.0:4c9bbc66",
+      "version": "0.429.0",
+      "title": "Two new admin navs need a place in apps with their own workspaces",
+      "resolution": "migrated",
+      "reason": "The tenant workspace in app-shell/feature.ts sets collectAdminArea tenant and collects the audit nav; boot validation does not report it as unreachable",
+      "resolvedAt": "2026-12-16T21:30:47.523502Z"
+    },
+    {
+      "id": "0.429.0:d9f24087",
+      "version": "0.429.0",
+      "title": "resolveBillingOption is imported from its own path",
+      "resolution": "migrated",
+      "reason": "The three billing tests import resolveBillingOption from boot-options/billing",
+      "resolvedAt": "2026-12-16T21:30:49.78274Z"
+    },
+    {
+      "id": "0.429.0:2a89065c",
+      "version": "0.429.0",
+      "title": "Required number fields without a default start empty instead of 0",
+      "resolution": "not-applicable",
+      "reason": "guestLimit and plusN are optional number fields, no required number field exists",
+      "resolvedAt": "2026-12-16T21:30:51.009813Z"
+    },
+    {
+      "id": "0.429.0:036af5c6",
+      "version": "0.429.0",
+      "title": "Mounting audit twice with different `toggleable` options fails at boot",
+      "resolution": "not-applicable",
+      "reason": "audit comes only from the composed stacks, no own copy with toggleable",
+      "resolvedAt": "2026-12-16T21:30:52.177685Z"
+    },
+    {
+      "id": "0.429.0:0b8444bd",
+      "version": "0.429.0",
+      "title": "Invitations are limited per tenant and per address",
+      "resolution": "not-applicable",
+      "reason": "Redis is always wired; no e2e suite invites more than 50 addresses per tenant or one address more than 5 times",
+      "resolvedAt": "2026-12-16T21:30:53.958226Z"
+    },
+    {
+      "id": "0.429.0:44628d54",
+      "version": "0.429.0",
+      "title": "Token sessions no longer manage or read tokens",
+      "resolution": "not-applicable",
+      "reason": "Nothing in the repo manages tokens with a token",
+      "resolvedAt": "2026-12-16T21:30:55.740113Z"
+    },
+    {
+      "id": "0.429.0:351827ea",
+      "version": "0.429.0",
+      "title": "PAT sessions are bound to their tenant; events record the write channel",
+      "resolution": "not-applicable",
+      "reason": "No token integration of the app calls an affected handler",
+      "resolvedAt": "2026-12-16T21:30:57.32225Z"
     }
   ]
 }
