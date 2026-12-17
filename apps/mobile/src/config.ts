@@ -9,9 +9,14 @@ export const SERVER_URL = rawServerUrl === undefined ? undefined : rawServerUrl.
 
 const rawWebUrl = process.env.EXPO_PUBLIC_KUMIKO_WEB_URL;
 
-/** Where "Open on the web" leads. A phone cannot resolve show-pony.localhost, so it may differ from the server address. */
+/** Where "Open on the web" leads. Locally it differs: the web app answers only on show-pony.localhost, the API on every address. */
 export const WEB_URL = rawWebUrl === undefined || rawWebUrl === "" ? SERVER_URL : rawWebUrl;
 
 export const APP_NAME = appJson.expo.name;
 
-export const APP_THEME: AppTheme = { defaultColorScheme: "auto", colors: showPonyColors };
+export const APP_THEME: AppTheme = {
+  defaultColorScheme: "auto",
+  // "system" would keep the platform's own blue on main buttons; this example shows the brand.
+  nativeLook: "brand",
+  colors: showPonyColors,
+};

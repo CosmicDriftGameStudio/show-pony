@@ -78,17 +78,19 @@ Follow the [Quickstart](#quickstart) until `bun dev` runs, then check from a sec
 curl -i http://127.0.0.1:4180/api/schema    # 401 missing_token: up, but the schema needs a sign-in
 ```
 
-Then build and start the app. Point it at your server with `EXPO_PUBLIC_KUMIKO_SERVER`:
+Then build and start the app:
 
 ```bash
 cd apps/mobile && bun install
-EXPO_PUBLIC_KUMIKO_SERVER=http://127.0.0.1:4180 bunx expo run:ios       # iPhone simulator
-EXPO_PUBLIC_KUMIKO_SERVER=http://10.0.2.2:4180 bunx expo run:android    # Android emulator
+export EXPO_PUBLIC_KUMIKO_SERVER=http://127.0.0.1:4180              # the API the app talks to
+export EXPO_PUBLIC_KUMIKO_WEB_URL=http://show-pony.localhost:4180   # pages the app opens in the browser
+bunx expo run:ios                                                   # iPhone simulator
+adb reverse tcp:4180 tcp:4180 && bunx expo run:android              # Android emulator or phone on USB
 ```
 
-The address depends on where the app runs: `127.0.0.1` in the iPhone simulator, `10.0.2.2` in the Android emulator (that is how it reaches your computer), and your computer's LAN address (for example `http://192.168.1.20:4180`) on a real phone. A phone cannot resolve `show-pony.localhost`. If the variable is missing, the app says so on its first screen.
+There are two addresses because the server tells its websites apart by host name: the API answers on every address, the web app only on `show-pony.localhost`. `adb reverse` makes port 4180 of the Android device lead to your computer. An iPhone on the same Wi-Fi uses your computer's LAN address as `EXPO_PUBLIC_KUMIKO_SERVER` (for example `http://192.168.1.20:4180`); links to the web app do not work there. If the server address is missing, the app says so on its first screen.
 
-Sign in with `admin@show-pony.local` / `changeme`. You see the host workspace: the event list, the event form and the guest list, drawn from the schema. The account decides the tenant, not the address you typed, so the IP address works the same as `show-pony.localhost`.
+Sign in with `admin@show-pony.local` / `changeme`. You see the host workspace: the event list, the event form and the guest list, drawn from the schema. The account decides the tenant, not the address the app talks to. The free plan holds one event: with a second one the app shows the server's limit message.
 
 `bun run typecheck`, `bun run test` and `bun run bundle` (a Metro bundle for both platforms, no native build) in `apps/mobile` are what CI runs.
 
