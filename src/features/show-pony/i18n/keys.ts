@@ -72,6 +72,10 @@ export const showPonyTranslations = {
 
   "showpony:action.check-in": { de: "Ist da", en: "Check in" },
   "showpony:action.undo-check-in": { de: "Rückgängig", en: "Undo" },
+  "showpony:action.undo-check-in.confirm": {
+    de: "Die Ankunftszeit dieses Gastes wird gelöscht.",
+    en: "This removes the guest's arrival time.",
+  },
   "showpony:action.guests": { de: "Gäste", en: "Guests" },
   "showpony:action.invite": { de: "Einladung teilen", en: "Share invitation" },
 
