@@ -130,7 +130,7 @@ A tapped link in a messenger opens the browser, not the app. Opening the app dir
 
 ### Check-in: one change on the server, three clients
 
-Checking guests in needed no code in the app. `src/features/show-pony/handlers/rsvp-check-in.write.ts` holds the two handlers, and `rowActions` of the guest list in `register/screens.ts` offers them: a button in the web table, a swipe and a menu entry on iPhone and Android.
+Checking guests in needed no code in the app. `rsvp-check-in.write.ts` and `rsvp-undo-check-in.write.ts` in `src/features/show-pony/handlers/` are the two handlers, and `rowActions` of the guest list in `register/screens.ts` offers them: a button in the web table, a swipe and a menu entry on iPhone and Android.
 
 ### Custom screens
 

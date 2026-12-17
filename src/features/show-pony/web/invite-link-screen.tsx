@@ -6,16 +6,11 @@ import {
   useQuery,
   useTranslation,
 } from "@cosmicdrift/kumiko-renderer";
+import { Stack } from "@cosmicdrift/kumiko-renderer/web";
 import type { ReactNode } from "react";
-import { inviteLinkOf } from "../invite-link.shared";
+import { eventStartText, inviteLinkOf } from "../invite-link.shared";
 
 type ActiveTenant = { readonly key: string };
-
-function formatStart(startsAt: string, locale: string): string {
-  const date = new Date(startsAt);
-  if (Number.isNaN(date.getTime())) return startsAt;
-  return new Intl.DateTimeFormat(locale, { dateStyle: "full", timeStyle: "short" }).format(date);
-}
 
 export function ShowPonyInviteLink(): ReactNode {
   const t = useTranslation();
@@ -43,10 +38,10 @@ export function ShowPonyInviteLink(): ReactNode {
     tenantKey: tenantQuery.data.key,
     slug,
   });
-  const date = formatStart(startsAt, locale);
+  const date = eventStartText(startsAt, locale);
 
   return (
-    <div className="flex flex-col gap-4">
+    <Stack gap="md">
       <Heading variant="page">{title}</Heading>
       <Text variant="muted">{date}</Text>
       <Text variant="code" testId="invite-link-url">
@@ -71,6 +66,6 @@ export function ShowPonyInviteLink(): ReactNode {
           {t("showpony:invite.view")}
         </Link>
       </div>
-    </div>
+    </Stack>
   );
 }
