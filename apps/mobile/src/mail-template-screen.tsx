@@ -72,7 +72,7 @@ export function MailTemplateScreen(): ReactNode {
   );
 
   const failed = list.error !== null || stored.error !== null;
-  const loading = !failed && (list.data === null || (shown !== undefined && stored.data === null));
+  const loading = (list.loading && list.data === null) || (stored.loading && stored.data === null);
   const webAddress = `${WEB_URL ?? ""}${formatPath({
     screenId: MAIL_EDITOR_SCREEN_ID,
     ...(nav.route?.workspaceId !== undefined && { workspaceId: nav.route.workspaceId }),
