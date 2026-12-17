@@ -38,6 +38,7 @@ export function InviteHome({
     >
       <Text variant="muted">{APP_NAME}</Text>
       <Heading variant="page">{t("mobile.invite.home.title")}</Heading>
+      <Text variant="muted">{t("mobile.invite.home.intro")}</Text>
       <Field
         id="invite-link"
         label={t("mobile.invite.home.linkLabel")}
@@ -57,11 +58,9 @@ export function InviteHome({
             setLink(next);
             setRejected(false);
           }}
-          placeholder={t("mobile.invite.home.linkPlaceholder")}
           hasError={rejected}
         />
       </Field>
-      <Text variant="muted">{t("mobile.invite.home.noAccount")}</Text>
       <Button testId="invite-open" onClick={openInvitation}>
         {t("mobile.invite.home.open")}
       </Button>

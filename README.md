@@ -99,7 +99,7 @@ There are two addresses because the server tells its websites apart by host name
 
 The app starts without a sign-in, for guests: paste `http://demo.show-pony.localhost:4180/e/rooftop-launch` and you see the invitation and can reply. The link decides the tenant, as in the browser.
 
-To host, tap **Sign in** and use `admin@show-pony.local` / `changeme`. You see the host workspace: the event list, the event form and the guest list, drawn from the schema. To check a guest in at the door, swipe the row on an iPhone or open its ⋮ menu on Android; an event's menu shares its invitation link and opens its guests. The account decides the tenant, not the address the app talks to: this one opens the `demo` tenant. The free plan holds one event: with a second one the app shows the server's limit message, like the web app does.
+To host, tap **Sign in** and use `admin@show-pony.local` / `changeme`. You see the host workspace: the event list, the event form and the guest list, drawn from the schema. At the door, tap **Check in** on a guest's row; an event's menu shares its invitation link and opens its guests. The account decides the tenant, not the address the app talks to: this one opens the `demo` tenant. The free plan holds one event: with a second one the app shows the server's limit message, like the web app does.
 
 `bun run typecheck`, `bun run test` and `bun run bundle` (a Metro bundle for both platforms, no native build) in `apps/mobile` are what CI runs.
 
@@ -130,7 +130,7 @@ A tapped link in a messenger opens the browser, not the app. Opening the app dir
 
 ### Check-in: one change on the server, three clients
 
-Checking guests in needed no code in the app. `rsvp-check-in.write.ts` and `rsvp-undo-check-in.write.ts` in `src/features/show-pony/handlers/` are the two handlers, and `rowActions` of the guest list in `register/screens.ts` offers them: a button in the web table, a swipe on the iPhone (Android keeps the swipe for deleting), and a menu entry on both.
+Checking guests in needed no code in the app. `rsvp-check-in.write.ts` and `rsvp-undo-check-in.write.ts` in `src/features/show-pony/handlers/` are the two handlers, and `rowActions` of the guest list in `register/screens.ts` offers them: a button on every row, on the web, the iPhone and Android, because the action sets `display: "button"`.
 
 ### Custom screens
 

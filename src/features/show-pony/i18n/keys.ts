@@ -71,7 +71,7 @@ export const showPonyTranslations = {
   "showpony:entity:rsvp:field:arrivedAt": { de: "Da seit", en: "Arrived" },
 
   "showpony:action.check-in": { de: "Ist da", en: "Check in" },
-  "showpony:action.undo-check-in": { de: "Zurücknehmen", en: "Undo check-in" },
+  "showpony:action.undo-check-in": { de: "Rückgängig", en: "Undo" },
   "showpony:action.guests": { de: "Gäste", en: "Guests" },
   "showpony:action.invite": { de: "Einladung teilen", en: "Share invitation" },
 

@@ -4,8 +4,7 @@ export const inviteTranslations: TranslationsByLocale = {
   en: {
     "mobile.invite.home.title": "Got an invitation?",
     "mobile.invite.home.linkLabel": "Invitation link",
-    "mobile.invite.home.linkPlaceholder": "Paste the link from your invitation",
-    "mobile.invite.home.noAccount": "You don't need an account.",
+    "mobile.invite.home.intro": "Paste the link from your invitation. You don't need an account.",
     "mobile.invite.home.open": "Open invitation",
     "mobile.invite.home.badLink":
       "That doesn't look like an invitation link. Copy the link from your invitation and paste it here.",
@@ -51,7 +50,7 @@ export const inviteTranslations: TranslationsByLocale = {
     "mobile.invite.done.answer": "Your answer: {answer}",
     "mobile.invite.done.plus": "Bringing {count} more",
     "mobile.invite.done.change": "To change your reply, ask the person who invited you.",
-    "mobile.invite.openBrowser": "Open in browser",
+    "mobile.invite.openBrowser": "View on the website",
     "mobile.invite.openBrowserFailed": "The browser could not be opened.",
     "mobile.inviteLink.loading": "Loading your invitation link",
     "mobile.inviteLink.error": "The invitation link could not be created.",
@@ -67,8 +66,7 @@ export const inviteTranslations: TranslationsByLocale = {
   de: {
     "mobile.invite.home.title": "Du bist eingeladen?",
     "mobile.invite.home.linkLabel": "Einladungslink",
-    "mobile.invite.home.linkPlaceholder": "Link aus deiner Einladung einfügen",
-    "mobile.invite.home.noAccount": "Du brauchst kein Konto.",
+    "mobile.invite.home.intro": "Füge den Link aus deiner Einladung ein. Du brauchst kein Konto.",
     "mobile.invite.home.open": "Einladung öffnen",
     "mobile.invite.home.badLink":
       "Das sieht nicht nach einem Einladungslink aus. Kopiere den Link aus deiner Einladung und füge ihn hier ein.",
@@ -114,7 +112,7 @@ export const inviteTranslations: TranslationsByLocale = {
     "mobile.invite.done.answer": "Deine Antwort: {answer}",
     "mobile.invite.done.plus": "Du bringst {count} weitere mit",
     "mobile.invite.done.change": "Für Änderungen frage die Person, die dich eingeladen hat.",
-    "mobile.invite.openBrowser": "Im Browser öffnen",
+    "mobile.invite.openBrowser": "Auf der Webseite ansehen",
     "mobile.invite.openBrowserFailed": "Der Browser konnte nicht geöffnet werden.",
     "mobile.inviteLink.loading": "Einladungslink wird geladen",
     "mobile.inviteLink.error": "Der Einladungslink konnte nicht erstellt werden.",
