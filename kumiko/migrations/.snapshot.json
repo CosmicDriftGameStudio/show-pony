@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T05:39:55.875Z",
+  "generatedAt": "2026-12-17T08:21:19.481Z",
   "tables": [
     {
       "tableName": "read_config_values",
@@ -706,6 +706,11 @@
         {
           "name": "plus_n",
           "pgType": "integer",
+          "notNull": false
+        },
+        {
+          "name": "arrived_at",
+          "pgType": "timestamptz",
           "notNull": false
         },
         {
