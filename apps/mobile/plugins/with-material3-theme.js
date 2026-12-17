@@ -1,5 +1,6 @@
 // The Material date picker and the M3 dialogs need a Material Components theme; the Expo template
 // ships AppCompat, whose theme the picker rejects with "requires materialCalendarTheme".
+// Copy of the Kumiko native-shell template; only readBrandTokens differs. The branches ShowPony never reaches stay, so a template update can be diffed.
 const fs = require("node:fs");
 const path = require("node:path");
 
@@ -14,7 +15,7 @@ const PICKER_HEADER_TEXT_COLOR = "m3_picker_header_text";
 const INACTIVE_HEADER_ALPHA = "0.6";
 const HEX_COLOR = /^#[0-9a-fA-F]{6,8}$/;
 
-// Same shares and rounding as packages/renderer/src/native/surface-container.ts; a test compares both.
+// Same shares and rounding as packages/renderer/src/native/surface-container.ts of the Kumiko repo.
 const SHARES = {
   primaryContainer: 0.18,
   onPrimaryContainerInk: 0.7,

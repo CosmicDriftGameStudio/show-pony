@@ -8,7 +8,8 @@ const HTML_ENTITIES: Readonly<Record<string, string>> = {
 };
 
 /** Stored mail bodies are HTML with `<span data-variable>` slots; the phone shows them as plain text with `{name}` slots. */
-export function mailPlainText(html: string): string {
+export function mailPlainText(html: unknown): string {
+  if (typeof html !== "string") return "";
   return html
     .replace(/<span[^>]*data-variable="([^"]+)"[^>]*><\/span>/g, "{$1}")
     .replace(/<br\s*\/?>/gi, "\n")

@@ -7,12 +7,15 @@ import { Platform } from "react-native";
 
 type SymbolProps = ComponentProps<NonNullable<NativeSystemControls["Symbol"]>>;
 
-export function SystemSymbol({ name, size, color }: SymbolProps): ReactNode {
-  const symbol = Platform.OS === "android" ? materialSymbolFor(name) : sfSymbolFor(name);
-  if (symbol === undefined) return null;
+function symbolNameOf(name: string): ComponentProps<typeof SymbolView>["name"] | undefined {
+  if (Platform.OS !== "android") return sfSymbolFor(name);
+  const material = materialSymbolFor(name);
   // The renderer cannot depend on expo-symbols, so its Material table is plain strings; a name the font lacks draws nothing.
-  const symbolName =
-    Platform.OS === "android" ? { android: symbol as AndroidSymbol } : sfSymbolFor(name);
+  return material === undefined ? undefined : { android: material as AndroidSymbol };
+}
+
+export function SystemSymbol({ name, size, color }: SymbolProps): ReactNode {
+  const symbolName = symbolNameOf(name);
   if (symbolName === undefined) return null;
   // SymbolView would announce the localized symbol name and prefix every row label.
   return (

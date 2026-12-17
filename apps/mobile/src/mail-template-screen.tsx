@@ -7,7 +7,7 @@ import {
   useQuery,
   useTranslation,
 } from "@cosmicdrift/kumiko-renderer";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { Linking, ScrollView, StyleSheet } from "react-native";
 import { WEB_URL } from "./config.ts";
 import {
@@ -23,7 +23,7 @@ export const MAIL_EDITOR_SCREEN_ID = "mail-editor";
 const LIST_QUERY = "template-resolver:query:list";
 const FIND_BY_ID_QUERY = "template-resolver:query:find-by-id";
 
-type StoredTemplate = { readonly id: string; readonly content: string; readonly meta: unknown };
+type StoredTemplate = { readonly id: string; readonly content: unknown; readonly meta: unknown };
 
 export const mailTemplateTranslations: TranslationsByLocale = {
   en: {
@@ -34,6 +34,7 @@ export const mailTemplateTranslations: TranslationsByLocale = {
     "mobile.mail.missing": "This mail template does not exist.",
     "mobile.mail.readOnly": "The phone shows the template to read. Editing happens in the web app.",
     "mobile.mail.openWeb": "Open the editor on the web",
+    "mobile.mail.openFailed": "The web app could not be opened.",
   },
   de: {
     "mobile.mail.subject": "Betreff",
@@ -44,6 +45,7 @@ export const mailTemplateTranslations: TranslationsByLocale = {
     "mobile.mail.readOnly":
       "Das Telefon zeigt die Vorlage nur zum Lesen. Bearbeitet wird in der Web-App.",
     "mobile.mail.openWeb": "Editor im Web öffnen",
+    "mobile.mail.openFailed": "Die Web-App konnte nicht geöffnet werden.",
   },
 };
 
@@ -54,6 +56,7 @@ export function MailTemplateScreen(): ReactNode {
   const t = useTranslation();
   const nav = useNav();
   const uiLocale = useLocale().locale();
+  const [openFailed, setOpenFailed] = useState(false);
   const slug = nav.searchParams["slug"] ?? "";
 
   const list = useQuery<readonly TemplateSummary[]>(LIST_QUERY, {
@@ -69,7 +72,7 @@ export function MailTemplateScreen(): ReactNode {
 
   const failed = list.error !== null || stored.error !== null;
   const loading = !failed && (list.data === null || (shown !== undefined && stored.data === null));
-  const webAddress = `${(WEB_URL ?? "").replace(/\/+$/, "")}${formatPath({
+  const webAddress = `${WEB_URL ?? ""}${formatPath({
     screenId: MAIL_EDITOR_SCREEN_ID,
     ...(nav.route?.workspaceId !== undefined && { workspaceId: nav.route.workspaceId }),
   })}?slug=${encodeURIComponent(slug)}`;
@@ -99,11 +102,13 @@ export function MailTemplateScreen(): ReactNode {
       <Button
         variant="secondary"
         onClick={() => {
-          Linking.openURL(webAddress).catch(() => {});
+          setOpenFailed(false);
+          Linking.openURL(webAddress).catch(() => setOpenFailed(true));
         }}
       >
         {t("mobile.mail.openWeb")}
       </Button>
+      {openFailed ? <Banner variant="error">{t("mobile.mail.openFailed")}</Banner> : null}
     </ScrollView>
   );
 }

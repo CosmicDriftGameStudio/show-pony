@@ -7,6 +7,10 @@ describe("mailPlainText", () => {
       '<h2>Thanks, <span data-variable="name"></span></h2><p>You are &quot;in&quot; for <span data-variable="eventTitle"></span>.</p>';
     expect(mailPlainText(html)).toBe('Thanks, {name}\n\nYou are "in" for {eventTitle}.');
   });
+
+  test("a template without a body is empty text", () => {
+    expect(mailPlainText(null)).toBe("");
+  });
 });
 
 describe("mailSubjectOf", () => {
