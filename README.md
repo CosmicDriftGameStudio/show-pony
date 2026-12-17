@@ -99,7 +99,7 @@ There are two addresses because the server tells its websites apart by host name
 
 The app starts without a sign-in, for guests: paste `http://demo.show-pony.localhost:4180/e/rooftop-launch` and you see the invitation and can reply. The link decides the tenant, as in the browser.
 
-To host, tap **Sign in** and use `admin@show-pony.local` / `changeme`. You see the host workspace: the event list, the event form and the guest list, drawn from the schema. Swipe a guest to check them in at the door; an event's menu shares its invitation link and opens its guests. The account decides the tenant, not the address the app talks to: this one opens the `demo` tenant. The free plan holds one event: with a second one the app shows the server's limit message, like the web app does.
+To host, tap **Sign in** and use `admin@show-pony.local` / `changeme`. You see the host workspace: the event list, the event form and the guest list, drawn from the schema. To check a guest in at the door, swipe the row on an iPhone or open its ⋮ menu on Android; an event's menu shares its invitation link and opens its guests. The account decides the tenant, not the address the app talks to: this one opens the `demo` tenant. The free plan holds one event: with a second one the app shows the server's limit message, like the web app does.
 
 `bun run typecheck`, `bun run test` and `bun run bundle` (a Metro bundle for both platforms, no native build) in `apps/mobile` are what CI runs.
 
@@ -130,7 +130,7 @@ A tapped link in a messenger opens the browser, not the app. Opening the app dir
 
 ### Check-in: one change on the server, three clients
 
-Checking guests in needed no code in the app. `rsvp-check-in.write.ts` and `rsvp-undo-check-in.write.ts` in `src/features/show-pony/handlers/` are the two handlers, and `rowActions` of the guest list in `register/screens.ts` offers them: a button in the web table, a swipe and a menu entry on iPhone and Android.
+Checking guests in needed no code in the app. `rsvp-check-in.write.ts` and `rsvp-undo-check-in.write.ts` in `src/features/show-pony/handlers/` are the two handlers, and `rowActions` of the guest list in `register/screens.ts` offers them: a button in the web table, a swipe on the iPhone (Android keeps the swipe for deleting), and a menu entry on both.
 
 ### Custom screens
 
@@ -153,7 +153,7 @@ To find out which parts of your schema the native app cannot draw yet, run a dev
 
 Copy `apps/mobile` into your repo and `src/theme-colors.ts` next to it, so that the app still finds it at `../../src/theme-colors.ts` (if it moves, change the import in `src/config.ts` and `plugins/with-material3-theme.js` and the folder in `metro.config.js`). Then change:
 
-1. `app.json`: `name`, `slug`, `scheme`, `ios.bundleIdentifier`, `android.package` and the icon background, plus `assets/icon.png`.
+1. `app.json`: `name`, `slug`, `scheme`, `ios.bundleIdentifier`, `android.package` and the icon background, plus `assets/icon.png`. Keep the `NSAppTransportSecurity` entry while you develop: without it an iPhone refuses `http://<tenant>.localhost`, so no invitation opens.
 2. The colors in `src/theme-colors.ts`, one entry per name with a light and a dark value: `primary: { light: "#7c3aed", dark: "#a78bfa" }`. `primary`, `primary-foreground`, `background` and `foreground` are enough to start; the renderer has defaults for the rest.
 3. Our own screens: delete `src/mail-template-screen.tsx`, `src/mail-text.ts`, `src/invite-link-screen.tsx`, `src/invite/` and the tests, and take their imports, translations, the `customScreens` entries and `signedOutHome` out of `App.tsx`. Without `signedOutHome` the app starts with the sign-in. Put your own screens there instead, or none.
 4. The server address.

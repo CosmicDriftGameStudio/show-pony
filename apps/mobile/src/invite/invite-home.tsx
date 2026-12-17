@@ -48,11 +48,10 @@ export function InviteHome({
         }
       >
         <Input
-          kind="text"
+          kind="textarea"
+          rows={2}
           id="invite-link"
           name="invite-link"
-          testId="invite-link-input"
-          format="url"
           value={link}
           onChange={(next) => {
             setLink(next);
