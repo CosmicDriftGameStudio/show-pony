@@ -34,9 +34,6 @@
     },
   },
   "overrides": {
-    "brace-expansion": "^5.1.2",
-    "hono": "^4.13.23",
-    "ip-address": "^10.7.7",
     "react": "19.3.1",
     "react-dom": "19.3.1",
   },
