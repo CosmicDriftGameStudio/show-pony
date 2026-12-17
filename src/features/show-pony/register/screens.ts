@@ -89,7 +89,8 @@ export const rsvpListScreen: EntityListScreenDefinition = {
     { field: "note", hideOnNarrow: true },
   ],
   pageSize: 50,
-  defaultSort: { field: "status", dir: "asc" },
+  // Accepted replies first: they are the ones the host looks for at the door.
+  defaultSort: { field: "status", dir: "desc" },
   rowActions: [
     {
       id: "check-in",
@@ -109,7 +110,10 @@ export const rsvpListScreen: EntityListScreenDefinition = {
       icon: "undo",
       // Both buttons take the same spot: without a question a quick double tap checks in and takes it back.
       confirm: "showpony:action.undo-check-in.confirm",
-      confirmTitle: "showpony:action.undo-check-in.confirm-title",
+      confirmTitle: {
+        key: "showpony:action.undo-check-in.confirm-title",
+        params: { name: "name" },
+      },
       confirmLabel: "showpony:action.undo-check-in.confirm-label",
       visible: { field: "arrivedAt", ne: null },
     },
