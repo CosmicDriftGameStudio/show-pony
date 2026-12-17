@@ -10,8 +10,6 @@ import { PageSection, Stack } from "@cosmicdrift/kumiko-renderer/web";
 import type { ReactNode } from "react";
 import { eventStartText, inviteLinkOf } from "../invite-link.shared";
 
-type ActiveTenant = { readonly key: string };
-
 export function ShowPonyInviteLink(): ReactNode {
   return (
     <PageSection maxWidth="3xl">
@@ -25,7 +23,7 @@ function InviteLinkContent(): ReactNode {
   const locale = useLocale().locale();
   const { searchParams } = useNav();
   const { Banner, Heading, Text, Link, CopyButton, ShareButton } = usePrimitives();
-  const tenantQuery = useQuery<ActiveTenant | null>(TenantQueries.me, {});
+  const tenantQuery = useQuery<{ readonly key?: unknown } | null>(TenantQueries.me, {});
 
   const slug = searchParams["slug"];
   const title = searchParams["title"] ?? "";
@@ -37,13 +35,14 @@ function InviteLinkContent(): ReactNode {
   if (tenantQuery.loading) {
     return <Banner variant="loading">{t("showpony:invite.loading")}</Banner>;
   }
-  if (tenantQuery.error !== null || tenantQuery.data === null) {
+  const tenantKey = tenantQuery.data?.key;
+  if (tenantQuery.error !== null || typeof tenantKey !== "string" || tenantKey === "") {
     return <Banner variant="error">{t("showpony:invite.error")}</Banner>;
   }
 
   const link = inviteLinkOf({
     appOrigin: window.location.origin,
-    tenantKey: tenantQuery.data.key,
+    tenantKey,
     slug,
   });
   const date = eventStartText(startsAt, locale);

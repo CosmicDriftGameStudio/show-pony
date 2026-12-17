@@ -10,13 +10,12 @@ export const rsvpUndoCheckInHandler = defineWriteHandler({
   description:
     "Takes back a wrongly ticked-off guest by clearing the arrival time on their reply; the guest's answer stays unchanged; Admin only.",
   handler: async (event, ctx) => {
-    const row = await ctx.db.fetchOne(rsvpTable, { id: event.payload.id });
+    const row = await ctx.db.fetchOne<{ version: number }>(rsvpTable, { id: event.payload.id });
     if (!row) return failNotFound("rsvp", event.payload.id);
     return rsvpExecutor.update(
-      { id: event.payload.id, changes: { arrivedAt: null } },
+      { id: event.payload.id, version: row.version, changes: { arrivedAt: null } },
       event.user,
       ctx.db,
-      { skipOptimisticLock: true },
     );
   },
 });

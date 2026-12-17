@@ -15,6 +15,7 @@ export default defineAppE2eConfig({
     "verify-invite-stack.spec.ts",
     "system-check.spec.ts",
     "login-page.spec.ts",
+    "guest-check-in.spec.ts",
   ],
   env: { BASE_DOMAIN: "localhost" }, // hostDispatch only treats BASE_DOMAIN as the apex host
 });

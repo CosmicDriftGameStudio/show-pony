@@ -89,7 +89,7 @@ export const rsvpListScreen: EntityListScreenDefinition = {
     { field: "note", hideOnNarrow: true },
   ],
   pageSize: 50,
-  // Accepted replies first: they are the ones the host looks for at the door.
+  // Sorted by the stored word (yes, no, maybe): accepted replies come first, the ones the host looks for at the door.
   defaultSort: { field: "status", dir: "desc" },
   rowActions: [
     {
