@@ -97,7 +97,9 @@ adb reverse tcp:4180 tcp:4180 && bunx expo run:android              # Android em
 
 There are two addresses because the server tells its websites apart by host name: the API answers on every address, the web app only on `show-pony.localhost`. `adb reverse` makes port 4180 of the Android device lead to your computer. An iPhone on the same Wi-Fi uses your computer's LAN address as `EXPO_PUBLIC_KUMIKO_SERVER` (for example `http://192.168.1.20:4180`); links to the web app do not work there. We run this example in the simulator and the emulator, so start with those. If the server address is missing, the app says so on its first screen.
 
-Sign in with `admin@show-pony.local` / `changeme`. You see the host workspace: the event list, the event form and the guest list, drawn from the schema. The account decides the tenant, not the address the app talks to: this one opens the `demo` tenant. The free plan holds one event: with a second one the app shows the server's limit message, like the web app does.
+The app starts without a sign-in, for guests: paste `http://demo.show-pony.localhost:4180/e/rooftop-launch` and you see the invitation and can reply. The link decides the tenant, as in the browser.
+
+To host, tap **Sign in** and use `admin@show-pony.local` / `changeme`. You see the host workspace: the event list, the event form and the guest list, drawn from the schema. Swipe a guest to check them in at the door; an event's menu shares its invitation link and opens its guests. The account decides the tenant, not the address the app talks to: this one opens the `demo` tenant. The free plan holds one event: with a second one the app shows the server's limit message, like the web app does.
 
 `bun run typecheck`, `bun run test` and `bun run bundle` (a Metro bundle for both platforms, no native build) in `apps/mobile` are what CI runs.
 
@@ -105,10 +107,12 @@ Sign in with `admin@show-pony.local` / `changeme`. You see the host workspace: t
 
 | File | Purpose |
 |---|---|
-| `apps/mobile/App.tsx` | the one place that mounts `<KumikoNativeRoot …>`: server address, name, colors, translations, our one custom screen |
+| `apps/mobile/App.tsx` | the one place that mounts `<KumikoNativeRoot …>`: server address, name, colors, translations, our own screens |
 | `apps/mobile/src/config.ts` | server address from `EXPO_PUBLIC_KUMIKO_SERVER`, app name, theme |
 | `src/theme-colors.ts` (repo root) | the brand colors, shared with the web theme |
-| `apps/mobile/src/mail-template-screen.tsx` | our one native screen, the read-only mail preview |
+| `apps/mobile/src/invite/` | what people see without an account: the start page, the invitation and the reply form (`signedOutHome`) |
+| `apps/mobile/src/invite-link-screen.tsx` | an event's invitation link with the phone's share menu |
+| `apps/mobile/src/mail-template-screen.tsx` | the read-only mail preview |
 | `apps/mobile/src/mail-text.ts` | turns the template HTML into plain text for that screen (with a unit test) |
 | `apps/mobile/device-controls.ts` | the phone features the app uses: platform controls, clipboard, secure token storage |
 | `apps/mobile/src/symbol.tsx` | system icons (SF Symbols on iPhone, Material icons on Android) |
@@ -116,9 +120,21 @@ Sign in with `admin@show-pony.local` / `changeme`. You see the host workspace: t
 
 Everything else comes from `@cosmicdrift/kumiko-renderer`: sign-in, navigation, lists, forms, dialogs and the toolbar.
 
-### The one custom screen
+### Pages without an account
 
-Some screens only exist on the web. The mail editor is one of them: it is a rich text designer. On the phone, `mail-template-screen.tsx` replaces it with a read-only view: the subject and text of the mail template (`showpony:notify:rsvp-confirmation`), read with the existing `template-resolver:query:list` and `find-by-id` queries, and a button that opens the editor in the browser (which asks for its own sign-in). It only uses the renderer's primitives, `usePrimitives` and `useQuery`, so it is a model for your own screens:
+Everything a signed-in host sees comes from the schema. A guest has no session and gets no schema, so the app draws the invitation itself: `signedOutHome` in `App.tsx` takes any component and shows it until someone signs in. `src/invite/` is that component, with its own small navigation. It asks the server through the same two anonymous handlers as the web page (`showpony:query:event:by-slug` and `showpony:write:rsvp:submit`).
+
+The server finds the tenant by its subdomain, so these calls go to the address in the invitation link. `invite-link.ts` accepts only links below your own web address; a guest's name and email can't be sent to a foreign server.
+
+A tapped link in a messenger opens the browser, not the app. Opening the app directly needs universal links (iPhone) and app links (Android), which are tied to your own domain and signing keys, so this example leaves them out.
+
+### Check-in: one change on the server, three clients
+
+Checking guests in needed no code in the app. `src/features/show-pony/handlers/rsvp-check-in.write.ts` holds the two handlers, and `rowActions` of the guest list in `register/screens.ts` offers them: a button in the web table, a swipe and a menu entry on iPhone and Android.
+
+### Custom screens
+
+Some screens only exist on the web. The mail editor is one of them: it is a rich text designer. On the phone, `mail-template-screen.tsx` replaces it with a read-only view: the subject and text of the mail template (`showpony:notify:rsvp-confirmation`), read with the existing `template-resolver:query:list` and `find-by-id` queries, and a button that opens the editor in the browser (which asks for its own sign-in). `invite-link-screen.tsx` is the second one: a small web page (`invite-link`) drawn natively to use the phone's share menu. Both only use the renderer's primitives, `usePrimitives` and `useQuery`, so they are models for your own screens:
 
 1. Find the id: the `id` you gave the screen on the server, as in `src/features/show-pony/register/screens.ts` (`mail-editor` comes from a bundled feature). The screen and its menu entry (`register/nav.ts`) live on the server; the app only supplies the drawing. For a screen the app cannot draw, the Metro terminal prints the id (see below).
 2. Write the component.
@@ -139,7 +155,7 @@ Copy `apps/mobile` into your repo and `src/theme-colors.ts` next to it, so that 
 
 1. `app.json`: `name`, `slug`, `scheme`, `ios.bundleIdentifier`, `android.package` and the icon background, plus `assets/icon.png`.
 2. The colors in `src/theme-colors.ts`, one entry per name with a light and a dark value: `primary: { light: "#7c3aed", dark: "#a78bfa" }`. `primary`, `primary-foreground`, `background` and `foreground` are enough to start; the renderer has defaults for the rest.
-3. Our mail screen: delete `src/mail-template-screen.tsx`, `src/mail-text.ts` and its test, and take the import, `mailTemplateTranslations` and the `customScreens` entry out of `App.tsx`. Put your own screen there instead, or none.
+3. Our own screens: delete `src/mail-template-screen.tsx`, `src/mail-text.ts`, `src/invite-link-screen.tsx`, `src/invite/` and the tests, and take their imports, translations, the `customScreens` entries and `signedOutHome` out of `App.tsx`. Without `signedOutHome` the app starts with the sign-in. Put your own screens there instead, or none.
 4. The server address.
 
 See the [Kumiko docs](https://docs.kumiko.rocks/en/) for the framework side.

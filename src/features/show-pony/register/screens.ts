@@ -48,6 +48,8 @@ export const eventListScreen: EntityListScreenDefinition = {
 export const inviteLinkScreen: CustomScreenDefinition = {
   id: "invite-link",
   type: "custom",
+  description:
+    "Shows the public invitation link of one event, opened from the event list, with buttons to copy, share and view it.",
   renderer: { react: { __component: "ShowPonyInviteLink" } },
   // Opened from an event row, so it has no menu entry.
   dormant: true,
