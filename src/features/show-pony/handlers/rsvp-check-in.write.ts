@@ -12,19 +12,21 @@ export const rsvpCheckInHandler = defineWriteHandler({
   description:
     "Ticks a guest off at the door by recording the arrival time on their reply, whatever the guest answered (yes, maybe or no); a guest who is already ticked off keeps the first arrival time; Admin only.",
   handler: async (event, ctx) => {
-    const row = await ctx.db.fetchOne<{ arrivedAt: Temporal.Instant | null }>(rsvpTable, {
-      id: event.payload.id,
-    });
+    const row = await ctx.db.fetchOne<{ arrivedAt: Temporal.Instant | null; version: number }>(
+      rsvpTable,
+      { id: event.payload.id },
+    );
     if (!row) return failNotFound("rsvp", event.payload.id);
     // Writing the stored time back keeps the first arrival on a repeated tap and still answers with the executor's result.
     return rsvpExecutor.update(
       {
         id: event.payload.id,
+        // Two phones at the door: without the version, a check-in could bring back a time the other one just took back.
+        version: row.version,
         changes: { arrivedAt: row.arrivedAt ?? getTemporal().Now.instant() },
       },
       event.user,
       ctx.db,
-      { skipOptimisticLock: true },
     );
   },
 });

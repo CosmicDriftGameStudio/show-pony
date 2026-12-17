@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { inviteLinkOf, parseInviteLink } from "./invite-link.ts";
+import { canHoldInvites, inviteLinkOf, parseInviteLink } from "./invite-link.ts";
 
 const WEB = "https://show-pony.kumiko.rocks";
 const OK = { origin: "https://acme.show-pony.kumiko.rocks", slug: "summer-party" };
@@ -62,6 +62,14 @@ describe("parseInviteLink", () => {
 
   test("accepts nothing when the web address itself is unusable", () => {
     expect(parseInviteLink("acme.show-pony.kumiko.rocks/e/x", "not a url")).toBeUndefined();
+  });
+});
+
+describe("canHoldInvites", () => {
+  test("a host name can, an IP address and an empty address cannot", () => {
+    expect(canHoldInvites("http://show-pony.localhost:4180")).toBe(true);
+    expect(canHoldInvites("http://127.0.0.1:4180")).toBe(false);
+    expect(canHoldInvites("")).toBe(false);
   });
 });
 

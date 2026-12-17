@@ -95,7 +95,7 @@ bunx expo run:ios                                                   # iPhone sim
 adb reverse tcp:4180 tcp:4180 && bunx expo run:android              # Android emulator or phone on USB
 ```
 
-There are two addresses because the server tells its websites apart by host name: the API answers on every address, the web app only on `show-pony.localhost`. `adb reverse` makes port 4180 of the Android device lead to your computer. An iPhone on the same Wi-Fi uses your computer's LAN address as `EXPO_PUBLIC_KUMIKO_SERVER` (for example `http://192.168.1.20:4180`); links to the web app do not work there. We run this example in the simulator and the emulator, so start with those. If the server address is missing, the app says so on its first screen.
+There are two addresses because the server tells its websites apart by host name: the API answers on every address, the web app only on `show-pony.localhost`. `adb reverse` makes port 4180 of the Android device lead to your computer. An iPhone on the same Wi-Fi uses your computer's LAN address as `EXPO_PUBLIC_KUMIKO_SERVER` (for example `http://192.168.1.20:4180`); links to the web app do not work there. We run this example in the simulator and the emulator, so start with those. If the server address is missing, or the web address is missing or an IP address, the app says so on its first screen.
 
 The app starts without a sign-in, for guests: paste `http://demo.show-pony.localhost:4180/e/rooftop-launch` and you see the invitation and can reply. The link decides the tenant, as in the browser.
 

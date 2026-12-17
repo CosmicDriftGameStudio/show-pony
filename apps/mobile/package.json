@@ -6,7 +6,7 @@
   "main": "index.ts",
   "scripts": {
     "start": "expo start",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
     "test": "bun test src",
     "bundle": "expo export --platform ios --platform android --output-dir .expo/export"
   },
@@ -36,6 +36,7 @@
   },
   "devDependencies": {
     "@types/react": "~19.3.3",
+    "bun-types": "1.4.5",
     "typescript": "^7.0.2"
   },
   "patchedDependencies": {

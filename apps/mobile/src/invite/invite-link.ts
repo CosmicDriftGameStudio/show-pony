@@ -26,6 +26,11 @@ function webAddressOf(webUrl: string): WebAddress | undefined {
   };
 }
 
+/** False for an IP address: a host's invite page lives on a subdomain, so no invite link works there. */
+export function canHoldInvites(webUrl: string): boolean {
+  return webAddressOf(webUrl) !== undefined;
+}
+
 function originOf(address: WebAddress, host: string): string {
   return `${address.scheme}://${host}${address.port === "" ? "" : `:${address.port}`}`;
 }
