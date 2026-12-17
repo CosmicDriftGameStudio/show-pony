@@ -32,7 +32,8 @@ export const mailTemplateTranslations: TranslationsByLocale = {
     "mobile.mail.loading": "Loading the mail template",
     "mobile.mail.error": "The mail template could not be loaded.",
     "mobile.mail.missing": "This mail template does not exist.",
-    "mobile.mail.readOnly": "The phone shows the template to read. Editing happens in the web app.",
+    "mobile.mail.readOnly":
+      "Your guests get this mail after they reply. Words in {braces} are filled in for each guest. You edit the mail in the web app.",
     "mobile.mail.openWeb": "Open the editor on the web",
     "mobile.mail.openFailed": "The web app could not be opened.",
   },
@@ -43,7 +44,7 @@ export const mailTemplateTranslations: TranslationsByLocale = {
     "mobile.mail.error": "Die Mail-Vorlage konnte nicht geladen werden.",
     "mobile.mail.missing": "Diese Mail-Vorlage gibt es nicht.",
     "mobile.mail.readOnly":
-      "Das Telefon zeigt die Vorlage nur zum Lesen. Bearbeitet wird in der Web-App.",
+      "Diese Mail bekommen deine Gäste nach ihrer Antwort. Wörter in {Klammern} werden je Gast eingesetzt. Bearbeiten kannst du die Mail in der Web-App.",
     "mobile.mail.openWeb": "Editor im Web öffnen",
     "mobile.mail.openFailed": "Die Web-App konnte nicht geöffnet werden.",
   },

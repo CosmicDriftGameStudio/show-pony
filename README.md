@@ -68,9 +68,16 @@ confirmation mail.
 
 ## Mobile app
 
-`apps/mobile` is a native iPhone and Android app for the same server. It is a small Expo project on top of the published Kumiko packages (pinned in `apps/mobile/package.json`, no workspace links). Events and guests are not rebuilt there: the app reads the schema from your server and draws the screens natively.
+![The ShowPony app: menu and date picker on iPhone, guest list and date picker on Android](docs/mobile-app.png)
 
-Prerequisites: [Bun](https://bun.sh), Docker, Node 22.18 or newer (the build reads a TypeScript file), and Xcode (iPhone simulator) or Android Studio (emulator). Expo Go is not enough. The app uses native modules (menus, split view, secure storage, haptics) that Expo Go does not ship, so it has to be built once as a development build.
+`apps/mobile` is a native iPhone and Android app for the same server. It is a small Expo project on top of the published Kumiko packages (pinned in `apps/mobile/package.json`, no workspace links; a `next` version there is a prerelease on npm and installs like any other). Events and guests are not rebuilt there: the app reads the schema from your server and draws the screens natively.
+
+Prerequisites: [Bun](https://bun.sh), Docker and Node 22.18 or newer (the build reads a TypeScript file), plus one of these:
+
+- **iPhone:** Xcode with a simulator, and CocoaPods. A real iPhone also needs a signing team, which you pick once in Xcode.
+- **Android:** Android Studio with its SDK (`ANDROID_HOME` set), JDK 17, and a running emulator or a phone with USB debugging.
+
+Expo Go is not enough. The app uses native modules (menus, split view, secure storage, haptics) that Expo Go does not ship, so it has to be built once as a development build. The first build takes several minutes, later starts take seconds.
 
 Follow the [Quickstart](#quickstart) until `bun dev` runs, then check from a second terminal that the server answers:
 
@@ -90,7 +97,7 @@ adb reverse tcp:4180 tcp:4180 && bunx expo run:android              # Android em
 
 There are two addresses because the server tells its websites apart by host name: the API answers on every address, the web app only on `show-pony.localhost`. `adb reverse` makes port 4180 of the Android device lead to your computer. An iPhone on the same Wi-Fi uses your computer's LAN address as `EXPO_PUBLIC_KUMIKO_SERVER` (for example `http://192.168.1.20:4180`); links to the web app do not work there. If the server address is missing, the app says so on its first screen.
 
-Sign in with `admin@show-pony.local` / `changeme`. You see the host workspace: the event list, the event form and the guest list, drawn from the schema. The account decides the tenant, not the address the app talks to. The free plan holds one event: with a second one the app shows the server's limit message.
+Sign in with `admin@show-pony.local` / `changeme`. You see the host workspace: the event list, the event form and the guest list, drawn from the schema. The account decides the tenant, not the address the app talks to. The free plan holds one event: with a second one the app shows the server's limit message, like the web app does.
 
 `bun run typecheck`, `bun run test` and `bun run bundle` (a Metro bundle for both platforms, no native build) in `apps/mobile` are what CI runs.
 
@@ -111,7 +118,11 @@ Everything else comes from `@cosmicdrift/kumiko-renderer`: sign-in, navigation, 
 
 ### The one custom screen
 
-Some screens only exist on the web. The mail editor is one of them: it is a rich text designer. On the phone, `mail-template-screen.tsx` replaces it with a read-only view: the subject and text of the mail template (`showpony:notify:rsvp-confirmation`), read with the existing `template-resolver:query:list` and `find-by-id` queries, and a button that opens the editor in the browser (which asks for its own sign-in). It registers under the screen id `mail-editor` in `customScreens`. Use it as a model for your own screens: it only uses the renderer's primitives, `usePrimitives` and `useQuery`.
+Some screens only exist on the web. The mail editor is one of them: it is a rich text designer. On the phone, `mail-template-screen.tsx` replaces it with a read-only view: the subject and text of the mail template (`showpony:notify:rsvp-confirmation`), read with the existing `template-resolver:query:list` and `find-by-id` queries, and a button that opens the editor in the browser (which asks for its own sign-in). It only uses the renderer's primitives, `usePrimitives` and `useQuery`, so it is a model for your own screens:
+
+1. Find the id. It is the `id` of the screen in your server's schema, here `mail-editor`. For a screen the app cannot draw, the Metro terminal prints it (see below).
+2. Write the component.
+3. Add it to `customScreens` in `App.tsx`: `customScreens={{ "your-screen-id": YourScreen }}`.
 
 To find out which parts of your schema the native app cannot draw yet, run a development build and watch the Metro terminal. For every screen with gaps, the app prints a `KUMIKO_NATIVE_GAPS` line through `onGapLine` in `App.tsx`; `showGaps` (on by default in development builds) also marks them in the app. Background: [native coverage](https://docs.kumiko.rocks/en/concepts/native-coverage/).
 
@@ -124,7 +135,14 @@ To find out which parts of your schema the native app cannot draw yet, run a dev
 
 ### Use it for your own app
 
-Copy `apps/mobile` next to your server, change `app.json` (name, scheme, bundle id), the colors and the address. See the [Kumiko docs](https://docs.kumiko.rocks/en/) for the framework side.
+Copy `apps/mobile` into your repo and `src/theme-colors.ts` next to it, so that the app still finds it at `../../src/theme-colors.ts` (if it moves, change the import in `src/config.ts` and `plugins/with-material3-theme.js` and the folder in `metro.config.js`). Then change:
+
+1. `app.json`: name, scheme, bundle id, and `assets/icon.png`.
+2. The colors. `primary`, `primary-foreground`, `background` and `foreground` are enough to start; the renderer has defaults for the rest.
+3. `App.tsx`: drop our mail screen from `customScreens`, or put your own there.
+4. The server address.
+
+See the [Kumiko docs](https://docs.kumiko.rocks/en/) for the framework side.
 
 ## Demo ops (learning sample)
 
