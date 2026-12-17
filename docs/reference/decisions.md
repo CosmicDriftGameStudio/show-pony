@@ -1,6 +1,6 @@
 ---
 status: reference
-verified: 2026-12-12
+verified: 2026-12-17
 ---
 
 # Entscheidungen
@@ -13,4 +13,8 @@ Name, Mail und Notiz einer Zusage gehören dem Gast. Der Aufbewahrungslauf des F
 
 ### 2026-12-12 Passkeys eingeschaltet
 
-Die Anmeldeseite bietet den Passkey an, die Seite "Konto & Sicherheit" verwaltet ihn. Dafür mountet `composeAuthStack` die Passkey-Funktion zusammen mit dem optionalen zweiten Faktor (Authenticator-App, ohne Pflicht-Stufe), weil die Kontosicherheits-Seite nur mit dem zweiten Faktor existiert; der Eintrag steht im Event-Bereich der Navigation. Relying Party ist die Basis-Domain, Origin die Basis-URL der App. Seit Framework 0.428 (next 7ee834c) lässt das Framework http für `localhost` und `*.localhost` zu; der frühere Rückfall auf `localhost` als Relying Party im Dev-Lauf ist deshalb entfernt, Passkeys funktionieren auch unter `show-pony.localhost:4180`. Der Hinweis unter dem Passkey-Knopf ist in der App auf die Kurzform gekürzt, weil die Lese-Demo das Anlegen von Passkeys sperrt.
+Die Anmeldeseite bietet den Passkey an, die Seite "Konto & Sicherheit" verwaltet ihn. Dafür mountet `composeAuthStack` die Passkey-Funktion zusammen mit dem optionalen zweiten Faktor (Authenticator-App, ohne Pflicht-Stufe), weil die Kontosicherheits-Seite nur mit dem zweiten Faktor existiert; der Eintrag steht im Event-Bereich der Navigation. Relying Party ist die Basis-Domain, Origin die Basis-URL der App. Der anfängliche Dev-Rückfall auf `localhost` als Relying Party ist abgelöst durch "2026-12-12 Passkeys auch unter *.localhost, kurzer Passkey-Hinweis". Warum: Marc will Passkeys in allen Apps. Ein Passkey verlangt Nutzerprüfung am Gerät und zählt deshalb als zwei Faktoren; er erfüllt damit eine bestehende Zwei-Faktor-Pflicht. Der Mail-Faktor bleibt aus: die Demo verschickt keine Mails an Konten (Transport im Speicher, keine Adressauflösung), der Code käme nie an. Native Apps deckt das Framework noch nicht ab. In der Live-Demo kann man sich mit einem Passkey anmelden, aber keinen anlegen, weil der Lesemodus alle Schreibwege sperrt; nur die beiden Anmelde-Routen sind freigegeben.
+
+### 2026-12-12 Passkeys auch unter *.localhost, kurzer Passkey-Hinweis
+
+Seit Framework 0.428 (next 7ee834c) lässt das Framework http für `localhost` und `*.localhost` zu. Der Rückfall in `passkeyRelyingParty` (Relying Party `localhost` im Dev-Lauf) ist deshalb entfernt; Relying Party bleibt auch lokal die Basis-Domain, Passkeys funktionieren unter `show-pony.localhost:4180`. Der Hinweis unter dem Passkey-Knopf (`auth.login.passkeyHint`) ist auf die Kurzform gekürzt, weil die Lese-Demo das Anlegen von Passkeys sperrt. `appShellClient` überschreibt diesen Framework-Text und steht deshalb in `src/client-admin.tsx` vorn in `clientFeatures`: der erste Bundle, der einen Schlüssel kennt, gewinnt.
