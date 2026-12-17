@@ -62,7 +62,67 @@ confirmation mail.
 | `src/run-config.ts` | the mounted feature list shared by dev server and prod boot |
 | `bin/env-schema.ts` | every env var the prod boot reads; `.env.example` is the local copy |
 | `bin/server.ts` | dev-server wiring (two bundles, host dispatch); `bin/main.ts` is the prod boot |
+| `apps/mobile/` | the native iPhone and Android app, see [Mobile app](#mobile-app) |
+| `src/theme-colors.ts` | the brand colors, read by the web theme and by the mobile app |
 | `e2e/screenshots/` | the Playwright runner that generates the doc images |
+
+## Mobile app
+
+`apps/mobile` is a native iPhone and Android app for the same server. It is a small Expo project on top of the published Kumiko packages (pinned to `0.429.0`, no workspace links). Events and guests are not rebuilt there: the app reads the schema from your server and draws the screens natively.
+
+Prerequisites: [Bun](https://bun.sh), Docker, Node 22.18 or newer (the build reads a TypeScript file), and Xcode (iPhone simulator) or Android Studio (emulator). Expo Go is not enough. The app uses native modules (menus, split view, secure storage, haptics) that Expo Go does not ship, so it has to be built once as a development build.
+
+Follow the [Quickstart](#quickstart) until `bun dev` runs, then check from a second terminal that the server answers:
+
+```bash
+curl -i http://127.0.0.1:4180/api/schema    # 401 missing_token: up, but the schema needs a sign-in
+```
+
+Then build and start the app. Point it at your server with `EXPO_PUBLIC_KUMIKO_SERVER`:
+
+```bash
+cd apps/mobile && bun install
+EXPO_PUBLIC_KUMIKO_SERVER=http://127.0.0.1:4180 bunx expo run:ios       # iPhone simulator
+EXPO_PUBLIC_KUMIKO_SERVER=http://10.0.2.2:4180 bunx expo run:android    # Android emulator
+```
+
+The address depends on where the app runs: `127.0.0.1` in the iPhone simulator, `10.0.2.2` in the Android emulator (that is how it reaches your computer), and your computer's LAN address (for example `http://192.168.1.20:4180`) on a real phone. A phone cannot resolve `show-pony.localhost`. If the variable is missing, the app says so on its first screen.
+
+Sign in with `admin@show-pony.local` / `changeme`. You see the host workspace: the event list, the event form and the guest list, drawn from the schema. The account decides the tenant, not the address you typed, so the IP address works the same as `show-pony.localhost`.
+
+`bun run typecheck`, `bun run test` and `bun run bundle` (a Metro bundle for both platforms, no native build) in `apps/mobile` are what CI runs.
+
+### What is ours, what comes from Kumiko
+
+| File | Purpose |
+|---|---|
+| `apps/mobile/App.tsx` | the one place that mounts `<KumikoNativeRoot …>`: server address, name, colors, translations, our one custom screen |
+| `apps/mobile/src/config.ts` | server address from `EXPO_PUBLIC_KUMIKO_SERVER`, app name, theme |
+| `src/theme-colors.ts` (repo root) | the brand colors, shared with the web theme |
+| `apps/mobile/src/mail-template-screen.tsx` | our one native screen, the read-only mail preview |
+| `apps/mobile/src/mail-text.ts` | turns the template HTML into plain text for that screen (with a unit test) |
+| `apps/mobile/device-controls.ts` | the phone features the app uses: platform controls, clipboard, secure token storage |
+| `apps/mobile/src/symbol.tsx` | system icons (SF Symbols on iPhone, Material icons on Android) |
+| `apps/mobile/app.json`, `assets/`, `plugins/`, `patches/`, `metro.config.js` | Expo setup copied from the Kumiko `native-shell` template |
+
+Everything else comes from `@cosmicdrift/kumiko-renderer`: sign-in, navigation, lists, forms, dialogs and the toolbar.
+
+### The one custom screen
+
+Some screens only exist on the web. The mail editor is one of them: it is a rich text designer. On the phone, `mail-template-screen.tsx` replaces it with a read-only view: the subject and text of the mail template (`showpony:notify:rsvp-confirmation`), read with the existing `template-resolver:query:list` and `find-by-id` queries, and a button that opens the editor in the browser (which asks for its own sign-in). It registers under the screen id `mail-editor` in `customScreens`. Use it as a model for your own screens: it only uses the renderer's primitives, `usePrimitives` and `useQuery`.
+
+To find out which parts of your schema the native app cannot draw yet, run a development build and watch the Metro terminal. For every screen with gaps, the app prints a `KUMIKO_NATIVE_GAPS` line through `onGapLine` in `App.tsx`; `showGaps` (on by default in development builds) also marks them in the app. Background: [native coverage](https://docs.kumiko.rocks/en/concepts/native-coverage/).
+
+### Pitfalls
+
+- Plain-text `http` only works for local development addresses. A deployed server needs `https`.
+- A rebuilt app is needed after changing native dependencies; changing code or the address only needs a Metro reload.
+- `patches/` holds two small fixes for third-party packages, applied by Bun through `patchedDependencies`. Keep them when you copy the folder.
+- There are no push notifications: they need your own Apple and Google credentials, which this example leaves out.
+
+### Use it for your own app
+
+Copy `apps/mobile` next to your server, change `app.json` (name, scheme, bundle id), the colors and the address. See the [Kumiko docs](https://docs.kumiko.rocks/en/) for the framework side.
 
 ## Demo ops (learning sample)
 
