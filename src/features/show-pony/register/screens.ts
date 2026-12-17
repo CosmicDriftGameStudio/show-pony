@@ -51,10 +51,11 @@ export const rsvpListScreen: EntityListScreenDefinition = {
   type: "entityList",
   entity: "rsvp",
   columns: [
-    "eventId",
     { field: "name", cardTitle: true },
     "status",
+    // Before the event: the native row is one line, cut off at its end.
     { field: "plusN", cardLabel: true },
+    "eventId",
     "email",
     { field: "note", hideOnNarrow: true },
   ],
