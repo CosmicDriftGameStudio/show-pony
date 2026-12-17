@@ -51,6 +51,7 @@ const REJECTION_MESSAGE_KEYS: Readonly<Record<string, string>> = {
 };
 
 export const NETWORK_ERROR_CODE = "network_error";
+export const BAD_EMAIL_MESSAGE_KEY = "mobile.invite.error.badEmail";
 const VALIDATION_ERROR_CODE = "validation_error";
 
 export function rsvpFailureMessageKey(error: {
@@ -59,7 +60,7 @@ export function rsvpFailureMessageKey(error: {
 }): string {
   if (error.code === NETWORK_ERROR_CODE) return "mobile.invite.error.offline";
   // The form limits every other field itself, so only the email address can be malformed.
-  if (error.code === VALIDATION_ERROR_CODE) return "mobile.invite.error.badEmail";
+  if (error.code === VALIDATION_ERROR_CODE) return BAD_EMAIL_MESSAGE_KEY;
   const reason = fieldOf(error.details, "reason");
   const key = typeof reason === "string" ? REJECTION_MESSAGE_KEYS[reason] : undefined;
   return key ?? "mobile.invite.error.generic";

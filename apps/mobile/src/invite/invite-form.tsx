@@ -1,6 +1,7 @@
 import { useDispatcher, usePrimitives, useTranslation } from "@cosmicdrift/kumiko-renderer";
 import { type ReactNode, useState } from "react";
 import {
+  BAD_EMAIL_MESSAGE_KEY,
   MAX_NAME_LENGTH,
   MAX_NOTE_LENGTH,
   MAX_PLUS_GUESTS,
@@ -61,6 +62,7 @@ export function InviteForm({ eventId }: { readonly eventId: string }): ReactNode
   }
 
   const sending = phase.kind === "sending";
+  const emailRejected = phase.kind === "failed" && phase.messageKey === BAD_EMAIL_MESSAGE_KEY;
 
   async function submit(): Promise<void> {
     const trimmedName = name.trim();
@@ -149,14 +151,26 @@ export function InviteForm({ eventId }: { readonly eventId: string }): ReactNode
           disabled={sending}
         />
       </Field>
-      <Field id="invite-email" label={t("mobile.invite.form.email")}>
+      <Field
+        id="invite-email"
+        label={t("mobile.invite.form.email")}
+        issues={
+          emailRejected
+            ? [{ path: "invite-email", code: "invalid", i18nKey: BAD_EMAIL_MESSAGE_KEY }]
+            : undefined
+        }
+      >
         <Input
           kind="email"
           id="invite-email"
           name="invite-email"
           testId="invite-email-input"
           value={email}
-          onChange={setEmail}
+          onChange={(next) => {
+            setEmail(next);
+            if (emailRejected) setPhase({ kind: "editing" });
+          }}
+          hasError={emailRejected}
           placeholder={t("mobile.invite.form.emailPlaceholder")}
           disabled={sending}
         />
@@ -173,7 +187,9 @@ export function InviteForm({ eventId }: { readonly eventId: string }): ReactNode
           disabled={sending}
         />
       </Field>
-      {phase.kind === "failed" ? <Banner variant="error">{t(phase.messageKey)}</Banner> : null}
+      {phase.kind === "failed" && !emailRejected ? (
+        <Banner variant="error">{t(phase.messageKey)}</Banner>
+      ) : null}
       <Button
         testId="invite-submit"
         loading={sending}

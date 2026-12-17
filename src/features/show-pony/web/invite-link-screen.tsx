@@ -6,13 +6,21 @@ import {
   useQuery,
   useTranslation,
 } from "@cosmicdrift/kumiko-renderer";
-import { Stack } from "@cosmicdrift/kumiko-renderer/web";
+import { PageSection, Stack } from "@cosmicdrift/kumiko-renderer/web";
 import type { ReactNode } from "react";
 import { eventStartText, inviteLinkOf } from "../invite-link.shared";
 
 type ActiveTenant = { readonly key: string };
 
 export function ShowPonyInviteLink(): ReactNode {
+  return (
+    <PageSection maxWidth="3xl">
+      <InviteLinkContent />
+    </PageSection>
+  );
+}
+
+function InviteLinkContent(): ReactNode {
   const t = useTranslation();
   const locale = useLocale().locale();
   const { searchParams } = useNav();
@@ -47,7 +55,7 @@ export function ShowPonyInviteLink(): ReactNode {
       <Text variant="code" testId="invite-link-url">
         {link}
       </Text>
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <CopyButton
           text={link}
           label={t("showpony:invite.copy")}
@@ -62,7 +70,7 @@ export function ShowPonyInviteLink(): ReactNode {
           label={t("showpony:invite.share")}
           testId="invite-link-share"
         />
-        <Link href={link} target="_blank" variant="button" testId="invite-link-view">
+        <Link href={link} target="_blank" testId="invite-link-view">
           {t("showpony:invite.view")}
         </Link>
       </div>

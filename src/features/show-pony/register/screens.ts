@@ -98,7 +98,6 @@ export const rsvpListScreen: EntityListScreenDefinition = {
       style: "primary",
       display: "button",
       icon: "check",
-      successMessage: "showpony:action.check-in.done",
       visible: { field: "arrivedAt", eq: null },
     },
     {
