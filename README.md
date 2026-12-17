@@ -68,7 +68,7 @@ confirmation mail.
 
 ## Mobile app
 
-`apps/mobile` is a native iPhone and Android app for the same server. It is a small Expo project on top of the published Kumiko packages (pinned to `0.429.0`, no workspace links). Events and guests are not rebuilt there: the app reads the schema from your server and draws the screens natively.
+`apps/mobile` is a native iPhone and Android app for the same server. It is a small Expo project on top of the published Kumiko packages (pinned in `apps/mobile/package.json`, no workspace links). Events and guests are not rebuilt there: the app reads the schema from your server and draws the screens natively.
 
 Prerequisites: [Bun](https://bun.sh), Docker, Node 22.18 or newer (the build reads a TypeScript file), and Xcode (iPhone simulator) or Android Studio (emulator). Expo Go is not enough. The app uses native modules (menus, split view, secure storage, haptics) that Expo Go does not ship, so it has to be built once as a development build.
 
