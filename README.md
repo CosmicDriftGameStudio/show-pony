@@ -130,7 +130,7 @@ To find out which parts of your schema the native app cannot draw yet, run a dev
 
 - Plain-text `http` only works for local development addresses. A deployed server needs `https`.
 - Changing code or the address only needs a Metro reload. Changing native dependencies, `app.json` or the colors needs a new build (`bunx expo prebuild --clean`, then `bunx expo run:ios` or `run:android`): on Android, the date picker and the dialogs take the colors at build time.
-- `patches/` holds two small fixes for third-party packages, applied by Bun through `patchedDependencies`. Keep them when you copy the folder.
+- `patches/` adds two native features the Kumiko renderer uses: iPad popovers from toolbar buttons (`react-native-screens`) and long-press previews (`@react-native-menu/menu`). Bun applies them through `patchedDependencies`. Keep them when you copy the folder; they fit exactly these package versions, so check them when you update one.
 - There are no push notifications: they need your own Apple and Google credentials, which this example leaves out.
 
 ### Use it for your own app

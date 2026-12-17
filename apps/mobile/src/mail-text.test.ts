@@ -38,5 +38,6 @@ describe("pickTemplateSummary", () => {
   test("falls back to English, then to any language", () => {
     expect(pickTemplateSummary(rows, "a", "fr")?.id).toBe("1");
     expect(pickTemplateSummary(rows.slice(1, 2), "a", "fr")?.id).toBe("2");
+    expect(pickTemplateSummary(rows.slice(1), "a", "fr")?.id).toBe("3");
   });
 });

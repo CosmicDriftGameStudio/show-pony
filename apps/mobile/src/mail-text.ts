@@ -51,11 +51,12 @@ export function pickTemplateSummary(
   uiLocale: string,
 ): TemplateSummary | undefined {
   const ofSlug = summaries.filter((summary) => summary.slug === slug);
+  const ownFirst = (list: readonly TemplateSummary[]): TemplateSummary | undefined =>
+    list.find((summary) => summary.scope === "tenant") ?? list[0];
   const language = uiLocale.split("-")[0] ?? "en";
-  for (const locale of [language, "en"]) {
-    const ofLocale = ofSlug.filter((summary) => summary.locale === locale);
-    const best = ofLocale.find((summary) => summary.scope === "tenant") ?? ofLocale[0];
-    if (best !== undefined) return best;
-  }
-  return ofSlug[0];
+  return (
+    ownFirst(ofSlug.filter((summary) => summary.locale === language)) ??
+    ownFirst(ofSlug.filter((summary) => summary.locale === "en")) ??
+    ownFirst(ofSlug)
+  );
 }
