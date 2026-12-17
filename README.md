@@ -129,7 +129,7 @@ To find out which parts of your schema the native app cannot draw yet, run a dev
 ### Pitfalls
 
 - Plain-text `http` only works for local development addresses. A deployed server needs `https`.
-- Changing code or the address only needs a Metro reload. Changing native dependencies, `app.json` or the colors needs a new build (`bunx expo prebuild --clean`, then `bunx expo run:ios` or `run:android`): on Android, the date picker and the dialogs take the colors at build time.
+- Changing code only needs a Metro reload. After changing an address, set the variable again and restart Metro. Changing native dependencies, `app.json` or the colors needs a new build (`bunx expo prebuild --clean`, then `bunx expo run:ios` or `run:android`): on Android, the date picker and the dialogs take the colors at build time.
 - `patches/` adds two native features the Kumiko renderer uses: iPad popovers from toolbar buttons (`react-native-screens`) and long-press previews (`@react-native-menu/menu`). Bun applies them through `patchedDependencies`. Keep them when you copy the folder; they fit exactly these package versions, so check them when you update one.
 - There are no push notifications: they need your own Apple and Google credentials, which this example leaves out.
 
@@ -137,8 +137,8 @@ To find out which parts of your schema the native app cannot draw yet, run a dev
 
 Copy `apps/mobile` into your repo and `src/theme-colors.ts` next to it, so that the app still finds it at `../../src/theme-colors.ts` (if it moves, change the import in `src/config.ts` and `plugins/with-material3-theme.js` and the folder in `metro.config.js`). Then change:
 
-1. `app.json`: name, scheme, bundle id and the icon background, plus `assets/icon.png`.
-2. The colors. `primary`, `primary-foreground`, `background` and `foreground` are enough to start; the renderer has defaults for the rest.
+1. `app.json`: `name`, `slug`, `scheme`, `ios.bundleIdentifier`, `android.package` and the icon background, plus `assets/icon.png`.
+2. The colors in `src/theme-colors.ts`, one entry per name with a light and a dark value: `primary: { light: "#7c3aed", dark: "#a78bfa" }`. `primary`, `primary-foreground`, `background` and `foreground` are enough to start; the renderer has defaults for the rest.
 3. Our mail screen: delete `src/mail-template-screen.tsx`, `src/mail-text.ts` and its test, and take the import, `mailTemplateTranslations` and the `customScreens` entry out of `App.tsx`. Put your own screen there instead, or none.
 4. The server address.
 
