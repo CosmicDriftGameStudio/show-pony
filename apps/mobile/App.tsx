@@ -4,6 +4,9 @@ import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { deviceControls } from "./device-controls.ts";
 import { APP_NAME, APP_THEME, SERVER_URL, WEB_URL } from "./src/config.ts";
+import { inviteTranslations } from "./src/invite/invite-translations.ts";
+import { SignedOutApp } from "./src/invite/signed-out-app.tsx";
+import { INVITE_LINK_SCREEN_ID, InviteLinkScreen } from "./src/invite-link-screen.tsx";
 import {
   MAIL_EDITOR_SCREEN_ID,
   MailTemplateScreen,
@@ -17,7 +20,12 @@ const styles = StyleSheet.create({
 
 const SYSTEM_CONTROLS = { ...deviceControls, Symbol: SystemSymbol };
 
-const TRANSLATIONS = [mailTemplateTranslations, localeDeClient().translations];
+const TRANSLATIONS = [mailTemplateTranslations, inviteTranslations, localeDeClient().translations];
+
+const CUSTOM_SCREENS = {
+  [MAIL_EDITOR_SCREEN_ID]: MailTemplateScreen,
+  [INVITE_LINK_SCREEN_ID]: InviteLinkScreen,
+};
 
 // Printed in the Metro terminal as KUMIKO_NATIVE_GAPS lines (development builds only).
 function logGapLine(line: string): void {
@@ -44,7 +52,8 @@ export function App(): ReactNode {
       translations={TRANSLATIONS}
       systemControls={SYSTEM_CONTROLS}
       onGapLine={logGapLine}
-      customScreens={{ [MAIL_EDITOR_SCREEN_ID]: MailTemplateScreen }}
+      customScreens={CUSTOM_SCREENS}
+      signedOutHome={SignedOutApp}
     />
   );
 }

@@ -83,7 +83,7 @@ export const rsvpListScreen: EntityListScreenDefinition = {
     // Before the event: the native row is one line, cut off at its end.
     { field: "plusN", cardLabel: true },
     "eventId",
-    "email",
+    { field: "email", hideOnNarrow: true },
     { field: "note", hideOnNarrow: true },
   ],
   pageSize: 50,
