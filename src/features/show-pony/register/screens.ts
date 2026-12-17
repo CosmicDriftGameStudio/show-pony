@@ -109,6 +109,8 @@ export const rsvpListScreen: EntityListScreenDefinition = {
       icon: "undo",
       // Both buttons take the same spot: without a question a quick double tap checks in and takes it back.
       confirm: "showpony:action.undo-check-in.confirm",
+      confirmTitle: "showpony:action.undo-check-in.confirm-title",
+      confirmLabel: "showpony:action.undo-check-in.confirm-label",
       visible: { field: "arrivedAt", ne: null },
     },
   ],

@@ -72,6 +72,11 @@ export const showPonyTranslations = {
 
   "showpony:action.check-in": { de: "Ist da", en: "Check in" },
   "showpony:action.undo-check-in": { de: "Rückgängig", en: "Undo" },
+  "showpony:action.undo-check-in.confirm-title": {
+    de: "Doch nicht da?",
+    en: "Not here after all?",
+  },
+  "showpony:action.undo-check-in.confirm-label": { de: "Zurücknehmen", en: "Take back" },
   "showpony:action.undo-check-in.confirm": {
     de: "Die Ankunftszeit dieses Gastes wird gelöscht.",
     en: "This removes the guest's arrival time.",
