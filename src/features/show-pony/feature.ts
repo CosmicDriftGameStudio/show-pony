@@ -19,7 +19,9 @@ import {
   eventUpdateHandler,
 } from "./handlers/event-handlers";
 import { inviteBrandingQuery } from "./handlers/invite-branding.query";
+import { rsvpCheckInHandler } from "./handlers/rsvp-check-in.write";
 import { rsvpSubmitHandler } from "./handlers/rsvp-submit.write";
+import { rsvpUndoCheckInHandler } from "./handlers/rsvp-undo-check-in.write";
 import { showPonyTranslations } from "./i18n";
 import { INVITE_BRANDING_KEYS } from "./invite-branding";
 import {
@@ -74,6 +76,8 @@ export const showPonyFeature = defineFeature("showpony", (r) => {
 
   r.entity(rsvpEntity);
   r.writeHandler(rsvpSubmitHandler);
+  r.writeHandler(rsvpCheckInHandler);
+  r.writeHandler(rsvpUndoCheckInHandler);
 
   r.queryHandler(
     defineEntityListHandler("rsvp", rsvpEntity, {

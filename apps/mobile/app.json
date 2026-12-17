@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "ShowPony",
+    "slug": "show-pony",
+    "scheme": "showpony",
+    "version": "0.0.0",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "rocks.kumiko.showpony",
+      "supportsTablet": true,
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "en",
+        "CFBundleLocalizations": ["en", "de"],
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true,
+          "NSExceptionDomains": {
+            "localhost": {
+              "NSIncludesSubdomains": true,
+              "NSExceptionAllowsInsecureHTTPLoads": true
+            }
+          }
+        }
+      }
+    },
+    "plugins": [
+      "expo-status-bar",
+      "./plugins/with-split-view.js",
+      "./plugins/with-material3-theme.js"
+    ],
+    "android": {
+      "package": "rocks.kumiko.showpony",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#1e1033"
+      }
+    }
+  }
+}

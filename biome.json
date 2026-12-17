@@ -4,6 +4,7 @@
     "includes": [
       "src/**",
       "bin/**",
+      "apps/mobile/**",
       "kumiko/**",
       "e2e/**",
       "scripts/**",
@@ -16,9 +17,22 @@
       "!**/node_modules",
       "!**/dist",
       "!**/dist-server",
+      "!apps/mobile/ios",
+      "!apps/mobile/android",
+      "!apps/mobile/.expo",
       "!kumiko/migrations",
       "!test-results",
       "!playwright-report"
     ]
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["apps/mobile/src/config.ts"],
+      "linter": { "rules": { "style": { "noProcessEnv": "off" } } }
+    },
+    {
+      "includes": ["apps/mobile/App.tsx"],
+      "linter": { "rules": { "suspicious": { "noConsole": "off" } } }
+    }
+  ]
 }

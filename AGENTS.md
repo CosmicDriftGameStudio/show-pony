@@ -22,6 +22,8 @@ Composed in `src/run-config.ts` (`buildAppFeatures`):
 
 Mount more in `src/run-config.ts`. App code lives in `src/features/<name>/`.
 
+The native iPhone and Android app lives in `apps/mobile` and talks to the same server. It installs the published `@cosmicdrift/*` packages (pinned, no workspace links) and shares only `src/theme-colors.ts` with the web app. Keep it that way: it is the public example of a Kumiko native shell.
+
 ## Commands
 
 | Command | What it does |
@@ -35,6 +37,7 @@ Mount more in `src/run-config.ts`. App code lives in `src/features/<name>/`.
 | `bun run test` | unit tests |
 | `bun run test:integration` | integration tests against a real Postgres |
 | `bun run e2e` | Playwright end-to-end flows |
+| `cd apps/mobile && bun install && bun run typecheck && bun run bundle` | the native app (own lockfile, not a workspace member; see README "Mobile app") |
 | `bun kumiko ops backfill-pii` | one-off after the first deploy with a real KMS (prod boots with plaintext PII) |
 | `bun kumiko-upgrade --apply` | framework codemods after a version bump; resolve open entries with `--resolve` |
 

@@ -22,6 +22,7 @@ export const showPonyTranslations = {
     de: "Invite-Branding",
     en: "Invite branding",
   },
+  "screen:invite-link.title": { de: "Einladung teilen", en: "Share invitation" },
   "screen:billing.title": { de: "Tarif & Abrechnung", en: "Plan & billing" },
 
   "showpony:branding.section.identity": { de: "Marke", en: "Brand" },
@@ -67,6 +68,39 @@ export const showPonyTranslations = {
   "showpony:entity:rsvp:field:plusN": { de: "Begleitung", en: "Plus guests" },
   "showpony:entity:rsvp:field:eventId": { de: "Event", en: "Event" },
   "showpony:entity:rsvp:field:note": { de: "Notiz", en: "Note" },
+  "showpony:entity:rsvp:field:arrivedAt": { de: "Da seit", en: "Arrived" },
+
+  "showpony:action.check-in": { de: "Ist da", en: "Check in" },
+  "showpony:action.undo-check-in": { de: "Rückgängig", en: "Undo" },
+  "showpony:action.undo-check-in.confirm-title": {
+    de: "{name} ist doch nicht da?",
+    en: "{name} is not here after all?",
+  },
+  "showpony:action.undo-check-in.confirm-label": { de: "Zurücknehmen", en: "Take back" },
+  "showpony:action.undo-check-in.confirm": {
+    de: "Die Ankunftszeit dieses Gastes wird gelöscht.",
+    en: "This removes the guest's arrival time.",
+  },
+  "showpony:action.guests": { de: "Gäste", en: "Guests" },
+  "showpony:action.invite": { de: "Einladung teilen", en: "Share invitation" },
+
+  "showpony:invite.copy": { de: "Link kopieren", en: "Copy link" },
+  "showpony:invite.copied": { de: "Kopiert", en: "Copied" },
+  "showpony:invite.share": { de: "Teilen", en: "Share" },
+  "showpony:invite.view": { de: "Einladung ansehen", en: "View invitation" },
+  "showpony:invite.share-text": {
+    de: "{title}, {date}. Antworte hier: {link}",
+    en: "{title}, {date}. RSVP here: {link}",
+  },
+  "showpony:invite.loading": { de: "Link wird vorbereitet ...", en: "Preparing the link ..." },
+  "showpony:invite.error": {
+    de: "Der Link konnte nicht geladen werden. Bitte später noch einmal versuchen.",
+    en: "The link could not be loaded. Please try again later.",
+  },
+  "showpony:invite.missing-slug": {
+    de: "Für dieses Event fehlt das Link-Kürzel. Öffne es über die Eventliste und tippe auf Einladung teilen.",
+    en: "This event has no link slug. Open it from the event list and tap Share invitation.",
+  },
 
   "showpony:entity:rsvp:field:status:option:yes": { de: "Zusage", en: "Going" },
   "showpony:entity:rsvp:field:status:option:no": { de: "Absage", en: "Not going" },

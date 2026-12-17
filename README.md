@@ -62,7 +62,103 @@ confirmation mail.
 | `src/run-config.ts` | the mounted feature list shared by dev server and prod boot |
 | `bin/env-schema.ts` | every env var the prod boot reads; `.env.example` is the local copy |
 | `bin/server.ts` | dev-server wiring (two bundles, host dispatch); `bin/main.ts` is the prod boot |
+| `apps/mobile/` | the native iPhone and Android app, see [Mobile app](#mobile-app) |
+| `src/theme-colors.ts` | the brand colors, read by the web theme and by the mobile app |
 | `e2e/screenshots/` | the Playwright runner that generates the doc images |
+
+## Mobile app
+
+![The ShowPony app: menu and date picker on iPhone, guest list and date picker on Android](docs/mobile-app.png)
+
+`apps/mobile` is a native iPhone and Android app for the same server. It is a small Expo project on top of the published Kumiko packages (pinned in `apps/mobile/package.json`, no workspace links; a `next` version there is a prerelease on npm and installs like any other). Events and guests are not rebuilt there: the app reads the schema from your server and draws the screens natively.
+
+Prerequisites: [Bun](https://bun.sh), Docker and Node 22.18 or newer (the build reads a TypeScript file), plus one of these:
+
+- **iPhone:** Xcode with a simulator, and CocoaPods. A real iPhone also needs a signing team, which you pick once in Xcode.
+- **Android:** Android Studio with its SDK (`ANDROID_HOME` set), JDK 17, and a running emulator or a phone with USB debugging.
+
+Expo Go is not enough. The app uses native modules (menus, split view, secure storage, haptics) that Expo Go does not ship, so it has to be built once as a development build. The first build takes several minutes, later starts take seconds.
+
+Follow the [Quickstart](#quickstart) until `bun dev` runs, then check from a second terminal that the server answers:
+
+```bash
+curl -i http://127.0.0.1:4180/api/schema    # 401 missing_token: up, but the schema needs a sign-in
+```
+
+Then build and start the app:
+
+```bash
+cd apps/mobile && bun install
+export EXPO_PUBLIC_KUMIKO_SERVER=http://127.0.0.1:4180              # the API the app talks to
+export EXPO_PUBLIC_KUMIKO_WEB_URL=http://show-pony.localhost:4180   # pages the app opens in the browser
+bunx expo run:ios                                                   # iPhone simulator
+adb reverse tcp:4180 tcp:4180 && bunx expo run:android              # Android emulator or phone on USB
+```
+
+There are two addresses because the server tells its websites apart by host name: the API answers on every address, the web app only on `show-pony.localhost`. `adb reverse` makes port 4180 of the Android device lead to your computer. An iPhone on the same Wi-Fi uses your computer's LAN address as `EXPO_PUBLIC_KUMIKO_SERVER` (for example `http://192.168.1.20:4180`); links to the web app do not work there. We run this example in the simulator and the emulator, so start with those. If the server address is missing, or the web address is missing or an IP address, the app says so on its first screen.
+
+The app starts without a sign-in, for guests: paste `http://demo.show-pony.localhost:4180/e/rooftop-launch` and you see the invitation and can reply. The link decides the tenant, as in the browser.
+
+To host, tap **Sign in** and use `admin@show-pony.local` / `changeme`. You see the host workspace: the event list, the event form and the guest list, drawn from the schema. At the door, tap **Check in** on a guest's row; an event's menu shares its invitation link and opens its guests. The account decides the tenant, not the address the app talks to: this one opens the `demo` tenant. The free plan holds one event: with a second one the app shows the server's limit message, like the web app does.
+
+`bun run typecheck`, `bun run test` and `bun run bundle` (a Metro bundle for both platforms, no native build) in `apps/mobile` are what CI runs.
+
+### What is ours, what comes from Kumiko
+
+| File | Purpose |
+|---|---|
+| `apps/mobile/App.tsx` | the one place that mounts `<KumikoNativeRoot …>`: server address, name, colors, translations, our own screens |
+| `apps/mobile/src/config.ts` | server address from `EXPO_PUBLIC_KUMIKO_SERVER`, app name, theme |
+| `src/theme-colors.ts` (repo root) | the brand colors, shared with the web theme |
+| `apps/mobile/src/invite/` | what people see without an account: the start page, the invitation and the reply form (`signedOutHome`) |
+| `apps/mobile/src/invite-link-screen.tsx` | an event's invitation link with the phone's share menu |
+| `apps/mobile/src/mail-template-screen.tsx` | the read-only mail preview |
+| `apps/mobile/src/mail-text.ts` | turns the template HTML into plain text for that screen (with a unit test) |
+| `apps/mobile/device-controls.ts` | the phone features the app uses: platform controls, clipboard, secure token storage |
+| `apps/mobile/src/symbol.tsx` | system icons (SF Symbols on iPhone, Material icons on Android) |
+| `apps/mobile/app.json`, `assets/`, `plugins/`, `patches/`, `metro.config.js` | Expo setup copied from the Kumiko `native-shell` template |
+
+Everything else comes from `@cosmicdrift/kumiko-renderer`: sign-in, navigation, lists, forms, dialogs and the toolbar.
+
+### Pages without an account
+
+Everything a signed-in host sees comes from the schema. A guest has no session and gets no schema, so the app draws the invitation itself: `signedOutHome` in `App.tsx` takes any component and shows it until someone signs in. `src/invite/` is that component, with its own small navigation. It asks the server through the same two anonymous handlers as the web page (`showpony:query:event:by-slug` and `showpony:write:rsvp:submit`).
+
+The server finds the tenant by its subdomain, so these calls go to the address in the invitation link. `invite-link.ts` accepts only links below your own web address; a guest's name and email can't be sent to a foreign server.
+
+A tapped link in a messenger opens the browser, not the app. Opening the app directly needs universal links (iPhone) and app links (Android), which are tied to your own domain and signing keys, so this example leaves them out.
+
+### Check-in: one change on the server, three clients
+
+Checking guests in needed no code in the app. `rsvp-check-in.write.ts` and `rsvp-undo-check-in.write.ts` in `src/features/show-pony/handlers/` are the two handlers, and `rowActions` of the guest list in `register/screens.ts` offers them: a button on every row, on the web, the iPhone and Android, because the action sets `display: "button"`.
+
+### Custom screens
+
+Some screens only exist on the web. The mail editor is one of them: it is a rich text designer. On the phone, `mail-template-screen.tsx` replaces it with a read-only view: the subject and text of the mail template (`showpony:notify:rsvp-confirmation`), read with the existing `template-resolver:query:list` and `find-by-id` queries, and a button that opens the editor in the browser (which asks for its own sign-in). `invite-link-screen.tsx` is the second one: a small web page (`invite-link`) drawn natively to use the phone's share menu. Both only use the renderer's primitives, `usePrimitives` and `useQuery`, so they are models for your own screens:
+
+1. Find the id: the `id` you gave the screen on the server, as in `src/features/show-pony/register/screens.ts` (`mail-editor` comes from a bundled feature). The screen and its menu entry (`register/nav.ts`) live on the server; the app only supplies the drawing. For a screen the app cannot draw, the Metro terminal prints the id (see below).
+2. Write the component.
+3. Add it to `customScreens` in `App.tsx`: `customScreens={{ "your-screen-id": YourScreen }}`.
+
+To find out which parts of your schema the native app cannot draw yet, run a development build and watch the Metro terminal. For every screen with gaps, the app prints a `KUMIKO_NATIVE_GAPS` line through `onGapLine` in `App.tsx`; `showGaps` (on by default in development builds) also marks them in the app. Background: [native coverage](https://docs.kumiko.rocks/en/concepts/native-coverage/).
+
+### Pitfalls
+
+- Plain-text `http` only works for local development addresses. A deployed server needs `https`.
+- Changing code only needs a Metro reload. After changing an address, set the variable again and restart Metro. Changing native dependencies, `app.json` or the colors needs a new build (`bunx expo prebuild --clean`, then `bunx expo run:ios` or `run:android`): on Android, the date picker and the dialogs take the colors at build time.
+- `patches/` adds two native features the Kumiko renderer uses: iPad popovers from toolbar buttons (`react-native-screens`) and long-press previews (`@react-native-menu/menu`). Bun applies them through `patchedDependencies`. Keep them when you copy the folder; they fit exactly these package versions, so check them when you update one.
+- There are no push notifications: they need your own Apple and Google credentials, which this example leaves out.
+
+### Use it for your own app
+
+Copy `apps/mobile` into your repo and `src/theme-colors.ts` next to it, so that the app still finds it at `../../src/theme-colors.ts` (if it moves, change the import in `src/config.ts` and `plugins/with-material3-theme.js` and the folder in `metro.config.js`). Then change:
+
+1. `app.json`: `name`, `slug`, `scheme`, `ios.bundleIdentifier`, `android.package` and the icon background, plus `assets/icon.png`. Keep the `NSAppTransportSecurity` entry while you develop: without it an iPhone refuses `http://<tenant>.localhost`, so no invitation opens.
+2. The colors in `src/theme-colors.ts`, one entry per name with a light and a dark value: `primary: { light: "#7c3aed", dark: "#a78bfa" }`. `primary`, `primary-foreground`, `background` and `foreground` are enough to start; the renderer has defaults for the rest.
+3. Our own screens: delete `src/mail-template-screen.tsx`, `src/mail-text.ts`, `src/invite-link-screen.tsx`, `src/invite/` and the tests, and take their imports, translations, the `customScreens` entries and `signedOutHome` out of `App.tsx`. Without `signedOutHome` the app starts with the sign-in. Put your own screens there instead, or none.
+4. The server address.
+
+See the [Kumiko docs](https://docs.kumiko.rocks/en/) for the framework side.
 
 ## Demo ops (learning sample)
 

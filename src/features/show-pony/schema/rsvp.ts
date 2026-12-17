@@ -22,7 +22,7 @@ export const RSVP_RETENTION_AFTER_EVENT = "1y";
 export const rsvpEntity = createEntity({
   name: "rsvp",
   description:
-    "One guest reply to an event of the same tenant: the event's id, the guest's name, optional email and note, attendance status (yes, no or maybe) and the number of additional guests. Name, email and note are guest personal data.",
+    "One guest reply to an event of the same tenant: the event's id, the guest's name, optional email and note, attendance status (yes, no or maybe), the number of additional guests and, once the host ticked the guest off at the door, the arrival time. Name, email and note are guest personal data.",
   indexes: [{ columns: ["tenantId", "eventId"] }],
   retention: {
     keepFor: RSVP_RETENTION_AFTER_EVENT,
@@ -63,6 +63,8 @@ export const rsvpEntity = createEntity({
       sortable: true,
     }),
     plusN: createNumberField({ sortable: true, integer: true }),
+    // Set by the host at the door; independent of status, so a maybe or no reply can still arrive.
+    arrivedAt: createTimestampField({}),
     // Free text from an anonymous guest — still personal data about that
     // guest, subject = the RSVP row itself (personal: "self").
     note: createLongTextField({
