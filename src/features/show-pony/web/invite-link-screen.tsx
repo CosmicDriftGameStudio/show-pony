@@ -34,11 +34,11 @@ function InviteLinkContent(): ReactNode {
   if (slug === undefined || slug === "") {
     return <Banner variant="warning">{t("showpony:invite.missing-slug")}</Banner>;
   }
-  if (tenantQuery.error !== null) {
-    return <Banner variant="error">{t("showpony:invite.error")}</Banner>;
-  }
-  if (tenantQuery.loading || tenantQuery.data === null) {
+  if (tenantQuery.loading) {
     return <Banner variant="loading">{t("showpony:invite.loading")}</Banner>;
+  }
+  if (tenantQuery.error !== null || tenantQuery.data === null) {
+    return <Banner variant="error">{t("showpony:invite.error")}</Banner>;
   }
 
   const link = inviteLinkOf({

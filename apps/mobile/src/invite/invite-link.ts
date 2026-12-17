@@ -8,6 +8,7 @@ type WebAddress = { readonly scheme: string; readonly host: string; readonly por
 
 // Parsed by hand: React Native's own URL object is incomplete, and a strict pattern rejects odd input by default.
 const WEB_ADDRESS = /^(https?):\/\/([a-z0-9.-]+)(?::(\d{1,5}))?\/?$/i;
+const IP_ADDRESS = /^[\d.]+$/;
 const INVITE_LINK =
   /^(?:([a-z][a-z0-9+.-]*):\/\/)?([^\s/?#@:]+)(?::(\d{1,5}))?\/e\/([^\s/?#]+)\/?(?:[?#]\S*)?$/i;
 const TENANT_LABEL = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
@@ -15,9 +16,12 @@ const TENANT_LABEL = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
 function webAddressOf(webUrl: string): WebAddress | undefined {
   const match = WEB_ADDRESS.exec(webUrl.trim());
   if (match === null) return undefined;
+  const host = (match[2] ?? "").toLowerCase().replace(/^www\./, "");
+  // A tenant is a subdomain, and an IP address has none.
+  if (IP_ADDRESS.test(host)) return undefined;
   return {
     scheme: (match[1] ?? "").toLowerCase(),
-    host: (match[2] ?? "").toLowerCase(),
+    host,
     port: match[3] ?? "",
   };
 }

@@ -38,6 +38,7 @@ export const inviteTranslations: TranslationsByLocale = {
       "No connection. Everything you entered is still here; try again in a moment.",
     "mobile.invite.error.generic":
       "That didn't work. Everything you entered is still here; please try again.",
+    "mobile.invite.error.demo": "This is a demo. Replies are not saved here.",
     "mobile.invite.error.guestLimitReached":
       "This invitation can't take any more replies right now. Please contact the person who invited you.",
     "mobile.invite.error.eventFull": "Sorry, the guest list is full.",
@@ -100,6 +101,7 @@ export const inviteTranslations: TranslationsByLocale = {
       "Keine Verbindung. Alles, was du eingegeben hast, steht noch da; versuche es gleich noch einmal.",
     "mobile.invite.error.generic":
       "Das hat nicht geklappt. Alles, was du eingegeben hast, steht noch da; bitte versuche es noch einmal.",
+    "mobile.invite.error.demo": "Das ist eine Demo. Antworten werden hier nicht gespeichert.",
     "mobile.invite.error.guestLimitReached":
       "Diese Einladung kann gerade keine Antworten mehr annehmen. Bitte melde dich bei der Person, die dich eingeladen hat.",
     "mobile.invite.error.eventFull": "Leider ist die Gästeliste voll.",

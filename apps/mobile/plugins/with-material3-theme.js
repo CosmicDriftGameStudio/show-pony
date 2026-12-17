@@ -322,10 +322,3 @@ function withMaterial3Theme(config) {
 }
 
 module.exports = withMaterial3Theme;
-module.exports.deriveColorRoles = deriveColorRoles;
-module.exports.pickerStylesSupported = pickerStylesSupported;
-module.exports.colorRolesForMode = colorRolesForMode;
-module.exports.writeColorResources = writeColorResources;
-module.exports.addPickerStyles = addPickerStyles;
-module.exports.addPickerDialogStyle = addPickerDialogStyle;
-module.exports.pickerHeaderTextColorXml = pickerHeaderTextColorXml;

@@ -35,6 +35,10 @@ describe("rsvpFailureMessageKey", () => {
     );
   });
 
+  test("the read-only demo says so instead of asking to try again", () => {
+    expect(rsvpFailureMessageKey({ code: "demo_read_only" })).toBe("mobile.invite.error.demo");
+  });
+
   test("a lost connection has its own message, anything else the general one", () => {
     expect(rsvpFailureMessageKey({ code: "network_error" })).toBe("mobile.invite.error.offline");
     expect(rsvpFailureMessageKey({ code: "x", details: { reason: "other" } })).toBe(

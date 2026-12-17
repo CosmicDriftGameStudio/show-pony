@@ -53,12 +53,14 @@ const REJECTION_MESSAGE_KEYS: Readonly<Record<string, string>> = {
 export const NETWORK_ERROR_CODE = "network_error";
 export const BAD_EMAIL_MESSAGE_KEY = "mobile.invite.error.badEmail";
 const VALIDATION_ERROR_CODE = "validation_error";
+const DEMO_READ_ONLY_ERROR_CODE = "demo_read_only";
 
 export function rsvpFailureMessageKey(error: {
   readonly code: string;
   readonly details?: unknown;
 }): string {
   if (error.code === NETWORK_ERROR_CODE) return "mobile.invite.error.offline";
+  if (error.code === DEMO_READ_ONLY_ERROR_CODE) return "mobile.invite.error.demo";
   // The form limits every other field itself, so only the email address can be malformed.
   if (error.code === VALIDATION_ERROR_CODE) return BAD_EMAIL_MESSAGE_KEY;
   const reason = fieldOf(error.details, "reason");

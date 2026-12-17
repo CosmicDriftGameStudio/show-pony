@@ -85,5 +85,12 @@ describe("inviteLinkOf", () => {
 
   test("has no link without a usable web address", () => {
     expect(inviteLinkOf("", "acme", "x")).toBeUndefined();
+    expect(inviteLinkOf("http://127.0.0.1:4180", "acme", "x")).toBeUndefined();
+  });
+
+  test("drops www. from the web address", () => {
+    expect(inviteLinkOf("https://www.show-pony.app", "acme", "x")).toBe(
+      "https://acme.show-pony.app/e/x",
+    );
   });
 });
