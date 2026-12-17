@@ -95,9 +95,9 @@ bunx expo run:ios                                                   # iPhone sim
 adb reverse tcp:4180 tcp:4180 && bunx expo run:android              # Android emulator or phone on USB
 ```
 
-There are two addresses because the server tells its websites apart by host name: the API answers on every address, the web app only on `show-pony.localhost`. `adb reverse` makes port 4180 of the Android device lead to your computer. An iPhone on the same Wi-Fi uses your computer's LAN address as `EXPO_PUBLIC_KUMIKO_SERVER` (for example `http://192.168.1.20:4180`); links to the web app do not work there. If the server address is missing, the app says so on its first screen.
+There are two addresses because the server tells its websites apart by host name: the API answers on every address, the web app only on `show-pony.localhost`. `adb reverse` makes port 4180 of the Android device lead to your computer. An iPhone on the same Wi-Fi uses your computer's LAN address as `EXPO_PUBLIC_KUMIKO_SERVER` (for example `http://192.168.1.20:4180`); links to the web app do not work there. We run this example in the simulator and the emulator, so start with those. If the server address is missing, the app says so on its first screen.
 
-Sign in with `admin@show-pony.local` / `changeme`. You see the host workspace: the event list, the event form and the guest list, drawn from the schema. The account decides the tenant, not the address the app talks to. The free plan holds one event: with a second one the app shows the server's limit message, like the web app does.
+Sign in with `admin@show-pony.local` / `changeme`. You see the host workspace: the event list, the event form and the guest list, drawn from the schema. The account decides the tenant, not the address the app talks to: this one opens the `demo` tenant. The free plan holds one event: with a second one the app shows the server's limit message, like the web app does.
 
 `bun run typecheck`, `bun run test` and `bun run bundle` (a Metro bundle for both platforms, no native build) in `apps/mobile` are what CI runs.
 
@@ -120,7 +120,7 @@ Everything else comes from `@cosmicdrift/kumiko-renderer`: sign-in, navigation, 
 
 Some screens only exist on the web. The mail editor is one of them: it is a rich text designer. On the phone, `mail-template-screen.tsx` replaces it with a read-only view: the subject and text of the mail template (`showpony:notify:rsvp-confirmation`), read with the existing `template-resolver:query:list` and `find-by-id` queries, and a button that opens the editor in the browser (which asks for its own sign-in). It only uses the renderer's primitives, `usePrimitives` and `useQuery`, so it is a model for your own screens:
 
-1. Find the id. It is the `id` of the screen in your server's schema, here `mail-editor`. For a screen the app cannot draw, the Metro terminal prints it (see below).
+1. Find the id: the `id` you gave the screen on the server, as in `src/features/show-pony/register/screens.ts` (`mail-editor` comes from a bundled feature). The screen and its menu entry (`register/nav.ts`) live on the server; the app only supplies the drawing. For a screen the app cannot draw, the Metro terminal prints the id (see below).
 2. Write the component.
 3. Add it to `customScreens` in `App.tsx`: `customScreens={{ "your-screen-id": YourScreen }}`.
 
@@ -129,7 +129,7 @@ To find out which parts of your schema the native app cannot draw yet, run a dev
 ### Pitfalls
 
 - Plain-text `http` only works for local development addresses. A deployed server needs `https`.
-- A rebuilt app is needed after changing native dependencies; changing code or the address only needs a Metro reload.
+- Changing code or the address only needs a Metro reload. Changing native dependencies, `app.json` or the colors needs a new build (`bunx expo prebuild --clean`, then `bunx expo run:ios` or `run:android`): on Android, the date picker and the dialogs take the colors at build time.
 - `patches/` holds two small fixes for third-party packages, applied by Bun through `patchedDependencies`. Keep them when you copy the folder.
 - There are no push notifications: they need your own Apple and Google credentials, which this example leaves out.
 
@@ -137,9 +137,9 @@ To find out which parts of your schema the native app cannot draw yet, run a dev
 
 Copy `apps/mobile` into your repo and `src/theme-colors.ts` next to it, so that the app still finds it at `../../src/theme-colors.ts` (if it moves, change the import in `src/config.ts` and `plugins/with-material3-theme.js` and the folder in `metro.config.js`). Then change:
 
-1. `app.json`: name, scheme, bundle id, and `assets/icon.png`.
+1. `app.json`: name, scheme, bundle id and the icon background, plus `assets/icon.png`.
 2. The colors. `primary`, `primary-foreground`, `background` and `foreground` are enough to start; the renderer has defaults for the rest.
-3. `App.tsx`: drop our mail screen from `customScreens`, or put your own there.
+3. Our mail screen: delete `src/mail-template-screen.tsx`, `src/mail-text.ts` and its test, and take the import, `mailTemplateTranslations` and the `customScreens` entry out of `App.tsx`. Put your own screen there instead, or none.
 4. The server address.
 
 See the [Kumiko docs](https://docs.kumiko.rocks/en/) for the framework side.

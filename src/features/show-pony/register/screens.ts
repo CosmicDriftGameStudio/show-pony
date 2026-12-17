@@ -12,7 +12,15 @@ export const eventListScreen: EntityListScreenDefinition = {
   id: "event-list",
   type: "entityList",
   entity: "event",
-  columns: ["title", "slug", "startsAt", "location", { field: "guestLimit", hideOnNarrow: true }],
+  columns: [
+    "title",
+    "slug",
+    "startsAt",
+    "location",
+    { field: "guestLimit", hideOnNarrow: true },
+    // The native app builds an event's page from these columns; without it the description is missing there.
+    { field: "description", hideOnNarrow: true, ellipsis: true },
+  ],
   pageSize: 25,
   defaultSort: { field: "title", dir: "asc" },
   rowActions: [
@@ -46,7 +54,7 @@ export const rsvpListScreen: EntityListScreenDefinition = {
     "eventId",
     { field: "name", cardTitle: true },
     "status",
-    "plusN",
+    { field: "plusN", cardLabel: true },
     "email",
     { field: "note", hideOnNarrow: true },
   ],
