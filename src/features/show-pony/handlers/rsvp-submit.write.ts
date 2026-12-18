@@ -8,6 +8,7 @@ import {
   UnprocessableError,
   writeFailure,
 } from "@cosmicdrift/kumiko-framework/errors";
+import { notifyHostsOfReply } from "../lib/guest-replied-notification";
 import { sendRsvpConfirmation } from "../lib/rsvp-confirmation-mail";
 import { EVENT_FULL, RSVP_ALREADY_SUBMITTED } from "../rsvp-errors.shared";
 import { type EventRow, findEventById } from "../schema/event";
@@ -67,7 +68,7 @@ export const rsvpSubmitHandler = defineWriteHandler({
   access: { roles: [...access.anonymous], personalData: "public-intake" },
   rateLimit: { per: "ip+handler", limit: 20, windowSeconds: 60 },
   description:
-    "Records a guest's reply to an event invite with name, attendance status (yes, no or maybe), number of additional guests and optional email and note; callable anonymously from the public invite page, rejected when the event does not belong to this tenant, a yes would exceed the event's guest limit counting additional guests, the email already replied to this event, or the plan's reply quota is reached, and sends a best-effort confirmation mail when an email is given.",
+    "Records a guest's reply to an event invite with name, attendance status (yes, no or maybe), number of additional guests and optional email and note; callable anonymously from the public invite page, rejected when the event does not belong to this tenant, a yes would exceed the event's guest limit counting additional guests, the email already replied to this event, or the plan's reply quota is reached, and sends a best-effort confirmation mail when an email is given and a best-effort notification to the tenant's admins.",
   handler: async (event, ctx) => {
     // Lock order is per-event first, then the cap guard's tenant-wide lock; the event check runs before both so forged ids never queue.
     const found = await findEventById(ctx, event.payload.eventId);
@@ -84,7 +85,10 @@ export const rsvpSubmitHandler = defineWriteHandler({
       },
       ctx,
     );
-    if (result.isSuccess) await sendRsvpConfirmation(ctx, event.payload, found);
+    if (result.isSuccess) {
+      await sendRsvpConfirmation(ctx, event.payload, found);
+      await notifyHostsOfReply(ctx, event.payload, found);
+    }
     return result;
   },
 });

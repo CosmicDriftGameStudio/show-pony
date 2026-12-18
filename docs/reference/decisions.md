@@ -1,6 +1,6 @@
 ---
 status: reference
-verified: 2026-12-17
+verified: 2026-12-18
 ---
 
 # Entscheidungen
@@ -22,3 +22,7 @@ Seit Framework 0.428 (next 7ee834c) lässt das Framework http für `localhost` u
 ### 2026-12-16 Native App als Teil des Beispiels
 
 Die native App für iPhone und Android liegt in `apps/mobile` und gehört zum öffentlichen Beispiel, damit es vollständig ist. Sie ist kein Workspace-Mitglied, hat ein eigenes `bun.lock` und installiert die veröffentlichten Pakete in einer fest eingetragenen Version (kein `workspace:`, kein `file:`), die dem Server voraus sein darf, weil eine ausgelieferte App immer gegen andere Server-Stände läuft; auch eine auf npm veröffentlichte Vorabversion (`next`) ist erlaubt, wenn die App eine Korrektur daraus braucht; so zeigt sie, was ein Fremder nach dem Klonen bekommt. Es gibt keinen Store-Eintrag und keine Mitteilungen, weil beides eigene Apple- und Google-Schlüssel bräuchte, die nicht in ein öffentliches Repo gehören. Der Mail-Editor ist auf dem Handy nur eine Leseansicht (Betreff und Text der Vorlage plus ein Knopf, der den Editor im Web öffnet); das ist das eine Beispiel für eine eigene native Maske. Die Farben stehen einmal in `src/theme-colors.ts` und werden von Web-Theme und App gemeinsam gelesen, damit sie nicht auseinanderlaufen. Verworfen: die App im Framework-Repo lassen, weil dort Workspace-Links verdecken, ob die Vorlage außerhalb des Workspaces baut.
+
+### 2026-12-18 Mitteilungen über den Nachrichten-Kern
+
+Eine Gastantwort erzeugt eine Mitteilung an alle Admins des Mandanten (`guest-replied`, Rollen TenantAdmin und Admin) im Posteingang; die Mail daran ist standardmäßig aus und jede Person schaltet sie für sich ein (Seite "Mitteilungen", Team-Standard unter "Mitteilungen im Team"). Die Mitteilung nennt Event, Antwort und Zahl der Begleitungen, aber nie Name, Mail oder Notiz des Gasts: Kopien im Posteingang oder im Zustellprotokoll überlebten das Vergessen der Zusage und würden den Schlüsselentzug aushebeln. Die Bestätigung an den Gast (`rsvp-confirmation`) trägt einen Abbestellen-Link; der Schlüssel dafür wird aus `JWT_SECRET` abgeleitet, die Basisadresse ist die Basis-Domain. In der Demo bleibt der Transport im Speicher, es geht keine echte Mail hinaus; deshalb gibt es keine Rückmeldung eines Mailversenders (keine Sperrliste durch Bounces). In `bun dev` steht keine Basisadresse für die Links, dort fehlt der Link, die Route ist trotzdem gemountet. Verworfen: den Gastnamen in die Mitteilung aufnehmen, weil das Vergessen dann nicht mehr vollständig wäre.

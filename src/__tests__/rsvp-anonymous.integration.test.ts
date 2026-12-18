@@ -13,6 +13,7 @@ import {
   createChannelEmailFeature,
   createInMemoryTransport,
 } from "@cosmicdrift/kumiko-bundled-features/channel-email";
+import { createChannelInAppFeature } from "@cosmicdrift/kumiko-bundled-features/channel-in-app";
 import {
   configValuesTable,
   createConfigAccessorFactory,
@@ -30,6 +31,7 @@ import { composeRendererStack } from "@cosmicdrift/kumiko-dev-server/compose-sta
 import { seedTenant, setupAppTestStack } from "@cosmicdrift/kumiko-dev-server/testing";
 import { asRawClient } from "@cosmicdrift/kumiko-framework/db";
 import type { SessionUser } from "@cosmicdrift/kumiko-framework/engine";
+import { resolveStoredUserEmail } from "@cosmicdrift/kumiko-server-runtime";
 import { type TestStack, unsafePushTables } from "@cosmicdrift/kumiko-testing/stack";
 import { rsvpTable, showPonyFeature } from "../features/show-pony/feature";
 import { tierAssignmentTable } from "../features/show-pony/tier-resolver";
@@ -74,8 +76,12 @@ beforeEach(async () => {
       createBrandingFeature(),
       createManagedPagesFeature({ resolveApexTenant: async () => null }),
       ...composeRendererStack(),
-      createDeliveryFeature(),
-      createChannelEmailFeature({ transport: emailTransport, resolveEmail: async () => null }),
+      createDeliveryFeature({ adminArea: "tenant" }),
+      createChannelInAppFeature({ acrossMemberships: true }),
+      createChannelEmailFeature({
+        transport: emailTransport,
+        resolveEmail: resolveStoredUserEmail,
+      }),
       createCryptoShreddingFeature(),
       showPonyFeature,
     ],

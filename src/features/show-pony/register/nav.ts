@@ -10,6 +10,29 @@ export function registerShowPonyNav(r: FeatureRegistrar): void {
     screen: "showpony:screen:billing",
     order: 10,
   });
+  r.nav({
+    id: "notifications",
+    icon: "bell",
+    label: "showpony:nav.notifications",
+    parent: "showpony:nav:account",
+    screen: "delivery:screen:notification-settings",
+    order: 20,
+  });
+  r.nav({
+    id: "team-notifications",
+    icon: "bell",
+    label: "showpony:nav.team-notifications",
+    parent: "showpony:nav:account",
+    screen: "delivery:screen:team-notification-settings",
+    order: 30,
+  });
+  r.nav({
+    id: "platform-notifications",
+    icon: "bell",
+    label: "showpony:nav.notifications",
+    screen: "delivery:screen:notification-settings",
+    order: 90,
+  });
 
   r.nav({
     id: "events",

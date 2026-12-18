@@ -17,8 +17,10 @@ Read the framework guide before you add or change a feature. The sections below 
 Composed in `src/run-config.ts` (`buildAppFeatures`):
 
 - App features: `show-pony` (events, RSVPs, billing plan catalog) and `app-shell` in `src/features/`.
-- Bundled: auth-foundation, host-routing (tenant by subdomain), legal-pages (imprint, privacy, terms), managed-pages, delivery, channel-email (in-memory transport), jobs, tier-engine, compliance-profiles, tenant-lifecycle, secrets, metrics, readiness (system check for SystemAdmin in the platform workspace only, show-pony has no tenant probes), admin-shell, the security stack (sessions, crypto-shredding, rate-limiting, audit), the renderer stack and the German locale.
+- Bundled: auth-foundation, host-routing (tenant by subdomain), legal-pages (imprint, privacy, terms), managed-pages, delivery (settings and delivery log in the tenant workspace, delivery log in the platform workspace), channel-in-app (inbox across memberships), channel-email (in-memory transport, hosts are addressed by their stored address), jobs, tier-engine, compliance-profiles, tenant-lifecycle, secrets, metrics, readiness (system check for SystemAdmin in the platform workspace only, show-pony has no tenant probes), admin-shell, the security stack (sessions, crypto-shredding, rate-limiting, audit), the renderer stack and the German locale.
 - Sign-in: auth-mfa (optional authenticator app, no required policy, no mail factor because the demo sends no account mail), auth-passkey (passkey sign-in and management, relying party is the base domain) and account-security (the "Account & Security" screen, in the host and platform workspaces).
+
+Notifications: `rsvp-confirmation` (mail to the guest) and `guest-replied` (inbox entry to the tenant's admins) are declared in `src/features/show-pony/feature.ts` with a catalog entry and an unsubscribe link; `guest-replied` carries no guest data. Unsubscribe links are signed in `bin/main.ts` and `bin/server.ts`.
 
 Mount more in `src/run-config.ts`. App code lives in `src/features/<name>/`.
 

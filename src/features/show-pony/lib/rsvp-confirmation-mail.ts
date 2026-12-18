@@ -39,7 +39,7 @@ export const RSVP_CONFIRMATION_VARIABLES: TemplateVariables = {
   }),
 };
 
-const MAIL_LOCALES = ["en", "de"] as const;
+export const MAIL_LOCALES = ["en", "de"] as const;
 export type MailLocale = (typeof MAIL_LOCALES)[number];
 
 function isMailLocale(language: string): language is MailLocale {

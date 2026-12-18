@@ -33,7 +33,7 @@ import { buildAppFeatures, resolveBaseDomainFromEnv } from "../src/run-config";
 import { ACME_TENANT, DEMO_TENANT, seedSysadmin } from "./demo-tenants";
 import { createE2eBillingStubFeature, e2eBillingExtraSeeders } from "./e2e-billing-stub";
 import { buildShowPonyExtraContext } from "./extra-context";
-import { buildDemoModeOption, heroAssetRoute } from "./prod-options";
+import { buildDemoModeOption, buildUnsubscribeOption, heroAssetRoute } from "./prod-options";
 import { rebuildAllTenantSearchIndexes } from "./search-wiring";
 
 const BASE_DOMAIN = resolveBaseDomainFromEnv(process.env);
@@ -75,6 +75,8 @@ await runDevApp({
   htmlPath: "./public/index.html",
   // Opt-in only: the host-routing provider fills tenantResolver/tenantExists, but never enables anonymous access.
   anonymousAccess: {},
+  // Dev has no mail base URL, so links stay off here; the signing key keeps the route mounted.
+  unsubscribe: buildUnsubscribeOption("show-pony-dev-only-secret"),
   hostDispatch: createShowPonyDevHostDispatch(BASE_DOMAIN),
   ...(appConfig.validateBootOptions && { validateBootOptions: appConfig.validateBootOptions }),
   watchDirs: ["./src", "./bin"],

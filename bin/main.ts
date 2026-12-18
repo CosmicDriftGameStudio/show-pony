@@ -19,6 +19,7 @@ import {
   buildDemoModeOption,
   buildProdAuthOptions,
   buildProdSeeds,
+  buildUnsubscribeOption,
   heroAssetRoute,
 } from "./prod-options";
 import { MEILI_INDEX_PREFIX } from "./search-wiring";
@@ -53,6 +54,8 @@ await runProdApp({
     adminEmail: env.DEMO_ADMIN_EMAIL,
     adminPassword: env.DEMO_ADMIN_PASSWORD,
   }),
+  // The dry run's empty env has no secret and boots nothing.
+  ...(env.JWT_SECRET !== undefined && { unsubscribe: buildUnsubscribeOption(env.JWT_SECRET) }),
   seeds: buildProdSeeds(searchAdapter),
   demoMode: buildDemoModeOption(env, BASE_DOMAIN),
   ...(billing && { billing }),

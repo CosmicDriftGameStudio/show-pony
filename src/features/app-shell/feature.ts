@@ -16,12 +16,18 @@ const HOST_NAV_MEMBERS = [
   "showpony:nav:invite-branding",
   "showpony:nav:account",
   "showpony:nav:billing",
+  "showpony:nav:notifications",
+  "showpony:nav:team-notifications",
   "account-security:nav:account-security",
 ] as const;
 
 const PLATFORM_NAV_MEMBERS = [
   "admin-shell:nav:platform-overview",
   "config:nav:audience-system",
+  "showpony:nav:platform-notifications",
+  "delivery:nav:delivery-log",
+  "delivery:nav:delivery-blocked",
+  "delivery:nav:delivery-holds",
   "account-security:nav:account-security",
 ] as const;
 

@@ -1,6 +1,6 @@
 {
-  "version": "0.429.0",
-  "appliedAt": "2026-12-16T21:26:08.171273Z",
+  "version": "0.430.0-next-20261218133124-d1ca1ea",
+  "appliedAt": "2026-12-18T13:53:30.787729Z",
   "codemods": [
     {
       "version": "0.372.0",
@@ -3893,6 +3893,150 @@
       "resolution": "not-applicable",
       "reason": "No token integration of the app calls an affected handler",
       "resolvedAt": "2026-12-16T21:30:57.32225Z"
+    },
+    {
+      "id": "0.430.0:8740224d",
+      "version": "0.430.0",
+      "title": "Tier restrictions without a tier binding fail boot",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"tierBinding\", \"cap-overview/tier-binding-missing\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-18T13:53:30.068345Z"
+    },
+    {
+      "id": "0.430.0:a4552110",
+      "version": "0.430.0",
+      "title": "A new email address applies only after the link mailed to it is opened",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"change-email\", \"emailVerification\", \"emailChange\", \"profile.email.success\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-18T13:53:30.068345Z"
+    },
+    {
+      "id": "0.430.0:008ab95e",
+      "version": "0.430.0",
+      "title": "loginLink next to auth-mfa needs an mfaStatusChecker, and mintSessionAndRespond no longer carries signedInAt",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"loginLink\", \"mfaStatusChecker\", \"mintSessionAndRespond\", \"carrySignInFrom\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-18T13:53:30.068345Z"
+    },
+    {
+      "id": "0.430.0:0f9fcff9",
+      "version": "0.430.0",
+      "title": "An admin-reset cleanup provider's remove handler must return { removed: number }",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"adminResetCleanup\", \"admin-reset\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-18T13:53:30.068345Z"
+    },
+    {
+      "id": "0.430.0:7cca8086",
+      "version": "0.430.0",
+      "title": "tenantHasPushDevices takes only the tenant db handle, and step ids may not start with announcement:",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"tenantHasPushDevices\", \"announcement:\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-18T13:53:30.068345Z"
+    },
+    {
+      "id": "0.430.0:525965fb",
+      "version": "0.430.0",
+      "title": "In-process API for MCP tokens and deps.dispatch for HTTP routes",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"HttpRouteHandlerDeps\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-18T13:53:30.068345Z"
+    },
+    {
+      "id": "0.430.0:b35b0545",
+      "version": "0.430.0",
+      "title": "MCP tokens are offered only in apps that mount mcp-server",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"createPersonalAccessTokensFeature\", \"createMcpServerFeature\", \"kinds\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-18T13:53:30.068345Z"
+    },
+    {
+      "id": "0.430.0:e56a79f1",
+      "version": "0.430.0",
+      "title": "PatHandlers no longer carries revokeForUser",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"PatHandlers.revokeForUser\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-18T13:53:30.068345Z"
+    },
+    {
+      "id": "0.430.0:3f9bb33a",
+      "version": "0.430.0",
+      "title": "Live frames can stand for several events and several rows",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"useLiveEvents\", \"/api/sse\", \"useQuery data reference\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-18T13:53:30.068345Z"
+    },
+    {
+      "id": "0.430.0:a2523df6",
+      "version": "0.430.0",
+      "title": "Drawer opens with focus on the panel",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"Drawer\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-18T13:53:30.068345Z"
+    },
+    {
+      "id": "0.430.0:53b290a5",
+      "version": "0.430.0",
+      "title": "Native apps renew their token with a device secret",
+      "resolution": "migrated",
+      "reason": "Session columns for the device secret ship in migration 0042_notification-core; the app builds no SessionCallbacks and no mfaStatusChecker by hand.",
+      "resolvedAt": "2026-12-18T14:09:50.287881Z"
+    },
+    {
+      "id": "0.430.0:f43e6289",
+      "version": "0.430.0",
+      "title": "Mail feedback, address block, address search and delivery hold",
+      "resolution": "migrated",
+      "reason": "Address-hash column and the block and hold tables ship in migration 0042_notification-core; no provider feedback route is mounted, mail stays in memory.",
+      "resolvedAt": "2026-12-18T14:09:50.502227Z"
+    },
+    {
+      "id": "0.430.0:3d53bc69",
+      "version": "0.430.0",
+      "title": "Withdraw notifications whose occasion fell away",
+      "resolution": "migrated",
+      "reason": "Withdrawal table, subject key and resolved-at columns ship in migration 0042_notification-core; the app builds no inbox rows by hand.",
+      "resolvedAt": "2026-12-18T14:09:50.718022Z"
+    },
+    {
+      "id": "0.430.0:bfa065dd",
+      "version": "0.430.0",
+      "title": "Changing the email address needs a sign-in from the last five minutes, no password",
+      "resolution": "not-applicable",
+      "reason": "No client, script or test calls user-profile change-email; the app has no profile email form.",
+      "resolvedAt": "2026-12-18T14:09:50.960793Z"
+    },
+    {
+      "id": "0.430.0:e4acbd9b",
+      "version": "0.430.0",
+      "title": "An announcement type with unsubscribe fails boot",
+      "resolution": "not-applicable",
+      "reason": "No announcement type exists; the unsubscribe notifications are notices.",
+      "resolvedAt": "2026-12-18T14:09:51.193345Z"
+    },
+    {
+      "id": "0.430.0:ca460e33",
+      "version": "0.430.0",
+      "title": "Creating a token needs a sign-in from the last five minutes, no password or code",
+      "resolution": "not-applicable",
+      "reason": "The app does not mount personal-access-tokens and creates no tokens.",
+      "resolvedAt": "2026-12-18T14:09:51.419709Z"
+    },
+    {
+      "id": "0.430.0:3a81f385",
+      "version": "0.430.0",
+      "title": "meilisearch peer raised to ^0.64.0",
+      "resolution": "not-applicable",
+      "reason": "package.json already declares meilisearch ^0.64.0, resolved to 0.64.2.",
+      "resolvedAt": "2026-12-18T14:09:51.631554Z"
+    },
+    {
+      "id": "0.430.0:8c69360e",
+      "version": "0.430.0",
+      "title": "New boot rules and a stricter unsafeProjectionDelete refuse configurations that used to boot",
+      "resolution": "not-applicable",
+      "reason": "No nested collapsible nav, timeline filter or unsafeProjectionDelete in the app; schema validate raises none of the new boot rules.",
+      "resolvedAt": "2026-12-18T14:09:51.836393Z"
     }
   ]
 }

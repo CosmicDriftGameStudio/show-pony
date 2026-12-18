@@ -25,6 +25,14 @@ import { rsvpUndoCheckInHandler } from "./handlers/rsvp-undo-check-in.write";
 import { showPonyTranslations } from "./i18n";
 import { INVITE_BRANDING_KEYS } from "./invite-branding";
 import {
+  GUEST_CONFIRMATIONS_CATEGORY,
+  GUEST_REPLIED_NOTIFICATION,
+  GUEST_REPLIED_VARIABLES,
+  GUEST_REPLIES_CATEGORY,
+  guestRepliedInApp,
+  guestRepliedTemplate,
+} from "./lib/guest-replied-notification";
+import {
   RSVP_CONFIRMATION_NOTIFICATION,
   RSVP_CONFIRMATION_VARIABLES,
   rsvpConfirmationTemplate,
@@ -39,6 +47,8 @@ import { eventEntity, rsvpEntity } from "./schema";
 // have no hierarchy, so every admin role is listed explicitly.
 const rsvpAdminAccess = { access: { roles: access.admin } } as const;
 
+const MINUTES_PER_DAY = 24 * 60;
+
 export { eventEntity, rsvpEntity, rsvpTable } from "./schema";
 
 export const showPonyFeature = defineFeature("showpony", (r) => {
@@ -49,6 +59,7 @@ export const showPonyFeature = defineFeature("showpony", (r) => {
       "managed-pages",
       "delivery",
       "channel-email",
+      "channel-in-app",
       "crypto-shredding",
     ],
   });
@@ -61,6 +72,26 @@ export const showPonyFeature = defineFeature("showpony", (r) => {
     name: RSVP_CONFIRMATION_NOTIFICATION,
     variables: RSVP_CONFIRMATION_VARIABLES,
     localizedTemplate: rsvpConfirmationTemplate,
+    catalog: {
+      kind: "notice",
+      category: GUEST_CONFIRMATIONS_CATEGORY,
+      channels: { email: "on" },
+      timeToLiveMinutes: MINUTES_PER_DAY,
+    },
+    unsubscribe: true,
+  });
+  r.notification({
+    name: GUEST_REPLIED_NOTIFICATION,
+    variables: GUEST_REPLIED_VARIABLES,
+    localizedTemplate: guestRepliedTemplate,
+    templates: { inApp: guestRepliedInApp },
+    catalog: {
+      kind: "notice",
+      category: GUEST_REPLIES_CATEGORY,
+      channels: { inApp: "on", email: "off" },
+      timeToLiveMinutes: 3 * MINUTES_PER_DAY,
+    },
+    unsubscribe: true,
   });
 
   r.entity(eventEntity);
