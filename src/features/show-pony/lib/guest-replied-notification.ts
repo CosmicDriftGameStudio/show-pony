@@ -143,7 +143,12 @@ export async function notifyHostsOfReply(
   payload: z.infer<typeof rsvpSubmitSchema>,
   eventRow: EventRow,
 ): Promise<void> {
-  if (!ctx.notify) return;
+  if (!ctx.notify) {
+    ctx.obs.log?.error(
+      "[showpony:rsvp-submit] ctx.notify unavailable, delivery feature not mounted",
+    );
+    return;
+  }
   try {
     await ctx.notify(GUEST_REPLIED_TYPE, {
       to: { tenant: ctx.user.tenantId, roles: ["TenantAdmin", "Admin"] },

@@ -15,6 +15,7 @@ import {
   createConfigResolver,
 } from "@cosmicdrift/kumiko-bundled-features/config";
 import { createCryptoShreddingFeature } from "@cosmicdrift/kumiko-bundled-features/crypto-shredding";
+import { createDeliveryTestContext } from "@cosmicdrift/kumiko-bundled-features/delivery";
 import { createManagedPagesFeature } from "@cosmicdrift/kumiko-bundled-features/managed-pages";
 import { seedTenant, setupAppTestStack } from "@cosmicdrift/kumiko-dev-server/testing";
 import {
@@ -46,6 +47,7 @@ import {
   unsafePushTables,
 } from "@cosmicdrift/kumiko-testing/stack";
 import { rsvpTable, showPonyFeature } from "../features/show-pony/feature";
+import { RSVP_CONFIRMATION_TYPE } from "../features/show-pony/lib/rsvp-confirmation-mail";
 import { tierAssignmentTable } from "../features/show-pony/tier-resolver";
 import { deliveryFeatures } from "./delivery-stack";
 import { hostRoutingAnonymousAccess, hostRoutingFeatures } from "./host-routing-stack";
@@ -113,9 +115,10 @@ async function setupRsvpStack(): Promise<void> {
     ],
     {
       ...hostRoutingAnonymousAccess,
-      extraContext: ({ registry }) => ({
+      extraContext: (deps) => ({
+        ...createDeliveryTestContext(deps),
         configResolver,
-        configAccessorFactory: createConfigAccessorFactory(registry, configResolver),
+        configAccessorFactory: createConfigAccessorFactory(deps.registry, configResolver),
       }),
     },
   );
@@ -230,6 +233,17 @@ describe("crypto-shredding:forget-subject — operator erasure for RSVP guests",
 });
 
 describe("deleting guest data shreds the guest's key", () => {
+  async function loggedGuestAddresses(): Promise<Map<string | null, string | null>> {
+    const { rows } = await stack.http.queryOk<{
+      rows: { recipientId: string | null; recipient: string | null; type: string }[];
+    }>("delivery:query:log", {}, { ...host, roles: ["TenantAdmin"] });
+    return new Map(
+      rows
+        .filter((row) => row.type === RSVP_CONFIRMATION_TYPE)
+        .map((row) => [row.recipientId, row.recipient]),
+    );
+  }
+
   async function createdEventName(id: string): Promise<unknown> {
     const rows = (await selectMany(stack.db, eventsTable, {
       aggregateId: id,
@@ -256,6 +270,21 @@ describe("deleting guest data shreds the guest's key", () => {
     expect((await listRows()).map((r) => r.id)).toEqual([bystanderId]);
     expect(await createdEventName(targetId)).toBe(PII_ERASED_SENTINEL);
     expect(await createdEventName(bystanderId)).toBe("Del Bystander");
+  });
+
+  test("deleting one RSVP makes its address in the delivery log unreadable", async () => {
+    const targetId = await submitGuest("Log Target", "target@pilot.test", "Bye");
+    const bystanderId = await submitGuest("Log Bystander", "bystander@pilot.test", "Stay");
+    const before = await loggedGuestAddresses();
+    expect(before.get(targetId)).toContain("@pilot.test");
+    expect(before.get(bystanderId)).toContain("@pilot.test");
+
+    await stack.http.writeOk("showpony:write:rsvp:delete", { id: targetId }, host);
+    await drainEventConsumers(stack, [SUBJECT_KEY_ERASER]);
+
+    const after = await loggedGuestAddresses();
+    expect(after.get(targetId)).toBe(PII_ERASED_SENTINEL);
+    expect(after.get(bystanderId)).toBe(before.get(bystanderId));
   });
 
   test("deleting an event erases the keys of all its RSVPs", async () => {

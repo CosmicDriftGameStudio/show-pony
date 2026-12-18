@@ -86,7 +86,7 @@ export const rsvpSubmitHandler = defineWriteHandler({
       ctx,
     );
     if (result.isSuccess) {
-      await sendRsvpConfirmation(ctx, event.payload, found);
+      await sendRsvpConfirmation(ctx, event.payload, found, String(result.data.id));
       await notifyHostsOfReply(ctx, event.payload, found);
     }
     return result;
