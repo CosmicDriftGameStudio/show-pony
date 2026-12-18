@@ -282,8 +282,8 @@ export const showPonyTranslations = {
   // Settings screen: one row per category.
   "delivery.category.guest-replies.label": { de: "Neue Antworten", en: "New replies" },
   "delivery.category.guest-replies.hint": {
-    de: "Du bekommst eine Mitteilung, sobald ein Gast auf eine Einladung antwortet.",
-    en: "You get a notification whenever a guest replies to an invitation.",
+    de: "Jede Antwort auf eine Einladung steht sofort in der App. Auf Wunsch kommt zusätzlich eine E-Mail.",
+    en: "Every reply to an invitation shows up in the app right away. An email comes on top if you want one.",
   },
   "delivery.category.guest-confirmations.label": {
     de: "Bestätigung an Gäste",
