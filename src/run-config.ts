@@ -13,6 +13,7 @@ import {
   createInMemoryTransport,
   type EmailTransport,
 } from "@cosmicdrift/kumiko-bundled-features/channel-email";
+import { createChannelInAppFeature } from "@cosmicdrift/kumiko-bundled-features/channel-in-app";
 import { createComplianceProfilesFeature } from "@cosmicdrift/kumiko-bundled-features/compliance-profiles";
 import { createDataRetentionFeature } from "@cosmicdrift/kumiko-bundled-features/data-retention";
 import { createDeliveryFeature } from "@cosmicdrift/kumiko-bundled-features/delivery";
@@ -38,6 +39,7 @@ import {
 import { createDocumentDesignerFeature } from "@cosmicdrift/kumiko-document-designer";
 import type { FeatureDefinition } from "@cosmicdrift/kumiko-framework/engine";
 import { localeDe } from "@cosmicdrift/kumiko-locale-de";
+import { resolveStoredUserEmail } from "@cosmicdrift/kumiko-server-runtime";
 import { appShellFeature } from "./features/app-shell/feature";
 import {
   BILLING_ROLES,
@@ -95,12 +97,13 @@ export function buildAppFeatures(routing: AppFeaturesRouting): FeatureDefinition
     createLegalPagesFeature({ wrapLayout: showPonyLegalLayout, terms: true }),
     createBrandingFeature(),
     createManagedPagesFeature({}),
-    createDeliveryFeature(),
-    // Guests are addressed by the email they typed, so no user lookup exists.
-    // The in-memory transport keeps the demo behaviour: no RSVP mail leaves the process.
+    createDeliveryFeature({ adminArea: "tenant" }),
+    createChannelInAppFeature({ acrossMemberships: true }),
+    // Guests are addressed by the email they typed (no user lookup); hosts by their stored address.
+    // The in-memory transport keeps the demo behaviour: no mail leaves the process.
     createChannelEmailFeature({
       transport: routing.emailTransport ?? createInMemoryTransport(),
-      resolveEmail: async () => null,
+      resolveEmail: resolveStoredUserEmail,
     }),
     createJobsFeature(),
     createDataRetentionFeature(),

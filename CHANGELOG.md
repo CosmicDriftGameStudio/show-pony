@@ -3,6 +3,54 @@
 Kumiko upgrades of this app, written by `kumiko-upgrade --apply`. Newest first.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.430.0-next-20261218133124-d1ca1ea] - 2026-12-18
+
+### Changed
+
+- @cosmicdrift/kumiko-*: 0.429.0 → 0.430.0-next-20261218133124-d1ca1ea
+
+### Breaking
+
+- 0.430.0 · Tier restrictions without a tier binding fail boot
+- 0.430.0 · Native apps renew their token with a device secret
+- 0.430.0 · A new email address applies only after the link mailed to it is opened
+- 0.430.0 · Changing the email address needs a sign-in from the last five minutes, no password
+- 0.430.0 · loginLink next to auth-mfa needs an mfaStatusChecker, and mintSessionAndRespond no longer carries signedInAt
+- 0.430.0 · Mail feedback, address block, address search and delivery hold
+- 0.430.0 · Withdraw notifications whose occasion fell away
+- 0.430.0 · An admin-reset cleanup provider's remove handler must return { removed: number }
+- 0.430.0 · An announcement type with unsubscribe fails boot
+- 0.430.0 · tenantHasPushDevices takes only the tenant db handle, and step ids may not start with announcement:
+- 0.430.0 · In-process API for MCP tokens and deps.dispatch for HTTP routes
+- 0.430.0 · MCP tokens are offered only in apps that mount mcp-server
+- 0.430.0 · PatHandlers no longer carries revokeForUser
+- 0.430.0 · Creating a token needs a sign-in from the last five minutes, no password or code
+- 0.430.0 · Live frames can stand for several events and several rows
+- 0.430.0 · meilisearch peer raised to ^0.64.0
+- 0.430.0 · New boot rules and a stricter unsafeProjectionDelete refuse configurations that used to boot
+- 0.430.0 · Drawer opens with focus on the panel
+
+### Manual migrations
+
+- [not-applicable] 0.430.0:8740224d · 0.430.0 · Tier restrictions without a tier binding fail boot
+- [migrated] 0.430.0:53b290a5 · 0.430.0 · Native apps renew their token with a device secret
+- [not-applicable] 0.430.0:a4552110 · 0.430.0 · A new email address applies only after the link mailed to it is opened
+- [not-applicable] 0.430.0:bfa065dd · 0.430.0 · Changing the email address needs a sign-in from the last five minutes, no password
+- [not-applicable] 0.430.0:008ab95e · 0.430.0 · loginLink next to auth-mfa needs an mfaStatusChecker, and mintSessionAndRespond no longer carries signedInAt
+- [migrated] 0.430.0:f43e6289 · 0.430.0 · Mail feedback, address block, address search and delivery hold
+- [migrated] 0.430.0:3d53bc69 · 0.430.0 · Withdraw notifications whose occasion fell away
+- [not-applicable] 0.430.0:0f9fcff9 · 0.430.0 · An admin-reset cleanup provider's remove handler must return { removed: number }
+- [not-applicable] 0.430.0:e4acbd9b · 0.430.0 · An announcement type with unsubscribe fails boot
+- [not-applicable] 0.430.0:7cca8086 · 0.430.0 · tenantHasPushDevices takes only the tenant db handle, and step ids may not start with announcement:
+- [not-applicable] 0.430.0:525965fb · 0.430.0 · In-process API for MCP tokens and deps.dispatch for HTTP routes
+- [not-applicable] 0.430.0:b35b0545 · 0.430.0 · MCP tokens are offered only in apps that mount mcp-server
+- [not-applicable] 0.430.0:e56a79f1 · 0.430.0 · PatHandlers no longer carries revokeForUser
+- [not-applicable] 0.430.0:ca460e33 · 0.430.0 · Creating a token needs a sign-in from the last five minutes, no password or code
+- [not-applicable] 0.430.0:3f9bb33a · 0.430.0 · Live frames can stand for several events and several rows
+- [not-applicable] 0.430.0:3a81f385 · 0.430.0 · meilisearch peer raised to ^0.64.0
+- [not-applicable] 0.430.0:8c69360e · 0.430.0 · New boot rules and a stricter unsafeProjectionDelete refuse configurations that used to boot
+- [not-applicable] 0.430.0:a2523df6 · 0.430.0 · Drawer opens with focus on the panel
+
 ## [0.429.0] - 2026-12-16
 
 ### Changed

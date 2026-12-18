@@ -1,7 +1,115 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T08:21:19.481Z",
+  "generatedAt": "2026-12-18T14:09:21.366Z",
   "tables": [
+    {
+      "tableName": "in_app_messages",
+      "columns": [
+        {
+          "name": "id",
+          "pgType": "serial",
+          "notNull": true,
+          "primaryKey": true
+        },
+        {
+          "name": "tenant_id",
+          "pgType": "uuid",
+          "notNull": true
+        },
+        {
+          "name": "user_id",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "notification_type",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "title",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "body",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "data",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "is_read",
+          "pgType": "boolean",
+          "notNull": true,
+          "defaultSql": "false"
+        },
+        {
+          "name": "read_at",
+          "pgType": "timestamptz",
+          "notNull": false
+        },
+        {
+          "name": "idempotency_key",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "notify_call_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "subject_key",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "resolved_at",
+          "pgType": "timestamptz",
+          "notNull": false
+        },
+        {
+          "name": "created_at",
+          "pgType": "timestamptz",
+          "notNull": true,
+          "defaultSql": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "in_app_messages_tenant_user_created_idx",
+          "columns": [
+            "tenant_id",
+            "user_id",
+            "created_at"
+          ]
+        },
+        {
+          "name": "in_app_messages_idempotency_key_idx",
+          "columns": [
+            "idempotency_key"
+          ]
+        },
+        {
+          "name": "in_app_messages_notify_call_id_idx",
+          "columns": [
+            "notify_call_id"
+          ]
+        },
+        {
+          "name": "in_app_messages_tenant_subject_key_idx",
+          "columns": [
+            "tenant_id",
+            "subject_key"
+          ]
+        }
+      ],
+      "source": "unmanaged"
+    },
     {
       "tableName": "read_config_values",
       "columns": [
@@ -79,6 +187,164 @@
       ],
       "source": "managed",
       "systemRowsReadable": true,
+      "entityEventVersion": 1
+    },
+    {
+      "tableName": "read_delivery_holds",
+      "columns": [
+        {
+          "name": "id",
+          "pgType": "uuid",
+          "notNull": true,
+          "primaryKey": true,
+          "defaultSql": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "pgType": "uuid",
+          "notNull": true
+        },
+        {
+          "name": "version",
+          "pgType": "integer",
+          "notNull": true,
+          "defaultSql": "1"
+        },
+        {
+          "name": "inserted_at",
+          "pgType": "timestamptz",
+          "notNull": true,
+          "defaultSql": "now()"
+        },
+        {
+          "name": "modified_at",
+          "pgType": "timestamptz",
+          "notNull": false
+        },
+        {
+          "name": "inserted_by_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "modified_by_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "held_tenant_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "channel",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "notification_type",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "reason",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "status",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "release_mode",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "released_at",
+          "pgType": "timestamptz",
+          "notNull": false
+        },
+        {
+          "name": "set_by_user_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "released_by_user_id",
+          "pgType": "text",
+          "notNull": false
+        }
+      ],
+      "indexes": [],
+      "source": "unmanaged",
+      "entityEventVersion": 1
+    },
+    {
+      "tableName": "read_delivery_withdrawals",
+      "columns": [
+        {
+          "name": "id",
+          "pgType": "uuid",
+          "notNull": true,
+          "primaryKey": true,
+          "defaultSql": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "pgType": "uuid",
+          "notNull": true
+        },
+        {
+          "name": "version",
+          "pgType": "integer",
+          "notNull": true,
+          "defaultSql": "1"
+        },
+        {
+          "name": "inserted_at",
+          "pgType": "timestamptz",
+          "notNull": true,
+          "defaultSql": "now()"
+        },
+        {
+          "name": "modified_at",
+          "pgType": "timestamptz",
+          "notNull": false
+        },
+        {
+          "name": "inserted_by_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "modified_by_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "subject_key",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "withdrawn_at",
+          "pgType": "timestamptz",
+          "notNull": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "read_delivery_withdrawals_unique",
+          "columns": [
+            "tenant_id",
+            "subject_key"
+          ],
+          "unique": true
+        }
+      ],
+      "source": "unmanaged",
       "entityEventVersion": 1
     },
     {
@@ -174,6 +440,83 @@
       "entityEventVersion": 1
     },
     {
+      "tableName": "read_notification_address_blocks",
+      "columns": [
+        {
+          "name": "id",
+          "pgType": "uuid",
+          "notNull": true,
+          "primaryKey": true,
+          "defaultSql": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "pgType": "uuid",
+          "notNull": true
+        },
+        {
+          "name": "version",
+          "pgType": "integer",
+          "notNull": true,
+          "defaultSql": "1"
+        },
+        {
+          "name": "inserted_at",
+          "pgType": "timestamptz",
+          "notNull": true,
+          "defaultSql": "now()"
+        },
+        {
+          "name": "modified_at",
+          "pgType": "timestamptz",
+          "notNull": false
+        },
+        {
+          "name": "inserted_by_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "modified_by_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "address_hash",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "reason",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "active",
+          "pgType": "boolean",
+          "notNull": true,
+          "defaultSql": "true"
+        },
+        {
+          "name": "lifted_by",
+          "pgType": "text",
+          "notNull": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "read_notification_address_blocks_unique",
+          "columns": [
+            "tenant_id",
+            "address_hash"
+          ],
+          "unique": true
+        }
+      ],
+      "source": "unmanaged",
+      "entityEventVersion": 1
+    },
+    {
       "tableName": "read_notification_address_opt_outs",
       "columns": [
         {
@@ -247,6 +590,89 @@
       "entityEventVersion": 1
     },
     {
+      "tableName": "read_notification_policies",
+      "columns": [
+        {
+          "name": "id",
+          "pgType": "uuid",
+          "notNull": true,
+          "primaryKey": true,
+          "defaultSql": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "pgType": "uuid",
+          "notNull": true
+        },
+        {
+          "name": "version",
+          "pgType": "integer",
+          "notNull": true,
+          "defaultSql": "1"
+        },
+        {
+          "name": "inserted_at",
+          "pgType": "timestamptz",
+          "notNull": true,
+          "defaultSql": "now()"
+        },
+        {
+          "name": "modified_at",
+          "pgType": "timestamptz",
+          "notNull": false
+        },
+        {
+          "name": "inserted_by_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "modified_by_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "category",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "channel",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "mode",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "locked",
+          "pgType": "boolean",
+          "notNull": true,
+          "defaultSql": "false"
+        },
+        {
+          "name": "set_by_user_id",
+          "pgType": "text",
+          "notNull": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "read_notification_policies_unique",
+          "columns": [
+            "tenant_id",
+            "category",
+            "channel"
+          ],
+          "unique": true
+        }
+      ],
+      "source": "unmanaged",
+      "entityEventVersion": 1
+    },
+    {
       "tableName": "read_notification_preferences",
       "columns": [
         {
@@ -308,6 +734,18 @@
           "pgType": "boolean",
           "notNull": true,
           "defaultSql": "true"
+        },
+        {
+          "name": "only_unread",
+          "pgType": "boolean",
+          "notNull": true,
+          "defaultSql": "false"
+        },
+        {
+          "name": "follows_default",
+          "pgType": "boolean",
+          "notNull": true,
+          "defaultSql": "false"
         }
       ],
       "indexes": [
@@ -2193,12 +2631,25 @@
           "name": "idempotency_key",
           "pgType": "text",
           "notNull": false
+        },
+        {
+          "name": "address_hash",
+          "pgType": "text",
+          "notNull": false
         }
       ],
       "indexes": [
         {
           "name": "store_delivery_attempts_tenant_id_created_at_idx",
           "columns": [
+            "tenant_id",
+            "created_at"
+          ]
+        },
+        {
+          "name": "store_delivery_attempts_address_hash_tenant_id_idx",
+          "columns": [
+            "address_hash",
             "tenant_id",
             "created_at"
           ]
@@ -2605,6 +3056,31 @@
           "name": "user_agent",
           "pgType": "text",
           "notNull": false
+        },
+        {
+          "name": "device_secret_hash",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "device_secret_family_hash",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "device_secret_previous_hash",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "signed_in_at",
+          "pgType": "timestamptz",
+          "notNull": false
+        },
+        {
+          "name": "sign_in_method",
+          "pgType": "text",
+          "notNull": false
         }
       ],
       "indexes": [
@@ -2636,6 +3112,18 @@
     }
   ],
   "rowLevelSecurity": {
+    "in_app_messages": {
+      "policies": [
+        {
+          "name": "kumiko_tenant_isolation",
+          "command": "ALL",
+          "kind": "PERMISSIVE",
+          "rolesSql": "PUBLIC",
+          "using": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'",
+          "withCheck": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'"
+        }
+      ]
+    },
     "read_config_values": {
       "policies": [
         {
@@ -2655,6 +3143,30 @@
         }
       ]
     },
+    "read_delivery_holds": {
+      "policies": [
+        {
+          "name": "kumiko_tenant_isolation",
+          "command": "ALL",
+          "kind": "PERMISSIVE",
+          "rolesSql": "PUBLIC",
+          "using": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'",
+          "withCheck": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'"
+        }
+      ]
+    },
+    "read_delivery_withdrawals": {
+      "policies": [
+        {
+          "name": "kumiko_tenant_isolation",
+          "command": "ALL",
+          "kind": "PERMISSIVE",
+          "rolesSql": "PUBLIC",
+          "using": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'",
+          "withCheck": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'"
+        }
+      ]
+    },
     "read_events": {
       "policies": [
         {
@@ -2667,7 +3179,31 @@
         }
       ]
     },
+    "read_notification_address_blocks": {
+      "policies": [
+        {
+          "name": "kumiko_tenant_isolation",
+          "command": "ALL",
+          "kind": "PERMISSIVE",
+          "rolesSql": "PUBLIC",
+          "using": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'",
+          "withCheck": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'"
+        }
+      ]
+    },
     "read_notification_address_opt_outs": {
+      "policies": [
+        {
+          "name": "kumiko_tenant_isolation",
+          "command": "ALL",
+          "kind": "PERMISSIVE",
+          "rolesSql": "PUBLIC",
+          "using": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'",
+          "withCheck": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'"
+        }
+      ]
+    },
+    "read_notification_policies": {
       "policies": [
         {
           "name": "kumiko_tenant_isolation",
@@ -3027,17 +3563,25 @@
       "version": 1,
       "fingerprint": "5c6e14f07ac144b5133ea22cd26c7bb37e90450fd7cc3223fcfb7fa6605ad45d"
     },
+    "delivery:event:address-looked-up": {
+      "version": 1,
+      "fingerprint": "3821e7dc54a4f34c3f392fe72ec0f0b1e4043fc027abdbe7df9096fd72d1edef"
+    },
     "delivery:event:address-unsubscribed": {
       "version": 1,
       "fingerprint": "9d6151922f77fd55a90e766144081eebddf2bf3925a005bbecf71f2a9aa8cc16"
     },
     "delivery:event:attempt": {
       "version": 1,
-      "fingerprint": "a2667d7f6b2a22742bb089c2ae4edf37d38d70330dfef84e6fdb8e3b42687e54"
+      "fingerprint": "8e4ab4b771e06860d503e94b40e40d95f8921778c492814a6bdacf3d4ed81bde"
     },
     "delivery:event:attempt-address-erased": {
       "version": 1,
       "fingerprint": "71fc596a20f27da3dec80050e5d1f553eba34aea24c2853b853488a811e6b892"
+    },
+    "delivery:event:attempt-feedback": {
+      "version": 1,
+      "fingerprint": "79127a174d49e5f42b5540311cc4b92bc9673017d17d62c11ab8ac1f5d56da75"
     },
     "jobs:event:consumer-state-changed": {
       "version": 1,

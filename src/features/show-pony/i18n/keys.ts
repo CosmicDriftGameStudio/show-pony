@@ -12,6 +12,11 @@ export const showPonyTranslations = {
   "showpony:nav.appearance": { de: "Erscheinungsbild", en: "Appearance" },
   "showpony:nav.invite-branding": { de: "Invite-Branding", en: "Invite branding" },
   "showpony:nav.account": { de: "Konto", en: "Account" },
+  "showpony:nav.notifications": { de: "Mitteilungen", en: "Notifications" },
+  "showpony:nav.team-notifications": {
+    de: "Mitteilungen im Team",
+    en: "Notifications for the team",
+  },
   "showpony:nav.billing": { de: "Tarif & Abrechnung", en: "Plan & billing" },
 
   "screen:event-list.title": { de: "Events", en: "Events" },
@@ -222,16 +227,70 @@ export const showPonyTranslations = {
   // Variable names in the designer's rail and chips; hosts edit this template.
   "showpony:mail.variable.eventTitle": { de: "Titel des Events", en: "Event title" },
   "showpony:mail.variable.answer": { de: "Antwort des Gasts", en: "Guest's answer" },
+  "showpony:mail.variable.hostAnswer": {
+    de: "Antwort in der Sprache des Gastgebers",
+    en: "Answer in the host's language",
+  },
+  "showpony:mail.variable.hostAnswerShort": {
+    de: "Antwort mit Zahl der Begleitungen",
+    en: "Answer with the number of additional guests",
+  },
+  "showpony:mail.variable.companions": {
+    de: "Zahl der Begleitungen",
+    en: "Number of additional guests",
+  },
   // Example values in the designer preview; answer must equal the mail's "yes" answer text.
   "showpony:mail.example.eventTitle": {
     de: "Sommerfest auf der Dachterrasse",
     en: "Rooftop Launch Party",
   },
   "showpony:mail.example.answer": { de: "Ich komme", en: "Coming" },
+  "showpony:mail.example.hostAnswer": { de: "Ein Gast kommt", en: "A guest is coming" },
+  "showpony:mail.example.hostAnswerShort": {
+    de: "Ein Gast kommt (+2)",
+    en: "A guest is coming (+2)",
+  },
+  "showpony:mail.example.companions": { de: "2", en: "2" },
 
   // Delivery-log label for the qualified type `showpony:notify:rsvp-confirmation`.
   "showpony.notification.rsvp-confirmation": {
     de: "Antwortbestätigung",
     en: "RSVP confirmation",
+  },
+  "showpony.notification.guest-replied": {
+    de: "Neue Antwort eines Gasts",
+    en: "New guest reply",
+  },
+
+  // In-app inbox text of the host notification; it never names the guest.
+  "showpony.guestReplied.title": {
+    de: "Neue Antwort für „{event}“",
+    en: 'New reply for "{event}"',
+  },
+  "showpony.guestReplied.body": { de: "{answer}.", en: "{answer}." },
+  "showpony.guestReplied.bodyWithCompanions": {
+    de: "{answer}. Begleitungen: {companions}",
+    en: "{answer}. Additional guests: {companions}",
+  },
+  "showpony.guestReplied.answer.yes": { de: "Ein Gast kommt", en: "A guest is coming" },
+  "showpony.guestReplied.answer.no": { de: "Ein Gast kommt nicht", en: "A guest is not coming" },
+  "showpony.guestReplied.answer.maybe": {
+    de: "Ein Gast kommt vielleicht",
+    en: "A guest might come",
+  },
+
+  // Settings screen: one row per category.
+  "delivery.category.guest-replies.label": { de: "Neue Antworten", en: "New replies" },
+  "delivery.category.guest-replies.hint": {
+    de: "Jede Antwort auf eine Einladung steht sofort in der App. Auf Wunsch kommt zusätzlich eine E-Mail.",
+    en: "Every reply to an invitation shows up in the app right away. An email comes on top if you want one.",
+  },
+  "delivery.category.guest-confirmations.label": {
+    de: "Bestätigung an Gäste",
+    en: "Confirmation to guests",
+  },
+  "delivery.category.guest-confirmations.hint": {
+    de: "Diese E-Mail geht an Gäste, die bei ihrer Antwort eine E-Mail-Adresse angeben.",
+    en: "This email goes to guests who enter an email address with their reply.",
   },
 } as const satisfies Record<string, LocaleEntry>;

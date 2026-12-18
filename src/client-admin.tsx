@@ -11,6 +11,7 @@ import { billingFoundationClient } from "@cosmicdrift/kumiko-bundled-features/bi
 import { brandingClient } from "@cosmicdrift/kumiko-bundled-features/branding/web";
 import { capOverviewClient } from "@cosmicdrift/kumiko-bundled-features/cap-overview/web";
 import { configClient } from "@cosmicdrift/kumiko-bundled-features/config/web";
+import { deliveryClient } from "@cosmicdrift/kumiko-bundled-features/delivery/web";
 import { jobsClient } from "@cosmicdrift/kumiko-bundled-features/jobs/web";
 import { managedPagesClient } from "@cosmicdrift/kumiko-bundled-features/managed-pages/web";
 import { tenantClient } from "@cosmicdrift/kumiko-bundled-features/tenant/web";
@@ -55,6 +56,7 @@ createKumikoApp({
     authPasskeyClient(),
     adminShellClient(),
     billingFoundationClient(),
+    deliveryClient(),
     capOverviewClient(),
     tenantClient(),
     tierEngineClient(),

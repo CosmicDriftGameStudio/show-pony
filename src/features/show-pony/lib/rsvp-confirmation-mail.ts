@@ -39,7 +39,7 @@ export const RSVP_CONFIRMATION_VARIABLES: TemplateVariables = {
   }),
 };
 
-const MAIL_LOCALES = ["en", "de"] as const;
+export const MAIL_LOCALES = ["en", "de"] as const;
 export type MailLocale = (typeof MAIL_LOCALES)[number];
 
 function isMailLocale(language: string): language is MailLocale {
@@ -100,6 +100,7 @@ export async function sendRsvpConfirmation(
   ctx: HandlerContext,
   payload: z.infer<typeof rsvpSubmitSchema>,
   eventRow: EventRow,
+  rsvpId: string,
 ): Promise<void> {
   // skip: guest left email empty — nothing to send
   if (!payload.email) return;
@@ -113,6 +114,8 @@ export async function sendRsvpConfirmation(
   try {
     await ctx.notify(RSVP_CONFIRMATION_TYPE, {
       route: { email: payload.email },
+      // Ties the logged address to the key that deleting the RSVP erases.
+      recipientId: rsvpId,
       data: { eventTitle: eventRow.title, answer: rsvpAnswerLabel(locale, payload.status) },
       priority: "normal",
       locale,

@@ -4,12 +4,20 @@ import { legalContentSeed } from "@cosmicdrift/kumiko-bundled-features/legal-pag
 import type { ExtraRouteDefinition } from "@cosmicdrift/kumiko-framework/api";
 import { createLogger } from "@cosmicdrift/kumiko-framework/logging";
 import type { SearchAdapter } from "@cosmicdrift/kumiko-framework/search";
+import { derivePurposeSecret } from "@cosmicdrift/kumiko-framework/secrets";
 import type { ProdSeedFn, RunProdAppOptions } from "@cosmicdrift/kumiko-server-runtime";
 import { buildDemoNotice } from "../src/demo-mode-notice";
 import legalContent from "../src/generated/legal-content.json";
 import { isAssetName } from "./asset-name";
 import { ACME_TENANT, DEMO_TENANT, PLATFORM_TENANT } from "./demo-tenants";
 import { rebuildAllTenantSearchIndexes } from "./search-wiring";
+
+const UNSUBSCRIBE_LINK_PURPOSE = "delivery-unsubscribe-v1";
+
+/** Signs the unsubscribe links in mails; derived so a JWT_SECRET rotation is the only key to manage. */
+export function buildUnsubscribeOption(jwtSecret: string): { readonly secret: string } {
+  return { secret: derivePurposeSecret(jwtSecret, UNSUBSCRIBE_LINK_PURPOSE) };
+}
 
 export function buildProdAuthOptions(args: {
   readonly baseDomain: string;
@@ -19,6 +27,8 @@ export function buildProdAuthOptions(args: {
   return {
     cookieDomain: args.baseDomain,
     allowedOrigins: [`https://${args.baseDomain}`],
+    // Base of the unsubscribe links in mails.
+    publicOrigin: `https://${args.baseDomain}`,
     // demoAdminFromEnv seeds one tenant only; the host demo account belongs to two.
     ...(args.adminEmail !== undefined &&
       args.adminPassword !== undefined && {
