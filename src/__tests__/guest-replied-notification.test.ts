@@ -11,6 +11,7 @@ import { showPonyTranslations } from "../features/show-pony/i18n/keys";
 import {
   GUEST_REPLIED_TYPE,
   GUEST_REPLIED_VARIABLES,
+  guestRepliedEmail,
   guestRepliedInApp,
   guestRepliedTemplate,
   notifyHostsOfReply,
@@ -40,11 +41,10 @@ describe("guestRepliedTemplate", () => {
 
   test("declares no variable that carries guest data", () => {
     expect(Object.keys(GUEST_REPLIED_VARIABLES).sort()).toEqual([
-      "answerMaybe",
-      "answerNo",
-      "answerYes",
       "companions",
       "eventTitle",
+      "hostAnswer",
+      "hostAnswerShort",
     ]);
   });
 });
@@ -69,6 +69,19 @@ describe("guestRepliedInApp", () => {
       { locale: "en", t: translate },
     );
     expect(message["body"]).toBe("A guest is not coming.");
+  });
+});
+
+describe("guestRepliedEmail", () => {
+  test("puts the answer and the companions into the subject", () => {
+    const render = (data: Record<string, unknown>) =>
+      guestRepliedEmail({ eventTitle: "Party", ...data }, { locale: "en", t: translate });
+    expect(render({ status: "yes", companions: "2" })).toMatchObject({
+      hostAnswer: "A guest is coming",
+      hostAnswerShort: "A guest is coming (+2)",
+    });
+    expect(render({ status: "no" })["hostAnswerShort"]).toBe("A guest is not coming");
+    expect(guestRepliedTemplate()["en"]?.meta.subject).toBe("{{eventTitle}}: {{hostAnswerShort}}");
   });
 });
 

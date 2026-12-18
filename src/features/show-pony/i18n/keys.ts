@@ -227,17 +227,13 @@ export const showPonyTranslations = {
   // Variable names in the designer's rail and chips; hosts edit this template.
   "showpony:mail.variable.eventTitle": { de: "Titel des Events", en: "Event title" },
   "showpony:mail.variable.answer": { de: "Antwort des Gasts", en: "Guest's answer" },
-  "showpony:mail.variable.answerYes": {
-    de: "Gast kommt (Markierung)",
-    en: "Guest is coming (flag)",
+  "showpony:mail.variable.hostAnswer": {
+    de: "Antwort in der Sprache des Gastgebers",
+    en: "Answer in the host's language",
   },
-  "showpony:mail.variable.answerNo": {
-    de: "Gast kommt nicht (Markierung)",
-    en: "Guest is not coming (flag)",
-  },
-  "showpony:mail.variable.answerMaybe": {
-    de: "Gast kommt vielleicht (Markierung)",
-    en: "Guest might come (flag)",
+  "showpony:mail.variable.hostAnswerShort": {
+    de: "Antwort mit Zahl der Begleitungen",
+    en: "Answer with the number of additional guests",
   },
   "showpony:mail.variable.companions": {
     de: "Zahl der Begleitungen",
@@ -249,9 +245,11 @@ export const showPonyTranslations = {
     en: "Rooftop Launch Party",
   },
   "showpony:mail.example.answer": { de: "Ich komme", en: "Coming" },
-  "showpony:mail.example.answerYes": { de: "1", en: "1" },
-  "showpony:mail.example.answerNo": { de: "1", en: "1" },
-  "showpony:mail.example.answerMaybe": { de: "1", en: "1" },
+  "showpony:mail.example.hostAnswer": { de: "Ein Gast kommt", en: "A guest is coming" },
+  "showpony:mail.example.hostAnswerShort": {
+    de: "Ein Gast kommt (+2)",
+    en: "A guest is coming (+2)",
+  },
   "showpony:mail.example.companions": { de: "2", en: "2" },
 
   // Delivery-log label for the qualified type `showpony:notify:rsvp-confirmation`.

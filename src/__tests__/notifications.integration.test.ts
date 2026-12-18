@@ -212,7 +212,8 @@ describe("host notification for a guest reply", () => {
 
     const [mail] = mailsTo("host@acme.example");
     expect(mail).toBeDefined();
-    expect(mail?.subject).toContain("Rooftop Launch Party");
+    expect(mail?.subject).toBe("Rooftop Launch Party: A guest is coming (+2)");
+    expect(mail?.html).toContain("Additional guests");
     expect(mail?.headers?.["List-Unsubscribe"]).toContain("/api/delivery/unsubscribe?token=");
     const content = `${mail?.subject}${mail?.html}${mail?.text}`;
     for (const secret of [GUEST_NAME, "Someone Else", GUEST_NOTE]) {

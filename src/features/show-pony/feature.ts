@@ -29,6 +29,7 @@ import {
   GUEST_REPLIED_NOTIFICATION,
   GUEST_REPLIED_VARIABLES,
   GUEST_REPLIES_CATEGORY,
+  guestRepliedEmail,
   guestRepliedInApp,
   guestRepliedTemplate,
 } from "./lib/guest-replied-notification";
@@ -84,7 +85,7 @@ export const showPonyFeature = defineFeature("showpony", (r) => {
     name: GUEST_REPLIED_NOTIFICATION,
     variables: GUEST_REPLIED_VARIABLES,
     localizedTemplate: guestRepliedTemplate,
-    templates: { inApp: guestRepliedInApp },
+    templates: { inApp: guestRepliedInApp, email: guestRepliedEmail },
     catalog: {
       kind: "notice",
       category: GUEST_REPLIES_CATEGORY,

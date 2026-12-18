@@ -31,14 +31,6 @@ export const GUEST_CONFIRMATIONS_CATEGORY = "guest-confirmations";
 
 const RSVP_LIST_SCREEN = "showpony:screen:rsvp-list";
 
-// Mail variables carry no guest-language text: the answer travels as a flag so the template
-// can pick the wording of the host's language.
-const ANSWER_FLAG: Readonly<Record<RsvpStatus, string>> = {
-  yes: "answerYes",
-  no: "answerNo",
-  maybe: "answerMaybe",
-};
-
 function optionalVariable(name: string) {
   return templateVariable.text({
     label: mailVariableLabel(name),
@@ -47,42 +39,36 @@ function optionalVariable(name: string) {
   });
 }
 
+// hostAnswer and hostAnswerShort are filled per recipient in guestRepliedEmail.
 export const GUEST_REPLIED_VARIABLES: TemplateVariables = {
   eventTitle: templateVariable.text({
     label: mailVariableLabel("eventTitle"),
     required: true,
     example: mailVariableExample("eventTitle"),
   }),
-  answerYes: optionalVariable("answerYes"),
-  answerNo: optionalVariable("answerNo"),
-  answerMaybe: optionalVariable("answerMaybe"),
+  hostAnswer: optionalVariable("hostAnswer"),
+  hostAnswerShort: optionalVariable("hostAnswerShort"),
   companions: optionalVariable("companions"),
 };
 
 type GuestRepliedStrings = {
   readonly subject: string;
   readonly heading: string;
-  readonly answerYes: string;
-  readonly answerNo: string;
-  readonly answerMaybe: string;
+  readonly answer: string;
   readonly companions: string;
 };
 
 const GUEST_REPLIED_STRINGS: Readonly<Record<MailLocale, GuestRepliedStrings>> = {
   en: {
-    subject: 'New reply for "{eventTitle}"',
+    subject: "{eventTitle}: {hostAnswerShort}",
     heading: "A guest replied",
-    answerYes: 'A guest is coming to "{eventTitle}".',
-    answerNo: 'A guest is not coming to "{eventTitle}".',
-    answerMaybe: 'A guest might come to "{eventTitle}".',
+    answer: '{hostAnswer} to "{eventTitle}".',
     companions: "Additional guests: {companions}",
   },
   de: {
-    subject: "Neue Antwort für „{eventTitle}“",
+    subject: "{eventTitle}: {hostAnswerShort}",
     heading: "Ein Gast hat geantwortet",
-    answerYes: "Ein Gast kommt zu „{eventTitle}“.",
-    answerNo: "Ein Gast kommt nicht zu „{eventTitle}“.",
-    answerMaybe: "Ein Gast kommt vielleicht zu „{eventTitle}“.",
+    answer: "{hostAnswer} zu „{eventTitle}“.",
     companions: "Begleitungen: {companions}",
   },
 };
@@ -96,9 +82,7 @@ export function guestRepliedTemplate(): NotificationLocalizedTemplate {
         {
           body:
             mailHeading(strings.heading) +
-            mailParagraph(strings.answerYes, { showIf: "answerYes" }) +
-            mailParagraph(strings.answerNo, { showIf: "answerNo" }) +
-            mailParagraph(strings.answerMaybe, { showIf: "answerMaybe" }) +
+            mailParagraph(strings.answer) +
             mailParagraph(strings.companions, { showIf: "companions" }),
           meta: { subject: mailSubject(strings.subject), category: "transactional" as const },
         },
@@ -113,12 +97,18 @@ const ANSWER_KEY: Readonly<Record<RsvpStatus, string>> = {
   maybe: "showpony.guestReplied.answer.maybe",
 };
 
+function readReply(data: Parameters<NotificationTemplateFn>[0]) {
+  const status = data["status"];
+  return {
+    eventTitle: String(data["eventTitle"] ?? ""),
+    answerKey: isOneOf(RSVP_STATUSES, status) ? ANSWER_KEY[status] : undefined,
+    companions: Number(data["companions"] ?? 0),
+  };
+}
+
 export const guestRepliedInApp: NotificationTemplateFn = (data, { t }) => {
-  const eventId = String(data["eventId"] ?? "");
-  const eventTitle = String(data["eventTitle"] ?? "");
-  const status = isOneOf(RSVP_STATUSES, data["status"]) ? data["status"] : undefined;
-  const answer = status ? t(ANSWER_KEY[status]) : "";
-  const companions = Number(data["companions"] ?? 0);
+  const { eventTitle, answerKey, companions } = readReply(data);
+  const answer = answerKey ? t(answerKey) : "";
   return {
     title: t("showpony.guestReplied.title", { event: eventTitle }),
     body:
@@ -127,9 +117,19 @@ export const guestRepliedInApp: NotificationTemplateFn = (data, { t }) => {
         : t("showpony.guestReplied.body", { answer }),
     target: inAppTarget(RSVP_LIST_SCREEN, undefined, {
       field: "eventId",
-      value: eventId,
+      value: String(data["eventId"] ?? ""),
       label: eventTitle,
     }),
+  };
+};
+
+export const guestRepliedEmail: NotificationTemplateFn = (data, { t }) => {
+  const { answerKey, companions } = readReply(data);
+  const hostAnswer = answerKey ? t(answerKey) : "";
+  return {
+    ...data,
+    hostAnswer,
+    hostAnswerShort: companions > 0 ? `${hostAnswer} (+${companions})` : hostAnswer,
   };
 };
 
@@ -151,7 +151,6 @@ export async function notifyHostsOfReply(
         eventId: eventRow.id,
         eventTitle: eventRow.title,
         status: payload.status,
-        [ANSWER_FLAG[payload.status]]: "1",
         ...(payload.plusN > 0 && { companions: String(payload.plusN) }),
       },
       priority: "normal",
