@@ -9,11 +9,7 @@
 
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { createBrandingFeature } from "@cosmicdrift/kumiko-bundled-features/branding";
-import {
-  createChannelEmailFeature,
-  createInMemoryTransport,
-} from "@cosmicdrift/kumiko-bundled-features/channel-email";
-import { createChannelInAppFeature } from "@cosmicdrift/kumiko-bundled-features/channel-in-app";
+import { createInMemoryTransport } from "@cosmicdrift/kumiko-bundled-features/channel-email";
 import {
   configValuesTable,
   createConfigAccessorFactory,
@@ -21,20 +17,16 @@ import {
   createConfigResolver,
 } from "@cosmicdrift/kumiko-bundled-features/config";
 import { createCryptoShreddingFeature } from "@cosmicdrift/kumiko-bundled-features/crypto-shredding";
-import {
-  createDeliveryFeature,
-  createDeliveryTestContext,
-} from "@cosmicdrift/kumiko-bundled-features/delivery";
+import { createDeliveryTestContext } from "@cosmicdrift/kumiko-bundled-features/delivery";
 import { createManagedPagesFeature } from "@cosmicdrift/kumiko-bundled-features/managed-pages";
 import { seedNotificationTemplates } from "@cosmicdrift/kumiko-bundled-features/template-resolver/seeding";
-import { composeRendererStack } from "@cosmicdrift/kumiko-dev-server/compose-stacks";
 import { seedTenant, setupAppTestStack } from "@cosmicdrift/kumiko-dev-server/testing";
 import { asRawClient } from "@cosmicdrift/kumiko-framework/db";
 import type { SessionUser } from "@cosmicdrift/kumiko-framework/engine";
-import { resolveStoredUserEmail } from "@cosmicdrift/kumiko-server-runtime";
 import { type TestStack, unsafePushTables } from "@cosmicdrift/kumiko-testing/stack";
 import { rsvpTable, showPonyFeature } from "../features/show-pony/feature";
 import { tierAssignmentTable } from "../features/show-pony/tier-resolver";
+import { deliveryFeatures } from "./delivery-stack";
 import { hostRoutingAnonymousAccess, hostRoutingFeatures } from "./host-routing-stack";
 
 const configResolver = createConfigResolver();
@@ -75,13 +67,7 @@ beforeEach(async () => {
       createConfigFeature(),
       createBrandingFeature(),
       createManagedPagesFeature({ resolveApexTenant: async () => null }),
-      ...composeRendererStack(),
-      createDeliveryFeature({ adminArea: "tenant" }),
-      createChannelInAppFeature({ acrossMemberships: true }),
-      createChannelEmailFeature({
-        transport: emailTransport,
-        resolveEmail: resolveStoredUserEmail,
-      }),
+      ...deliveryFeatures(emailTransport),
       createCryptoShreddingFeature(),
       showPonyFeature,
     ],

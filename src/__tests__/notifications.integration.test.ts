@@ -4,14 +4,8 @@
 
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "bun:test";
 import { createBrandingFeature } from "@cosmicdrift/kumiko-bundled-features/branding";
-import {
-  createChannelEmailFeature,
-  createInMemoryTransport,
-} from "@cosmicdrift/kumiko-bundled-features/channel-email";
-import {
-  createChannelInAppFeature,
-  InAppQueries,
-} from "@cosmicdrift/kumiko-bundled-features/channel-in-app";
+import { createInMemoryTransport } from "@cosmicdrift/kumiko-bundled-features/channel-email";
+import { InAppQueries } from "@cosmicdrift/kumiko-bundled-features/channel-in-app";
 import {
   configValuesTable,
   createConfigAccessorFactory,
@@ -20,7 +14,6 @@ import {
 } from "@cosmicdrift/kumiko-bundled-features/config";
 import { createCryptoShreddingFeature } from "@cosmicdrift/kumiko-bundled-features/crypto-shredding";
 import {
-  createDeliveryFeature,
   createDeliveryTestContext,
   createUnsubscribeRoutes,
   DeliveryHandlers,
@@ -28,7 +21,6 @@ import {
 import { createManagedPagesFeature } from "@cosmicdrift/kumiko-bundled-features/managed-pages";
 import { seedNotificationTemplates } from "@cosmicdrift/kumiko-bundled-features/template-resolver/seeding";
 import { TenantQueries } from "@cosmicdrift/kumiko-bundled-features/tenant";
-import { composeRendererStack } from "@cosmicdrift/kumiko-dev-server/compose-stacks";
 import { seedTenant, setupAppTestStack } from "@cosmicdrift/kumiko-dev-server/testing";
 import { configureBlindIndexKey } from "@cosmicdrift/kumiko-framework/crypto";
 import { selectMany } from "@cosmicdrift/kumiko-framework/db";
@@ -39,7 +31,6 @@ import type {
   NotifyResult,
   SessionUser,
 } from "@cosmicdrift/kumiko-framework/engine";
-import { resolveStoredUserEmail } from "@cosmicdrift/kumiko-server-runtime";
 import {
   createTestEnvelopeCipher,
   resetBlindIndexKeyForTests,
@@ -48,6 +39,7 @@ import { type TestStack, unsafePushTables } from "@cosmicdrift/kumiko-testing/st
 import { rsvpTable, showPonyFeature } from "../features/show-pony/feature";
 import { GUEST_REPLIED_TYPE } from "../features/show-pony/lib/guest-replied-notification";
 import { tierAssignmentTable } from "../features/show-pony/tier-resolver";
+import { deliveryFeatures } from "./delivery-stack";
 import { hostRoutingAnonymousAccess, hostRoutingFeatures } from "./host-routing-stack";
 
 const configResolver = createConfigResolver();
@@ -124,13 +116,7 @@ beforeEach(async () => {
       createConfigFeature(),
       createBrandingFeature(),
       createManagedPagesFeature({ resolveApexTenant: async () => null }),
-      ...composeRendererStack(),
-      createDeliveryFeature({ adminArea: "tenant" }),
-      createChannelInAppFeature({ acrossMemberships: true }),
-      createChannelEmailFeature({
-        transport: emailTransport,
-        resolveEmail: resolveStoredUserEmail,
-      }),
+      ...deliveryFeatures(emailTransport),
       createCryptoShreddingFeature(),
       showPonyFeature,
     ],
@@ -211,6 +197,7 @@ describe("host notification for a guest reply", () => {
     const text = JSON.stringify(row);
 
     expect(text).toContain("Rooftop Launch Party");
+    expect(text).toContain("A guest is coming. Additional guests: 2");
     for (const secret of [GUEST_NAME, "Zelda", GUEST_EMAIL, GUEST_NOTE]) {
       expect(text).not.toContain(secret);
     }

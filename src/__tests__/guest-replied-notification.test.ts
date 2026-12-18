@@ -57,7 +57,10 @@ describe("guestRepliedInApp", () => {
     );
     expect(message["title"]).toBe('New reply for "Party"');
     expect(message["body"]).toBe("A guest is coming. Additional guests: 2");
-    expect(message["target"]).toMatchObject({ screenId: "showpony:screen:rsvp-list" });
+    expect(message["target"]).toEqual({
+      screenId: "showpony:screen:rsvp-list",
+      filter: { field: "eventId", value: "ev-1", label: "Party" },
+    });
   });
 
   test("leaves out the companions when the guest brings none", () => {
