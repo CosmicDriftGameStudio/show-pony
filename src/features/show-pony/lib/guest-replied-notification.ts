@@ -27,6 +27,7 @@ import {
 export const GUEST_REPLIED_NOTIFICATION = "guest-replied";
 export const GUEST_REPLIED_TYPE = "showpony:notify:guest-replied";
 export const GUEST_REPLIES_CATEGORY = "guest-replies";
+export const GUEST_REPLY_ROLES = ["TenantAdmin", "Admin"] as const;
 export const GUEST_CONFIRMATIONS_CATEGORY = "guest-confirmations";
 
 export const RSVP_LIST_SCREEN = "showpony:screen:rsvp-list";
@@ -164,7 +165,7 @@ export async function notifyHostsOfReply(
   }
   try {
     await ctx.notify(GUEST_REPLIED_TYPE, {
-      to: { tenant: ctx.user.tenantId, roles: ["TenantAdmin", "Admin"] },
+      to: { tenant: ctx.user.tenantId, roles: GUEST_REPLY_ROLES },
       data: {
         target: inAppTarget(RSVP_LIST_SCREEN, eventRow.id),
         eventId: eventRow.id,
