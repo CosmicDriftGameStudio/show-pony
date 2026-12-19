@@ -106,8 +106,10 @@ function readReply(data: Parameters<NotificationTemplateFn>[0]) {
   };
 }
 
-export const guestRepliedInApp: NotificationTemplateFn = (data, { t }) => {
-  const { eventTitle, answerKey, companions } = readReply(data);
+function replyWords(
+  { eventTitle, answerKey, companions }: ReturnType<typeof readReply>,
+  t: Parameters<NotificationTemplateFn>[1]["t"],
+) {
   const answer = answerKey ? t(answerKey) : "";
   return {
     title: t("showpony.guestReplied.title", { event: eventTitle }),
@@ -115,6 +117,14 @@ export const guestRepliedInApp: NotificationTemplateFn = (data, { t }) => {
       companions > 0
         ? t("showpony.guestReplied.bodyWithCompanions", { answer, companions })
         : t("showpony.guestReplied.body", { answer }),
+  };
+}
+
+export const guestRepliedInApp: NotificationTemplateFn = (data, { t }) => {
+  const reply = readReply(data);
+  const { eventTitle } = reply;
+  return {
+    ...replyWords(reply, t),
     target: inAppTarget(RSVP_LIST_SCREEN, undefined, {
       field: "eventId",
       value: String(data["eventId"] ?? ""),
@@ -124,10 +134,13 @@ export const guestRepliedInApp: NotificationTemplateFn = (data, { t }) => {
 };
 
 export const guestRepliedEmail: NotificationTemplateFn = (data, { t }) => {
-  const { answerKey, companions } = readReply(data);
+  const reply = readReply(data);
+  const { answerKey, companions } = reply;
   const hostAnswer = answerKey ? t(answerKey) : "";
   return {
     ...data,
+    // The collected mail lists the reply with these two; the mail itself does not use them.
+    ...replyWords(reply, t),
     hostAnswer,
     hostAnswerShort: companions > 0 ? `${hostAnswer} (+${companions})` : hostAnswer,
   };

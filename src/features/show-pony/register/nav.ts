@@ -27,6 +27,14 @@ export function registerShowPonyNav(r: FeatureRegistrar): void {
     order: 30,
   });
   r.nav({
+    id: "mail-sender",
+    icon: "mail",
+    label: "showpony:nav.mail-sender",
+    parent: "showpony:nav:account",
+    screen: "delivery:screen:sender-settings",
+    order: 40,
+  });
+  r.nav({
     id: "platform-notifications",
     icon: "bell",
     label: "showpony:nav.notifications",

@@ -18,6 +18,7 @@ const HOST_NAV_MEMBERS = [
   "showpony:nav:billing",
   "showpony:nav:notifications",
   "showpony:nav:team-notifications",
+  "showpony:nav:mail-sender",
   "account-security:nav:account-security",
 ] as const;
 

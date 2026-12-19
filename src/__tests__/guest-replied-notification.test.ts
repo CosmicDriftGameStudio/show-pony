@@ -82,6 +82,11 @@ describe("guestRepliedEmail", () => {
       hostAnswer: "A guest is coming",
       hostAnswerShort: "A guest is coming (+2)",
     });
+    // The collected mail lists a reply with the same words as the bell.
+    const data = { eventTitle: "Party", status: "yes", companions: "2" };
+    const { title, body } = guestRepliedInApp(data, { locale: "en", t: translate });
+    expect(render(data)).toMatchObject({ title, body });
+    expect(String(title)).toContain("Party");
     expect(render({ status: "no" })["hostAnswerShort"]).toBe("A guest is not coming");
     expect(guestRepliedTemplate()["en"]?.meta.subject).toBe("{{eventTitle}}: {{hostAnswerShort}}");
   });
