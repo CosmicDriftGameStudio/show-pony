@@ -89,13 +89,15 @@ beforeAll(() => {
 });
 afterAll(() => resetBlindIndexKeyForTests());
 
-function submit(payload: Record<string, unknown>) {
-  return stack.http.raw(
+async function submit(payload: Record<string, unknown>) {
+  const response = await stack.http.raw(
     "POST",
     "/api/write",
     { type: "showpony:write:rsvp:submit", payload },
     { Host: acmeHostname },
   );
+  await stack.drainJobs();
+  return response;
 }
 
 function reply(extra: Record<string, unknown> = {}) {
@@ -130,6 +132,8 @@ beforeEach(async () => {
     ],
     {
       ...hostRoutingAnonymousAccess,
+      // The send job puts the button into the mail; a mail sent inline has none.
+      jobs: { consumerLane: "worker" },
       extraRoutes: [...createUnsubscribeRoutes({ secret: UNSUBSCRIBE_SECRET })],
       extraContext: (deps) => {
         const delivery = createDeliveryTestContext(deps, {
@@ -223,6 +227,8 @@ describe("host notification for a guest reply", () => {
     expect(mail?.subject).toBe("Rooftop Launch Party: A guest is coming (+2)");
     expect(mail?.html).toContain("Additional guests");
     expect(mail?.headers?.["List-Unsubscribe"]).toContain("/api/delivery/unsubscribe?token=");
+    expect(mail?.html).toContain(`${LINK_BASE}/host/rsvp-list`);
+    expect(mail?.html).toContain(acmeEventId);
     const content = `${mail?.subject}${mail?.html}${mail?.text}`;
     for (const secret of [GUEST_NAME, "Someone Else", GUEST_NOTE]) {
       expect(content).not.toContain(secret);
