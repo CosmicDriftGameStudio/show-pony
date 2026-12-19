@@ -51,6 +51,17 @@ describe("show-pony app-shell workspaces", () => {
     expect(screensInWorkspace).toContain(`delivery:screen:${screenId}`);
   });
 
+  test("a member without a workspace sees one menu entry for the notification settings", () => {
+    const registry = createRegistry(
+      composeFeatures(buildAppFeatures({ baseDomain: "show-pony.test" }), {
+        includeBundled: HAS_AUTH,
+      }),
+    );
+    const operatorNav = registry.getNav("showpony:nav:platform-notifications");
+    expect(expectRoles(operatorNav?.access)).toEqual(access.systemAdmin);
+    expect(registry.getNav("showpony:nav:notifications")?.access).toBeUndefined();
+  });
+
   test("app-shell carries no system scope (it registers no handlers)", () => {
     expect(appShellFeature.systemScope).toBe(false);
     expect(
