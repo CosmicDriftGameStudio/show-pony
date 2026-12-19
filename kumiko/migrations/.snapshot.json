@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T14:09:21.366Z",
+  "generatedAt": "2026-12-19T03:00:00.201Z",
   "tables": [
     {
       "tableName": "in_app_messages",
@@ -187,6 +187,91 @@
       ],
       "source": "managed",
       "systemRowsReadable": true,
+      "entityEventVersion": 1
+    },
+    {
+      "tableName": "read_delivery_absences",
+      "columns": [
+        {
+          "name": "id",
+          "pgType": "uuid",
+          "notNull": true,
+          "primaryKey": true,
+          "defaultSql": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "pgType": "uuid",
+          "notNull": true
+        },
+        {
+          "name": "version",
+          "pgType": "integer",
+          "notNull": true,
+          "defaultSql": "1"
+        },
+        {
+          "name": "inserted_at",
+          "pgType": "timestamptz",
+          "notNull": true,
+          "defaultSql": "now()"
+        },
+        {
+          "name": "modified_at",
+          "pgType": "timestamptz",
+          "notNull": false
+        },
+        {
+          "name": "inserted_by_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "modified_by_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "user_id",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "substitute_user_id",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "starts_on",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "ends_on",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "cancelled_at",
+          "pgType": "timestamptz",
+          "notNull": false
+        },
+        {
+          "name": "set_by_user_id",
+          "pgType": "text",
+          "notNull": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "read_delivery_absences_tenant_user_idx",
+          "columns": [
+            "tenant_id",
+            "user_id"
+          ]
+        }
+      ],
+      "source": "unmanaged",
       "entityEventVersion": 1
     },
     {
@@ -656,6 +741,12 @@
           "name": "set_by_user_id",
           "pgType": "text",
           "notNull": false
+        },
+        {
+          "name": "role",
+          "pgType": "text",
+          "notNull": true,
+          "defaultSql": "''"
         }
       ],
       "indexes": [
@@ -664,7 +755,8 @@
           "columns": [
             "tenant_id",
             "category",
-            "channel"
+            "channel",
+            "role"
           ],
           "unique": true
         }
@@ -743,6 +835,12 @@
         },
         {
           "name": "follows_default",
+          "pgType": "boolean",
+          "notNull": true,
+          "defaultSql": "false"
+        },
+        {
+          "name": "collected",
           "pgType": "boolean",
           "notNull": true,
           "defaultSql": "false"
@@ -2636,6 +2734,31 @@
           "name": "address_hash",
           "pgType": "text",
           "notNull": false
+        },
+        {
+          "name": "collected_into_attempt_id",
+          "pgType": "uuid",
+          "notNull": false
+        },
+        {
+          "name": "on_behalf_of_user_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "on_behalf_absence_ids",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "target_screen_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "target_entity_id",
+          "pgType": "text",
+          "notNull": false
         }
       ],
       "indexes": [
@@ -2659,6 +2782,176 @@
           "columns": [
             "tenant_id",
             "idempotency_key"
+          ]
+        },
+        {
+          "name": "store_delivery_attempts_tenant_id_collected_into_idx",
+          "columns": [
+            "tenant_id",
+            "collected_into_attempt_id"
+          ]
+        },
+        {
+          "name": "store_delivery_attempts_tenant_id_recipient_id_created_at_idx",
+          "columns": [
+            "tenant_id",
+            "recipient_id",
+            "created_at"
+          ]
+        }
+      ],
+      "source": "unmanaged"
+    },
+    {
+      "tableName": "store_delivery_collected_items",
+      "columns": [
+        {
+          "name": "id",
+          "pgType": "uuid",
+          "notNull": true,
+          "primaryKey": true,
+          "defaultSql": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "pgType": "uuid",
+          "notNull": true
+        },
+        {
+          "name": "recipient_id",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "delivery_attempt_id",
+          "pgType": "uuid",
+          "notNull": true
+        },
+        {
+          "name": "notification_type",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "priority",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "notify_call_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "subject_key",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "queued_at",
+          "pgType": "timestamptz",
+          "notNull": true
+        },
+        {
+          "name": "mail_key",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "content",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "created_at",
+          "pgType": "timestamptz",
+          "notNull": true,
+          "defaultSql": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "store_delivery_collected_items_tenant_queued_idx",
+          "columns": [
+            "tenant_id",
+            "queued_at"
+          ]
+        },
+        {
+          "name": "store_delivery_collected_items_attempt_unique",
+          "columns": [
+            "delivery_attempt_id"
+          ],
+          "unique": true
+        }
+      ],
+      "source": "unmanaged"
+    },
+    {
+      "tableName": "store_delivery_proofs",
+      "columns": [
+        {
+          "name": "id",
+          "pgType": "uuid",
+          "notNull": true,
+          "primaryKey": true,
+          "defaultSql": "gen_random_uuid()"
+        },
+        {
+          "name": "tenant_id",
+          "pgType": "uuid",
+          "notNull": true
+        },
+        {
+          "name": "delivery_attempt_id",
+          "pgType": "uuid",
+          "notNull": true
+        },
+        {
+          "name": "recipient_id",
+          "pgType": "text",
+          "notNull": false
+        },
+        {
+          "name": "notification_type",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "content",
+          "pgType": "text",
+          "notNull": true
+        },
+        {
+          "name": "keep_until",
+          "pgType": "timestamptz",
+          "notNull": true
+        },
+        {
+          "name": "created_at",
+          "pgType": "timestamptz",
+          "notNull": true,
+          "defaultSql": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "store_delivery_proofs_attempt_unique",
+          "columns": [
+            "delivery_attempt_id"
+          ],
+          "unique": true
+        },
+        {
+          "name": "store_delivery_proofs_tenant_id_idx",
+          "columns": [
+            "tenant_id"
+          ]
+        },
+        {
+          "name": "store_delivery_proofs_keep_until_idx",
+          "columns": [
+            "keep_until"
           ]
         }
       ],
@@ -3143,6 +3436,18 @@
         }
       ]
     },
+    "read_delivery_absences": {
+      "policies": [
+        {
+          "name": "kumiko_tenant_isolation",
+          "command": "ALL",
+          "kind": "PERMISSIVE",
+          "rolesSql": "PUBLIC",
+          "using": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'",
+          "withCheck": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'"
+        }
+      ]
+    },
     "read_delivery_holds": {
       "policies": [
         {
@@ -3469,6 +3774,30 @@
         }
       ]
     },
+    "store_delivery_collected_items": {
+      "policies": [
+        {
+          "name": "kumiko_tenant_isolation",
+          "command": "ALL",
+          "kind": "PERMISSIVE",
+          "rolesSql": "PUBLIC",
+          "using": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'",
+          "withCheck": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'"
+        }
+      ]
+    },
+    "store_delivery_proofs": {
+      "policies": [
+        {
+          "name": "kumiko_tenant_isolation",
+          "command": "ALL",
+          "kind": "PERMISSIVE",
+          "rolesSql": "PUBLIC",
+          "using": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'",
+          "withCheck": "\"tenant_id\" = NULLIF(current_setting('kumiko.tenant_id', true), '')::uuid OR current_setting('kumiko.scope', true) = 'system'"
+        }
+      ]
+    },
     "store_job_runs": {
       "policies": [
         {
@@ -3573,7 +3902,7 @@
     },
     "delivery:event:attempt": {
       "version": 1,
-      "fingerprint": "8e4ab4b771e06860d503e94b40e40d95f8921778c492814a6bdacf3d4ed81bde"
+      "fingerprint": "1cefd2c2b40dbe5b33b25024e5ca495111509c39959d33eb3ee03ecd2e5a67d9"
     },
     "delivery:event:attempt-address-erased": {
       "version": 1,

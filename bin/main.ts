@@ -55,7 +55,9 @@ await runProdApp({
     adminPassword: env.DEMO_ADMIN_PASSWORD,
   }),
   // The dry run's empty env has no secret and boots nothing.
-  ...(env.JWT_SECRET !== undefined && { unsubscribe: buildUnsubscribeOption(env.JWT_SECRET) }),
+  ...(env.JWT_SECRET !== undefined && {
+    unsubscribe: buildUnsubscribeOption(env.JWT_SECRET, `https://${BASE_DOMAIN}`),
+  }),
   seeds: buildProdSeeds(searchAdapter),
   demoMode: buildDemoModeOption(env, BASE_DOMAIN),
   ...(billing && { billing }),

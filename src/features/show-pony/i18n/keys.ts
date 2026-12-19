@@ -17,6 +17,7 @@ export const showPonyTranslations = {
     de: "Mitteilungen im Team",
     en: "Notifications for the team",
   },
+  "showpony:nav.mail-sender": { de: "E-Mail-Absender", en: "Email sender" },
   "showpony:nav.billing": { de: "Tarif & Abrechnung", en: "Plan & billing" },
 
   "screen:event-list.title": { de: "Events", en: "Events" },

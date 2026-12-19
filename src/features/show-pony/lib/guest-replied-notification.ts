@@ -27,9 +27,10 @@ import {
 export const GUEST_REPLIED_NOTIFICATION = "guest-replied";
 export const GUEST_REPLIED_TYPE = "showpony:notify:guest-replied";
 export const GUEST_REPLIES_CATEGORY = "guest-replies";
+export const GUEST_REPLY_ROLES = ["TenantAdmin", "Admin"] as const;
 export const GUEST_CONFIRMATIONS_CATEGORY = "guest-confirmations";
 
-const RSVP_LIST_SCREEN = "showpony:screen:rsvp-list";
+export const RSVP_LIST_SCREEN = "showpony:screen:rsvp-list";
 
 function optionalVariable(name: string) {
   return templateVariable.text({
@@ -106,8 +107,10 @@ function readReply(data: Parameters<NotificationTemplateFn>[0]) {
   };
 }
 
-export const guestRepliedInApp: NotificationTemplateFn = (data, { t }) => {
-  const { eventTitle, answerKey, companions } = readReply(data);
+function replyWords(
+  { eventTitle, answerKey, companions }: ReturnType<typeof readReply>,
+  t: Parameters<NotificationTemplateFn>[1]["t"],
+) {
   const answer = answerKey ? t(answerKey) : "";
   return {
     title: t("showpony.guestReplied.title", { event: eventTitle }),
@@ -115,6 +118,14 @@ export const guestRepliedInApp: NotificationTemplateFn = (data, { t }) => {
       companions > 0
         ? t("showpony.guestReplied.bodyWithCompanions", { answer, companions })
         : t("showpony.guestReplied.body", { answer }),
+  };
+}
+
+export const guestRepliedInApp: NotificationTemplateFn = (data, { t }) => {
+  const reply = readReply(data);
+  const { eventTitle } = reply;
+  return {
+    ...replyWords(reply, t),
     target: inAppTarget(RSVP_LIST_SCREEN, undefined, {
       field: "eventId",
       value: String(data["eventId"] ?? ""),
@@ -124,10 +135,13 @@ export const guestRepliedInApp: NotificationTemplateFn = (data, { t }) => {
 };
 
 export const guestRepliedEmail: NotificationTemplateFn = (data, { t }) => {
-  const { answerKey, companions } = readReply(data);
+  const reply = readReply(data);
+  const { answerKey, companions } = reply;
   const hostAnswer = answerKey ? t(answerKey) : "";
   return {
     ...data,
+    // The collected mail lists the reply with these two; the mail itself does not use them.
+    ...replyWords(reply, t),
     hostAnswer,
     hostAnswerShort: companions > 0 ? `${hostAnswer} (+${companions})` : hostAnswer,
   };
@@ -151,8 +165,9 @@ export async function notifyHostsOfReply(
   }
   try {
     await ctx.notify(GUEST_REPLIED_TYPE, {
-      to: { tenant: ctx.user.tenantId, roles: ["TenantAdmin", "Admin"] },
+      to: { tenant: ctx.user.tenantId, roles: GUEST_REPLY_ROLES },
       data: {
+        target: inAppTarget(RSVP_LIST_SCREEN, eventRow.id),
         eventId: eventRow.id,
         eventTitle: eventRow.title,
         status: payload.status,

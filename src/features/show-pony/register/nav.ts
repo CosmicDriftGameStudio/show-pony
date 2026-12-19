@@ -1,4 +1,4 @@
-import type { FeatureRegistrar } from "@cosmicdrift/kumiko-framework/engine";
+import { access, type FeatureRegistrar } from "@cosmicdrift/kumiko-framework/engine";
 
 export function registerShowPonyNav(r: FeatureRegistrar): void {
   r.nav({ id: "account", icon: "wallet", label: "showpony:nav.account", order: 30 });
@@ -27,11 +27,20 @@ export function registerShowPonyNav(r: FeatureRegistrar): void {
     order: 30,
   });
   r.nav({
+    id: "mail-sender",
+    icon: "mail",
+    label: "showpony:nav.mail-sender",
+    parent: "showpony:nav:account",
+    screen: "delivery:screen:sender-settings",
+    order: 40,
+  });
+  r.nav({
     id: "platform-notifications",
     icon: "bell",
     label: "showpony:nav.notifications",
     screen: "delivery:screen:notification-settings",
     order: 90,
+    access: { roles: access.systemAdmin },
   });
 
   r.nav({

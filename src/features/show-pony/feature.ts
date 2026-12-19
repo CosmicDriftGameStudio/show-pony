@@ -29,6 +29,7 @@ import {
   GUEST_REPLIED_NOTIFICATION,
   GUEST_REPLIED_VARIABLES,
   GUEST_REPLIES_CATEGORY,
+  GUEST_REPLY_ROLES,
   guestRepliedEmail,
   guestRepliedInApp,
   guestRepliedTemplate,
@@ -78,6 +79,7 @@ export const showPonyFeature = defineFeature("showpony", (r) => {
       category: GUEST_CONFIRMATIONS_CATEGORY,
       channels: { email: "on" },
       timeToLiveMinutes: MINUTES_PER_DAY,
+      audience: "address",
     },
     unsubscribe: true,
   });
@@ -89,6 +91,7 @@ export const showPonyFeature = defineFeature("showpony", (r) => {
     catalog: {
       kind: "notice",
       category: GUEST_REPLIES_CATEGORY,
+      recipientRoles: GUEST_REPLY_ROLES,
       channels: { inApp: "on", email: "off" },
       timeToLiveMinutes: 3 * MINUTES_PER_DAY,
     },

@@ -15,8 +15,14 @@ import { rebuildAllTenantSearchIndexes } from "./search-wiring";
 const UNSUBSCRIBE_LINK_PURPOSE = "delivery-unsubscribe-v1";
 
 /** Signs the unsubscribe links in mails; derived so a JWT_SECRET rotation is the only key to manage. */
-export function buildUnsubscribeOption(jwtSecret: string): { readonly secret: string } {
-  return { secret: derivePurposeSecret(jwtSecret, UNSUBSCRIBE_LINK_PURPOSE) };
+export function buildUnsubscribeOption(
+  jwtSecret: string,
+  appOrigin: string,
+): { readonly secret: string; readonly settingsUrl: string } {
+  return {
+    secret: derivePurposeSecret(jwtSecret, UNSUBSCRIBE_LINK_PURPOSE),
+    settingsUrl: new URL("/host/notification-settings", appOrigin).href,
+  };
 }
 
 export function buildProdAuthOptions(args: {

@@ -76,7 +76,7 @@ await runDevApp({
   // Opt-in only: the host-routing provider fills tenantResolver/tenantExists, but never enables anonymous access.
   anonymousAccess: {},
   // Dev has no mail base URL, so links stay off here; the signing key keeps the route mounted.
-  unsubscribe: buildUnsubscribeOption("show-pony-dev-only-secret"),
+  unsubscribe: buildUnsubscribeOption("show-pony-dev-only-secret", DEV_ORIGIN),
   hostDispatch: createShowPonyDevHostDispatch(BASE_DOMAIN),
   ...(appConfig.validateBootOptions && { validateBootOptions: appConfig.validateBootOptions }),
   watchDirs: ["./src", "./bin"],

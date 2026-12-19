@@ -1,6 +1,6 @@
 {
-  "version": "0.430.0-next-20261218133124-d1ca1ea",
-  "appliedAt": "2026-12-18T13:53:30.787729Z",
+  "version": "0.430.0-next-20261219093733-61653bc",
+  "appliedAt": "2026-12-19T09:47:40.107834Z",
   "codemods": [
     {
       "version": "0.372.0",
@@ -4037,6 +4037,14 @@
       "resolution": "not-applicable",
       "reason": "No nested collapsible nav, timeline filter or unsafeProjectionDelete in the app; schema validate raises none of the new boot rules.",
       "resolvedAt": "2026-12-18T14:09:51.836393Z"
+    },
+    {
+      "id": "0.430.0:63541623",
+      "version": "0.430.0",
+      "title": "WhatsApp sender and recipient may have no phone number",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"readWhatsappMessagePii\", \"readWhatsappStatusPii\", \"readWhatsappThrottledPii\", \"MessageReceivedPayload\", \"StatusUpdatedPayload\", \"ThrottledPayload\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-19T02:59:59.062209Z"
     }
   ]
 }

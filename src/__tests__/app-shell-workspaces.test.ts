@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { type AccessRule, access, createRegistry } from "@cosmicdrift/kumiko-framework/engine";
 import { composeFeatures } from "@cosmicdrift/kumiko-server-runtime/compose-features";
+import { buildUnsubscribeOption } from "../../bin/prod-options";
 import { appShellFeature } from "../features/app-shell/feature";
 import { buildAppFeatures, HAS_AUTH } from "../run-config";
 
@@ -34,6 +35,31 @@ describe("show-pony app-shell workspaces", () => {
     expect(hostNav.filter((qn) => qn.endsWith(":nav:system-check"))).toEqual([]);
     expect(hostNav).toContain("audit:nav:audit-log");
     expect(Object.keys(appShellFeature.navs)).toEqual([]);
+  });
+
+  test("the settings link in every mail opens a page the host workspace has", () => {
+    const registry = createRegistry(
+      composeFeatures(buildAppFeatures({ baseDomain: "show-pony.test" }), {
+        includeBundled: HAS_AUTH,
+      }),
+    );
+    const { settingsUrl } = buildUnsubscribeOption("test-secret", "https://show-pony.test");
+    const [, workspaceId, screenId] = new URL(settingsUrl).pathname.split("/");
+    const screensInWorkspace = registry
+      .getWorkspaceNavs(`app-shell:workspace:${workspaceId}`)
+      .map((qualifiedName) => registry.getNav(qualifiedName)?.screen);
+    expect(screensInWorkspace).toContain(`delivery:screen:${screenId}`);
+  });
+
+  test("a member without a workspace sees one menu entry for the notification settings", () => {
+    const registry = createRegistry(
+      composeFeatures(buildAppFeatures({ baseDomain: "show-pony.test" }), {
+        includeBundled: HAS_AUTH,
+      }),
+    );
+    const operatorNav = registry.getNav("showpony:nav:platform-notifications");
+    expect(expectRoles(operatorNav?.access)).toEqual(access.systemAdmin);
+    expect(registry.getNav("showpony:nav:notifications")?.access).toBeUndefined();
   });
 
   test("app-shell carries no system scope (it registers no handlers)", () => {
