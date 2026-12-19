@@ -47,6 +47,10 @@ import {
 } from "./features/show-pony/billing/plan-catalog";
 import { SHOWPONY_CAP_SPECS } from "./features/show-pony/cap-specs";
 import { showPonyFeature } from "./features/show-pony/feature";
+import {
+  eventTitleOfTarget,
+  notificationLinkForHosts,
+} from "./features/show-pony/lib/notification-target";
 import { TENANT_EDITABLE_TEMPLATES } from "./features/show-pony/tenant-editable-templates";
 import { DEFAULT_TIER, SHOWPONY_TIER_MAP, TIER_NAMES } from "./features/show-pony/tier-map";
 import { showPonyLegalLayout } from "./marketing/layouts/legal";
@@ -74,12 +78,15 @@ export function resolveBaseDomainFromEnv(env: Record<string, string | undefined>
   return env["BASE_DOMAIN"] ?? "show-pony.localhost";
 }
 
+function appOriginOf(routing: AppFeaturesRouting): string {
+  return new URL(routing.appBaseUrl ?? `https://${routing.baseDomain}`).origin;
+}
+
 export function passkeyRelyingParty(routing: AppFeaturesRouting): {
   readonly rpId: string;
   readonly origins: readonly string[];
 } {
-  const appOrigin = new URL(routing.appBaseUrl ?? `https://${routing.baseDomain}`);
-  return { rpId: routing.baseDomain, origins: [appOrigin.origin] };
+  return { rpId: routing.baseDomain, origins: [appOriginOf(routing)] };
 }
 
 export function buildAppFeatures(routing: AppFeaturesRouting): FeatureDefinition[] {
@@ -97,7 +104,11 @@ export function buildAppFeatures(routing: AppFeaturesRouting): FeatureDefinition
     createLegalPagesFeature({ wrapLayout: showPonyLegalLayout, terms: true }),
     createBrandingFeature(),
     createManagedPagesFeature({}),
-    createDeliveryFeature({ adminArea: "tenant" }),
+    createDeliveryFeature({
+      adminArea: "tenant",
+      notificationLinkFor: notificationLinkForHosts(appOriginOf(routing)),
+      notificationSubjectFor: eventTitleOfTarget,
+    }),
     createChannelInAppFeature({ acrossMemberships: true }),
     // Guests are addressed by the email they typed (no user lookup); hosts by their stored address.
     // The in-memory transport keeps the demo behaviour: no mail leaves the process.

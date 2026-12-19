@@ -29,7 +29,7 @@ export const GUEST_REPLIED_TYPE = "showpony:notify:guest-replied";
 export const GUEST_REPLIES_CATEGORY = "guest-replies";
 export const GUEST_CONFIRMATIONS_CATEGORY = "guest-confirmations";
 
-const RSVP_LIST_SCREEN = "showpony:screen:rsvp-list";
+export const RSVP_LIST_SCREEN = "showpony:screen:rsvp-list";
 
 function optionalVariable(name: string) {
   return templateVariable.text({
@@ -153,6 +153,7 @@ export async function notifyHostsOfReply(
     await ctx.notify(GUEST_REPLIED_TYPE, {
       to: { tenant: ctx.user.tenantId, roles: ["TenantAdmin", "Admin"] },
       data: {
+        target: inAppTarget(RSVP_LIST_SCREEN, eventRow.id),
         eventId: eventRow.id,
         eventTitle: eventRow.title,
         status: payload.status,

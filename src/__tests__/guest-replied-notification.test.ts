@@ -7,6 +7,7 @@ import type {
 } from "@cosmicdrift/kumiko-framework/engine";
 import { createLogger } from "@cosmicdrift/kumiko-framework/logging";
 import { testTenantId } from "@cosmicdrift/kumiko-framework/seeding";
+import { listFilterUrlKey } from "@cosmicdrift/kumiko-renderer";
 import { showPonyTranslations } from "../features/show-pony/i18n/keys";
 import {
   GUEST_REPLIED_TYPE,
@@ -16,6 +17,7 @@ import {
   guestRepliedTemplate,
   notifyHostsOfReply,
 } from "../features/show-pony/lib/guest-replied-notification";
+import { notificationLinkForHosts } from "../features/show-pony/lib/notification-target";
 import type { EventRow } from "../features/show-pony/schema/event";
 
 const englishTexts: Readonly<Record<string, { readonly en: string }>> = showPonyTranslations;
@@ -124,5 +126,30 @@ describe("notifyHostsOfReply", () => {
     expect(calls[0]?.type).toBe(GUEST_REPLIED_TYPE);
     expect(JSON.stringify(calls[0]?.options)).not.toContain("Zelda");
     expect(calls[0]?.options.to).toEqual({ tenant: tenantId, roles: ["TenantAdmin", "Admin"] });
+    expect(calls[0]?.options.data?.["target"]).toEqual({
+      screenId: "showpony:screen:rsvp-list",
+      entityId: "ev-1",
+    });
+  });
+});
+
+describe("notificationLinkForHosts", () => {
+  const linkFor = notificationLinkForHosts("https://show-pony.test");
+  const args = { tenantId: testTenantId(1) };
+
+  test("opens the guest list with the same filter the in-app entry uses", () => {
+    const link = linkFor({ screenId: "showpony:screen:rsvp-list", entityId: "ev-1" }, args);
+    const url = new URL(link ?? "");
+    expect(url.origin + url.pathname).toBe("https://show-pony.test/host/rsvp-list");
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      [listFilterUrlKey("rsvp-list", "eventId")]: "ev-1",
+    });
+  });
+
+  test("knows no page for another screen or without an event", () => {
+    expect(linkFor({ screenId: "showpony:screen:event-edit", entityId: "ev-1" }, args)).toBe(
+      undefined,
+    );
+    expect(linkFor({ screenId: "showpony:screen:rsvp-list" }, args)).toBe(undefined);
   });
 });

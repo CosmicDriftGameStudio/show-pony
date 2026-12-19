@@ -3,6 +3,20 @@
 Kumiko upgrades of this app, written by `kumiko-upgrade --apply`. Newest first.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.430.0-next-20261219024121-14e4a79] - 2026-12-19
+
+### Changed
+
+- @cosmicdrift/kumiko-*: 0.430.0-next-20261218133124-d1ca1ea → 0.430.0-next-20261219024121-14e4a79
+
+### Breaking
+
+- 0.430.0 · WhatsApp sender and recipient may have no phone number
+
+### Manual migrations
+
+- [not-applicable] 0.430.0:63541623 · 0.430.0 · WhatsApp sender and recipient may have no phone number
+
 ## [0.430.0-next-20261218133124-d1ca1ea] - 2026-12-18
 
 ### Changed

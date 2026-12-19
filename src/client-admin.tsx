@@ -16,6 +16,7 @@ import { jobsClient } from "@cosmicdrift/kumiko-bundled-features/jobs/web";
 import { managedPagesClient } from "@cosmicdrift/kumiko-bundled-features/managed-pages/web";
 import { tenantClient } from "@cosmicdrift/kumiko-bundled-features/tenant/web";
 import { tierEngineClient } from "@cosmicdrift/kumiko-bundled-features/tier-engine/web";
+import { userProfileClient } from "@cosmicdrift/kumiko-bundled-features/user-profile/web";
 import { documentDesignerClient } from "@cosmicdrift/kumiko-document-designer/web";
 import { localeDeClient } from "@cosmicdrift/kumiko-locale-de/web";
 import { createKumikoApp } from "@cosmicdrift/kumiko-renderer/web";
@@ -62,6 +63,8 @@ createKumikoApp({
     tierEngineClient(),
     auditClient(),
     jobsClient(),
+    // Accounts from before the language was stored at sign-up get it here, so mails speak it too.
+    userProfileClient(),
     managedPagesClient(),
     brandingClient(),
     documentDesignerClient({ appLocales: ["en", "de"] }),

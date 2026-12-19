@@ -17,6 +17,7 @@ import {
   createDeliveryTestContext,
   createUnsubscribeRoutes,
   DeliveryHandlers,
+  DeliveryQueries,
 } from "@cosmicdrift/kumiko-bundled-features/delivery";
 import { createManagedPagesFeature } from "@cosmicdrift/kumiko-bundled-features/managed-pages";
 import { seedNotificationTemplates } from "@cosmicdrift/kumiko-bundled-features/template-resolver/seeding";
@@ -38,6 +39,10 @@ import {
 import { type TestStack, unsafePushTables } from "@cosmicdrift/kumiko-testing/stack";
 import { rsvpTable, showPonyFeature } from "../features/show-pony/feature";
 import { GUEST_REPLIED_TYPE } from "../features/show-pony/lib/guest-replied-notification";
+import {
+  eventTitleOfTarget,
+  notificationLinkForHosts,
+} from "../features/show-pony/lib/notification-target";
 import { tierAssignmentTable } from "../features/show-pony/tier-resolver";
 import { deliveryFeatures } from "./delivery-stack";
 import { hostRoutingAnonymousAccess, hostRoutingFeatures } from "./host-routing-stack";
@@ -116,7 +121,10 @@ beforeEach(async () => {
       createConfigFeature(),
       createBrandingFeature(),
       createManagedPagesFeature({ resolveApexTenant: async () => null }),
-      ...deliveryFeatures(emailTransport),
+      ...deliveryFeatures(emailTransport, {
+        notificationLinkFor: notificationLinkForHosts(LINK_BASE),
+        notificationSubjectFor: eventTitleOfTarget,
+      }),
       createCryptoShreddingFeature(),
       showPonyFeature,
     ],
@@ -220,6 +228,24 @@ describe("host notification for a guest reply", () => {
       expect(content).not.toContain(secret);
     }
     expect(mailsTo("second@acme.example")).toHaveLength(0);
+  });
+
+  test("the delivery log names the event a reply belongs to", async () => {
+    await reply();
+    const log = await stack.http.queryOk<{ rows: readonly Record<string, unknown>[] }>(
+      DeliveryQueries.log,
+      {},
+      acmeHost,
+    );
+    const rows = log.rows.filter((row) => JSON.stringify(row).includes(GUEST_REPLIED_TYPE));
+    expect(rows.length).toBeGreaterThan(0);
+    for (const row of rows) {
+      expect(row["notes"]).toContainEqual({
+        key: "delivery.log.subject",
+        params: { subject: "Rooftop Launch Party" },
+        muted: true,
+      });
+    }
   });
 
   test("after switching the mail off nothing is sent, the inbox entry stays", async () => {

@@ -78,6 +78,7 @@ export const showPonyFeature = defineFeature("showpony", (r) => {
       category: GUEST_CONFIRMATIONS_CATEGORY,
       channels: { email: "on" },
       timeToLiveMinutes: MINUTES_PER_DAY,
+      audience: "address",
     },
     unsubscribe: true,
   });
