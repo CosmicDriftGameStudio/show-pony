@@ -67,3 +67,27 @@ export function rsvpFailureMessageKey(error: {
   const key = typeof reason === "string" ? REJECTION_MESSAGE_KEYS[reason] : undefined;
   return key ?? "mobile.invite.error.generic";
 }
+
+export type Submission = {
+  readonly answer: string;
+  readonly requestId: string;
+  /** Unset until the server or the network has failed this attempt; 0 for a network error. */
+  readonly failedStatus?: number;
+};
+
+/**
+ * The server answers a repeated requestId from its cache. That keeps a retry after a lost response
+ * from adding a second reply, but it also caches rejections, so a rejected answer gets a new id.
+ */
+export function nextSubmission(
+  previous: Submission | undefined,
+  answer: string,
+  createRequestId: () => string,
+): Submission {
+  const status = previous?.failedStatus ?? 0;
+  const rejected = status >= 400 && status < 500;
+  if (previous !== undefined && previous.answer === answer && !rejected) {
+    return { answer, requestId: previous.requestId };
+  }
+  return { answer, requestId: createRequestId() };
+}

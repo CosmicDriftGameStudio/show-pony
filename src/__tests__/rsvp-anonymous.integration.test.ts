@@ -157,6 +157,28 @@ describe("anonymous multi-tenant RSVP write (real resolver)", () => {
     expect(globexBody.data.rows.map((r) => r.name)).toEqual(["Bob"]);
   });
 
+  test("a repeated requestId without an email adds one reply and takes its seats once", async () => {
+    const send = () =>
+      stack.http.raw(
+        "POST",
+        "/api/write",
+        {
+          type: "showpony:write:rsvp:submit",
+          payload: { eventId: acmeEventId, name: "Retry", status: "yes", plusN: 2 },
+          requestId: "00000000-0000-4000-8000-0000000000f1",
+        },
+        { Host: acmeHostname },
+      );
+    const first = await send();
+    const second = await send();
+    expect([first.status, second.status]).toEqual([200, 200]);
+    expect(await second.json()).toEqual(await first.json());
+
+    const acmeList = await stack.http.query("showpony:query:rsvp:list", {}, acmeHost);
+    const acmeBody = (await acmeList.json()) as { data: { rows: Array<{ plusN: number }> } };
+    expect(acmeBody.data.rows.map((r) => r.plusN)).toEqual([2]);
+  });
+
   test("unknown but well-formed eventId → 404 not_found, no rsvp row is created", async () => {
     const res = await submit(acmeHostname, {
       eventId: "00000000-0000-4000-8000-0000000000ff",

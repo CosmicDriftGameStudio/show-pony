@@ -1,13 +1,16 @@
 import { useDispatcher, usePrimitives, useTranslation } from "@cosmicdrift/kumiko-renderer";
+import { generateRequestId } from "@cosmicdrift/kumiko-renderer/headless";
 import { type ReactNode, useState } from "react";
 import {
   BAD_EMAIL_MESSAGE_KEY,
   MAX_NAME_LENGTH,
   MAX_NOTE_LENGTH,
   MAX_PLUS_GUESTS,
+  nextSubmission,
   RSVP_STATUSES,
   type RsvpStatus,
   rsvpFailureMessageKey,
+  type Submission,
 } from "./invite-event.ts";
 
 const RSVP_WRITE = "showpony:write:rsvp:submit";
@@ -47,6 +50,7 @@ export function InviteForm({ eventId }: { readonly eventId: string }): ReactNode
   const [note, setNote] = useState("");
   const [nameMissing, setNameMissing] = useState(false);
   const [phase, setPhase] = useState<Phase>({ kind: "editing" });
+  const [submission, setSubmission] = useState<Submission | undefined>(undefined);
 
   if (phase.kind === "sent") {
     return (
@@ -73,14 +77,18 @@ export function InviteForm({ eventId }: { readonly eventId: string }): ReactNode
     setPhase({ kind: "sending" });
     const trimmedEmail = email.trim();
     const trimmedNote = note.trim();
-    const result = await dispatcher.write(RSVP_WRITE, {
+    const payload = {
       eventId,
       name: trimmedName,
       status,
       plusN,
       ...(trimmedEmail !== "" && { email: trimmedEmail }),
       ...(trimmedNote !== "" && { note: trimmedNote }),
-    });
+    };
+    const attempt = nextSubmission(submission, JSON.stringify(payload), generateRequestId);
+    setSubmission(attempt);
+    const result = await dispatcher.write(RSVP_WRITE, payload, { requestId: attempt.requestId });
+    if (!result.isSuccess) setSubmission({ ...attempt, failedStatus: result.error.httpStatus });
     setPhase(
       result.isSuccess
         ? { kind: "sent", name: trimmedName, status, plusN }

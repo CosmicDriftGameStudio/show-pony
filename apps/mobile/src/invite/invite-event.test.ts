@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { parseInviteEvent, rsvpFailureMessageKey } from "./invite-event.ts";
+import { nextSubmission, parseInviteEvent, rsvpFailureMessageKey } from "./invite-event.ts";
 
 describe("parseInviteEvent", () => {
   test("reads the public fields and treats a zero or missing limit as none", () => {
@@ -44,5 +44,27 @@ describe("rsvpFailureMessageKey", () => {
     expect(rsvpFailureMessageKey({ code: "x", details: { reason: "other" } })).toBe(
       "mobile.invite.error.generic",
     );
+  });
+});
+
+describe("nextSubmission", () => {
+  const sent = { answer: "a", requestId: "first" };
+  const newId = () => "second";
+
+  test("keeps the id when the outcome is unknown: network error or server error", () => {
+    for (const failedStatus of [0, 500, 503]) {
+      expect(nextSubmission({ ...sent, failedStatus }, "a", newId).requestId).toBe("first");
+    }
+  });
+
+  test("a changed answer gets a new id", () => {
+    expect(nextSubmission({ ...sent, failedStatus: 0 }, "b", newId).requestId).toBe("second");
+    expect(nextSubmission(undefined, "a", newId).requestId).toBe("second");
+  });
+
+  test("the same answer after a rejection gets a new id", () => {
+    for (const failedStatus of [400, 422, 429]) {
+      expect(nextSubmission({ ...sent, failedStatus }, "a", newId).requestId).toBe("second");
+    }
   });
 });
