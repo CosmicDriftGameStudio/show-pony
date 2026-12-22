@@ -3,6 +3,28 @@
 Kumiko upgrades of this app, written by `kumiko-upgrade --apply`. Newest first.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.430.0-next-20261222085233-78a746c] - 2026-12-22
+
+### Changed
+
+- @cosmicdrift/kumiko-*: 0.430.0-next-20261219155902-886f944 → 0.430.0-next-20261222085233-78a746c
+
+### Breaking
+
+- 0.430.0 · buildChannelContext takes one options object
+- 0.430.0 · Internal proof and sender helpers left the delivery index
+- 0.430.0 · System API can pre-check, list unrevoked tokens and delete ended ones
+- 0.430.0 · A delivery proof for security messages needs a stated reason
+- 0.430.0 · Extension submit handlers know about "Save and close"
+
+### Manual migrations
+
+- [not-applicable] 0.430.0:9086e60f · 0.430.0 · buildChannelContext takes one options object
+- [not-applicable] 0.430.0:66fc4769 · 0.430.0 · Internal proof and sender helpers left the delivery index
+- [not-applicable] 0.430.0:0e3f3f60 · 0.430.0 · System API can pre-check, list unrevoked tokens and delete ended ones
+- [not-applicable] 0.430.0:9d4bab3b · 0.430.0 · A delivery proof for security messages needs a stated reason
+- [not-applicable] 0.430.0:943e3ed5 · 0.430.0 · Extension submit handlers know about "Save and close"
+
 ## [0.430.0-next-20261219155902-886f944] - 2026-12-19
 
 ### Changed

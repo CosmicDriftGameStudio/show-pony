@@ -1,6 +1,6 @@
 {
-  "version": "0.430.0-next-20261219155902-886f944",
-  "appliedAt": "2026-12-19T17:02:51.53923Z",
+  "version": "0.430.0-next-20261222085233-78a746c",
+  "appliedAt": "2026-12-22T10:45:29.349143Z",
   "codemods": [
     {
       "version": "0.372.0",
@@ -4045,6 +4045,46 @@
       "resolution": "not-applicable",
       "reason": "no file in the app mentions \"readWhatsappMessagePii\", \"readWhatsappStatusPii\", \"readWhatsappThrottledPii\", \"MessageReceivedPayload\", \"StatusUpdatedPayload\", \"ThrottledPayload\" (kumiko-upgrade affects scan)",
       "resolvedAt": "2026-12-19T02:59:59.062209Z"
+    },
+    {
+      "id": "0.430.0:9086e60f",
+      "version": "0.430.0",
+      "title": "buildChannelContext takes one options object",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"buildChannelContext\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-22T10:45:28.955103Z"
+    },
+    {
+      "id": "0.430.0:66fc4769",
+      "version": "0.430.0",
+      "title": "Internal proof and sender helpers left the delivery index",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"deleteExpiredProofs\", \"proofContentSchema\", \"sealProofContent\", \"storeProof\", \"senderIssue\", \"SUBSTITUTE_NAMES_DATA_KEY\", \"ProofContent\", \"StoreProofInput\", \"TenantSender\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-22T10:45:28.955103Z"
+    },
+    {
+      "id": "0.430.0:0e3f3f60",
+      "version": "0.430.0",
+      "title": "System API can pre-check, list unrevoked tokens and delete ended ones",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"PatSystemApi\", \"PatSystemIsActivePayload\", \"PatSystemIsActiveResult\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-22T10:45:28.955103Z"
+    },
+    {
+      "id": "0.430.0:9d4bab3b",
+      "version": "0.430.0",
+      "title": "A delivery proof for security messages needs a stated reason",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"NotificationCatalogEntry\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-22T10:45:28.955103Z"
+    },
+    {
+      "id": "0.430.0:943e3ed5",
+      "version": "0.430.0",
+      "title": "Extension submit handlers know about \"Save and close\"",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"useExtensionFormSubmit\", \"ExtensionSubmitContext\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-22T10:45:28.955103Z"
     }
   ]
 }
