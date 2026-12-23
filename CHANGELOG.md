@@ -3,6 +3,26 @@
 Kumiko upgrades of this app, written by `kumiko-upgrade --apply`. Newest first.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.430.0-next-20261223181317-f49c299] - 2026-12-23
+
+### Changed
+
+- @cosmicdrift/kumiko-*: 0.430.0-next-20261222085233-78a746c → 0.430.0-next-20261223181317-f49c299
+
+### Breaking
+
+- 0.430.0 · Reading a test stack after cleanup() throws, and CI e2e runs record no trace
+- 0.430.0 · A test stack opens 6 database connections instead of 13
+- 0.430.0 · German texts of the template overview come from the German language package
+- 0.430.0 · Complexity guard reports from 25 branches on, the hard cap of 40 stays
+
+### Manual migrations
+
+- [migrated] 0.430.0:ea5e8c61 · 0.430.0 · Reading a test stack after cleanup() throws, and CI e2e runs record no trace
+- [migrated] 0.430.0:a9de353d · 0.430.0 · A test stack opens 6 database connections instead of 13
+- [migrated] 0.430.0:98a776f1 · 0.430.0 · German texts of the template overview come from the German language package
+- [migrated] 0.430.0:7e112f4a · 0.430.0 · Complexity guard reports from 25 branches on, the hard cap of 40 stays
+
 ## [0.430.0-next-20261222085233-78a746c] - 2026-12-22
 
 ### Changed

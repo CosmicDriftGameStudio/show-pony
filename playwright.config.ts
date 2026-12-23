@@ -1,11 +1,10 @@
 // Animated loops for tutorial chapters (docs.kumiko.rocks). Each test seeds its
 // own tenant (kumiko-testing seedTenant) and records its own GIF — no shared
 // login/seed state with the screenshot runner. Local: `bun run loops`.
-import { defineAppE2eConfig } from "@cosmicdrift/kumiko-testing/e2e";
-import appConfig from "./kumiko.config";
+import { defineAppE2eConfig, readAppE2ePort } from "@cosmicdrift/kumiko-testing/e2e";
 
 export default defineAppE2eConfig({
-  port: appConfig.ports.e2e,
+  port: readAppE2ePort(),
   serverEntry: "bin/server.ts",
   locale: "en",
   // Explicit allowlist: with SCREENSHOT_DIR exported the screenshot-spec ignore is lifted,
