@@ -1,0 +1,19 @@
+{
+  "$schema": "Exceptions file for kumiko-guards security. Each exception needs reason, reviewer, and expiry (max ~30 days).",
+  "exceptions": [
+    {
+      "advisory": "GHSA-42H4-GPJH-8XHF",
+      "package": "domutils",
+      "reason": "Fixed only in 4.1.0; the 2.x and 3.x lines have no patched release, and an override to 4.x breaks cheerio 1.x and css-select 5/6 (4.x is ESM-only and drops exports they use). The 4.x line under sanitize-html is on 4.1.2. Only css-select, also through cheerio-select, calls the vulnerable removeSubsets(); svgo passes css-select its own implementation. No code in this repo imports css-select, cheerio, juice or mjml; they arrive through kumiko-bundled-features, whose mail renderer lets mjml run them only for layouts with <mj-html-attributes> or <mj-style inline=\"inline\">, and nothing in this repo or in the installed framework ships such a layout. Same exception as kumiko-framework, expiring with it. Runs 39 days instead of 30 because the guard blocks PRs 14 days before expiry, so the usable window ends 2027-01-17. Drop once bun.lock has no domutils below 4.1.0.",
+      "reviewedBy": "Marc 2026-12-23",
+      "expires": "2027-01-31"
+    },
+    {
+      "advisory": "GHSA-67QX-9G9R-35QR",
+      "package": "domutils",
+      "reason": "Fixed only in 4.1.0; the 2.x and 3.x lines have no patched release, and an override to 4.x breaks cheerio 1.x and css-select 5/6. The 4.x line under sanitize-html is on 4.1.2. The vulnerable getFeed() parses RSS and Atom feeds. In the installed tree only htmlparser2 calls it, in parseFeed() and in the deprecated FeedHandler of 7.2.0, and nothing in this repo or the framework uses either; svgo's browser bundle carries a copy and never calls it. Same exception as kumiko-framework, expiring with it. Runs 39 days instead of 30 because the guard blocks PRs 14 days before expiry, so the usable window ends 2027-01-17. Drop once bun.lock has no domutils below 4.1.0.",
+      "reviewedBy": "Marc 2026-12-23",
+      "expires": "2027-01-31"
+    }
+  ]
+}
