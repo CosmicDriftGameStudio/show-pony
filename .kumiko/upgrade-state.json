@@ -1,6 +1,6 @@
 {
-  "version": "0.430.0-next-20261222085233-78a746c",
-  "appliedAt": "2026-12-22T10:45:29.349143Z",
+  "version": "0.430.0-next-20261223181317-f49c299",
+  "appliedAt": "2026-12-23T18:37:35.812889Z",
   "codemods": [
     {
       "version": "0.372.0",
@@ -4085,6 +4085,38 @@
       "resolution": "not-applicable",
       "reason": "no file in the app mentions \"useExtensionFormSubmit\", \"ExtensionSubmitContext\" (kumiko-upgrade affects scan)",
       "resolvedAt": "2026-12-22T10:45:28.955103Z"
+    },
+    {
+      "id": "0.430.0:ea5e8c61",
+      "version": "0.430.0",
+      "title": "Reading a test stack after cleanup() throws, and CI e2e runs record no trace",
+      "resolution": "migrated",
+      "reason": "Checked every cleanup() call: no test reads the stack afterwards",
+      "resolvedAt": "2026-12-23T18:37:37.8068Z"
+    },
+    {
+      "id": "0.430.0:a9de353d",
+      "version": "0.430.0",
+      "title": "A test stack opens 6 database connections instead of 13",
+      "resolution": "migrated",
+      "reason": "dbPoolMax set in the two test files that send six requests at once",
+      "resolvedAt": "2026-12-23T18:37:38.350444Z"
+    },
+    {
+      "id": "0.430.0:98a776f1",
+      "version": "0.430.0",
+      "title": "German texts of the template overview come from the German language package",
+      "resolution": "migrated",
+      "reason": "The app mounts the German language package on server and client",
+      "resolvedAt": "2026-12-23T18:37:38.826868Z"
+    },
+    {
+      "id": "0.430.0:7e112f4a",
+      "version": "0.430.0",
+      "title": "Complexity guard reports from 25 branches on, the hard cap of 40 stays",
+      "resolution": "migrated",
+      "reason": "Complexity baseline rewritten; no marker is unused",
+      "resolvedAt": "2026-12-23T18:37:39.625606Z"
     }
   ]
 }
