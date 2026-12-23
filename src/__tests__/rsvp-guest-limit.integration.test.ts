@@ -23,6 +23,9 @@ import { tierAssignmentTable } from "../features/show-pony/tier-resolver";
 import { TIER_MAX_GUESTS } from "../marketing/pricing";
 import { deliveryFeatures } from "./delivery-stack";
 
+const GUEST_LIMIT = 2;
+const RACING_GUESTS = 6;
+
 let stack: TestStack;
 
 const configResolver = createConfigResolver();
@@ -41,6 +44,7 @@ beforeAll(async () => {
     ],
     {
       trustedProxyHops: 1,
+      dbPoolMax: RACING_GUESTS,
       extraContext: (deps) => ({
         ...createDeliveryTestContext(deps),
         configResolver,
@@ -145,16 +149,16 @@ describe("rsvp:submit guest limit and duplicates", () => {
   });
 
   test("concurrent yes replies never overbook the guest limit", async () => {
-    const { host, eventId } = await seedHostWithEvent("Limit Race", 2);
+    const { host, eventId } = await seedHostWithEvent("Limit Race", GUEST_LIMIT);
     const responses = await Promise.all(
-      Array.from({ length: 6 }, (_, i) =>
+      Array.from({ length: RACING_GUESTS }, (_, i) =>
         submit(host, { eventId, name: `Racer ${i}`, status: "yes" }, `10.0.3.${i}`),
       ),
     );
     const accepted = responses.filter((res) => res.status === 200);
     const rejected = responses.filter((res) => res.status === 422);
-    expect(accepted).toHaveLength(2);
-    expect(rejected).toHaveLength(4);
+    expect(accepted).toHaveLength(GUEST_LIMIT);
+    expect(rejected).toHaveLength(RACING_GUESTS - GUEST_LIMIT);
     for (const res of rejected) expect(await rejectionReason(res)).toBe("event_full");
     expect((await listRsvps(host)).rows).toHaveLength(2);
   });

@@ -25,6 +25,8 @@ import { tierAssignmentTable } from "../features/show-pony/tier-resolver";
 import { TIER_MAX_GUESTS } from "../marketing/pricing";
 import { buildAppFeatures, resolveBaseDomainFromEnv } from "../run-config";
 
+const RACING_GUESTS = 6;
+
 let stack: TestStack;
 
 const configResolver = createConfigResolver();
@@ -40,6 +42,7 @@ beforeAll(async () => {
       // Mirrors prod (one ingress hop) so each guest below gets its own
       // rsvp:submit ip+handler bucket via X-Forwarded-For.
       trustedProxyHops: 1,
+      dbPoolMax: RACING_GUESTS,
       extraContext: ({ registry }) => ({
         configResolver,
         configAccessorFactory: createConfigAccessorFactory(registry, configResolver),
@@ -203,7 +206,6 @@ describe("free-tier hard caps → 422 over HTTP (no tier grant)", () => {
     const maxGuests = TIER_MAX_GUESTS.free;
     if (maxGuests === null) throw new Error("free tier has no guest cap — test premise broken");
     const freeSlots = 2;
-    const racers = 6;
 
     for (let i = 0; i < maxGuests - freeSlots; i++) {
       const res = await stack.http.writeWithHeaders(
@@ -216,7 +218,7 @@ describe("free-tier hard caps → 422 over HTTP (no tier grant)", () => {
     }
 
     const responses = await Promise.all(
-      Array.from({ length: racers }, (_, i) =>
+      Array.from({ length: RACING_GUESTS }, (_, i) =>
         stack.http.writeWithHeaders(
           "showpony:write:rsvp:submit",
           { eventId: event.id, name: `Racer ${i}`, status: "yes" },
@@ -227,7 +229,7 @@ describe("free-tier hard caps → 422 over HTTP (no tier grant)", () => {
     );
     const statuses = responses.map((res) => res.status);
     expect(statuses.filter((status) => status === 200)).toHaveLength(freeSlots);
-    expect(statuses.filter((status) => status === 422)).toHaveLength(racers - freeSlots);
+    expect(statuses.filter((status) => status === 422)).toHaveLength(RACING_GUESTS - freeSlots);
 
     const guests = await capUsed(concurrentCapHost, ShowPonyCapIds.guests);
     expect(guests?.used).toBe(maxGuests);
