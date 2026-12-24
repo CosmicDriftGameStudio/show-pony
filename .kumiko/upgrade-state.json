@@ -1,6 +1,6 @@
 {
-  "version": "0.430.0-next-20261223181317-f49c299",
-  "appliedAt": "2026-12-23T18:37:35.812889Z",
+  "version": "0.430.0-next-20261224145713-c87d160",
+  "appliedAt": "2026-12-24T15:08:15.423065Z",
   "codemods": [
     {
       "version": "0.372.0",
@@ -4117,6 +4117,222 @@
       "resolution": "migrated",
       "reason": "Complexity baseline rewritten; no marker is unused",
       "resolvedAt": "2026-12-23T18:37:39.625606Z"
+    },
+    {
+      "id": "0.430.0:284f1a4f",
+      "version": "0.430.0",
+      "title": "A managed page opened without lang is served in English",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"defaultLang\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-24T15:08:14.509307Z"
+    },
+    {
+      "id": "0.430.0:952f5f78",
+      "version": "0.430.0",
+      "title": "The admin shell workspaces always have the ids tenant-admin and platform",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"workspaceIds\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-24T15:08:14.509307Z"
+    },
+    {
+      "id": "0.430.0:bee2a5c3",
+      "version": "0.430.0",
+      "title": "Deleted rows stay until their retention period is over",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"blockDelete\", \"EXT_USER_DATA\", \"executor.update\", \"includeDeleted\", \"computeCutoff\", \"retentionKeepsRows\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-24T15:08:14.509307Z"
+    },
+    {
+      "id": "0.430.0:38625d73",
+      "version": "0.430.0",
+      "title": "The mailbox connect route is always /api/inbound-mail/connect",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"connectPath\", \"oauthReconnectUrl\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-24T15:08:14.509307Z"
+    },
+    {
+      "id": "0.430.0:ccbc9a2b",
+      "version": "0.430.0",
+      "title": "Filed entries in the folder manager always show the file icon",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"FolderFiling.leafIcon\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-24T15:08:14.509307Z"
+    },
+    {
+      "id": "0.430.0:dceefdf8",
+      "version": "0.430.0",
+      "title": "A document counts as expiring in the 30 days before its expiry date",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"expiringWithinDays\", \"boot rule documents/negative-expiring-within-days\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-24T15:08:14.509307Z"
+    },
+    {
+      "id": "0.430.0:4aaae4e1",
+      "version": "0.430.0",
+      "title": "A job run stuck at running is marked failed after 24 hours",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"staleRunTimeoutHours\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-24T15:08:14.509307Z"
+    },
+    {
+      "id": "0.430.0:2e01393e",
+      "version": "0.430.0",
+      "title": "Event dispatcher, projection rebuild and batched delete have fixed limits",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"rearmCooldownMs\", \"maxRearmCount\", \"fenceLockTimeoutMs\", \"onMetrics\", \"maxBatches\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-24T15:08:14.509307Z"
+    },
+    {
+      "id": "0.430.0:9979e9e5",
+      "version": "0.430.0",
+      "title": "The MFA routes answer with the status of the handler's error",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"mfaVerifyErrorStatusMap\", \"mfaPreauthEnableStartErrorStatusMap\", \"mfaPreauthConfirmErrorStatusMap\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-24T15:08:14.509307Z"
+    },
+    {
+      "id": "0.430.0:005b1469",
+      "version": "0.430.0",
+      "title": "Unique names, the console provider and the cache sync bus have fewer options",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"maxCleanAttempts\", \"suffixLength\", \"maxTotalAttempts\", \"bufferUntilRoot\", \"originId\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-24T15:08:14.509307Z"
+    },
+    {
+      "id": "0.430.0:2ba4a225",
+      "version": "0.430.0",
+      "title": "unsafeProjectionUpsert no longer writes rows of another tenant",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"unsafeProjectionUpsert\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-24T15:08:14.509307Z"
+    },
+    {
+      "id": "0.430.0:dd031f9e",
+      "version": "0.430.0",
+      "title": "Type fields that nothing read are gone",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"extendSearch\", \"uiExtension\", \"UiExtensionDef\", \"sampling\", \"SamplingConfig\", \"baggage\", \"filterIds\", \"contentLength\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-24T15:08:14.509307Z"
+    },
+    {
+      "id": "0.430.0:5d9c846f",
+      "version": "0.430.0",
+      "title": "Screen definitions have fewer options",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"createPlacement\", \"footerPrimary\", \"typeToConfirm.inputField\", \"rowRenderer\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-24T15:08:14.509307Z"
+    },
+    {
+      "id": "0.430.0:defc4f9e",
+      "version": "0.430.0",
+      "title": "Server bundle and few-shot corpus use fixed externals and scan folders",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"extraBuildOnlyExternals\", \"scanRoots\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-24T15:08:14.509307Z"
+    },
+    {
+      "id": "0.430.0:abaa57cb",
+      "version": "0.430.0",
+      "title": "Unused fields of the codemod helpers and the entity-ref form field are gone",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"extraFileNames\", \"extraSkippedDirNames\", \"handlerLine\", \"allowQualified\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-24T15:08:14.509307Z"
+    },
+    {
+      "id": "0.430.0:5ed0437f",
+      "version": "0.430.0",
+      "title": "Every actionForm in a web drawer has Cancel in its footer",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"cancelInDrawer\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-24T15:08:14.509307Z"
+    },
+    {
+      "id": "0.430.0:cc142ae7",
+      "version": "0.430.0",
+      "title": "Record headers always show metrics as tiles",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"metricsStyle\", \"metric test ids\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-24T15:08:14.509307Z"
+    },
+    {
+      "id": "0.430.0:bef603f3",
+      "version": "0.430.0",
+      "title": "A form-wide error stays right above the buttons on every form",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"formErrorOnTop\", \"FormProps.topBanner\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-24T15:08:14.509307Z"
+    },
+    {
+      "id": "0.430.0:e1747356",
+      "version": "0.430.0",
+      "title": "The unused disabledReasonVisible flag is removed",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"disabledReasonVisible\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-24T15:08:14.509307Z"
+    },
+    {
+      "id": "0.430.0:65a751db",
+      "version": "0.430.0",
+      "title": "Shell, navigation and routing have fewer options",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"initialWorkspaceId\", \"resolveDefaultId\", \"resolveActiveWorkspaceId\", \"mainClassName\", \"triggerContent\", \"autoIcon\", \"onTopScreenChange\", \"actionDurationMs\", \"prefixFor\", \"translateFor\", \"storagePrefix\", \"CreateBrowserDraftStorageOptions\", \"defaultScreenTargetEntityId\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-24T15:08:14.509307Z"
+    },
+    {
+      "id": "0.430.0:334109d9",
+      "version": "0.430.0",
+      "title": "Widgets and primitives have fewer options",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"getRowTestId\", \"getCellTestId\", \"showPosition\", \"translateLanguages\", \"narrowBelowPx\", \"positiveTone\", \"negativeTone\", \"backdrop.blurPx\", \"hideSearchBar\", \"featureFirst\", \"labelTestId\", \"valueTestId\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-24T15:08:14.509307Z"
+    },
+    {
+      "id": "0.430.0:d3cab9f3",
+      "version": "0.430.0",
+      "title": "Form controller, live refetch and apex pages have fewer options",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"stripEmptySeeds\", \"refetchOnSearchIndexed\", \"preconnects\", \"helperText\", \"minDate\", \"maxDate\", \"leftIcon\", \"rightIcon\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-24T15:08:14.509307Z"
+    },
+    {
+      "id": "0.430.0:3dced920",
+      "version": "0.430.0",
+      "title": "The legal pages layout takes its styles only through css",
+      "resolution": "not-applicable",
+      "reason": "systemStream, field rules in map form and the removed settings are not used here; typecheck passes and the app starts",
+      "resolvedAt": "2026-12-24T15:12:23.929969Z"
+    },
+    {
+      "id": "0.430.0:100c552f",
+      "version": "0.430.0",
+      "title": "Field rules in map form require entity-mapped handlers, as role lists already do",
+      "resolution": "not-applicable",
+      "reason": "systemStream, field rules in map form and the removed settings are not used here; typecheck passes and the app starts",
+      "resolvedAt": "2026-12-24T15:12:23.929969Z"
+    },
+    {
+      "id": "0.430.0:eae37507",
+      "version": "0.430.0",
+      "title": "systemStream without tenancy global is refused at start",
+      "resolution": "not-applicable",
+      "reason": "systemStream, field rules in map form and the removed settings are not used here; typecheck passes and the app starts",
+      "resolvedAt": "2026-12-24T15:12:23.929969Z"
+    },
+    {
+      "id": "0.430.0:0f370c9f",
+      "version": "0.430.0",
+      "title": "Every list in the web has the reset button for search, sort, page size, facets and date range",
+      "resolution": "not-applicable",
+      "reason": "systemStream, field rules in map form and the removed settings are not used here; typecheck passes and the app starts",
+      "resolvedAt": "2026-12-24T15:12:23.929969Z"
+    },
+    {
+      "id": "0.430.0:aca6b0ac",
+      "version": "0.430.0",
+      "title": "Detail screens always refetch live, lists always have keyboard row navigation",
+      "resolution": "not-applicable",
+      "reason": "systemStream, field rules in map form and the removed settings are not used here; typecheck passes and the app starts",
+      "resolvedAt": "2026-12-24T15:12:23.929969Z"
     }
   ]
 }
