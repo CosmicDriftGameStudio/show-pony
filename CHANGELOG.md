@@ -3,6 +3,78 @@
 Kumiko upgrades of this app, written by `kumiko-upgrade --apply`. Newest first.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.430.0] - 2026-12-24
+
+### Changed
+
+- @cosmicdrift/kumiko-*: 0.430.0-next-20261224145713-c87d160 → 0.430.0
+
+## [0.430.0-next-20261224145713-c87d160] - 2026-12-24
+
+### Changed
+
+- @cosmicdrift/kumiko-*: 0.430.0-next-20261223181317-f49c299 → 0.430.0-next-20261224145713-c87d160
+
+### Breaking
+
+- 0.430.0 · A managed page opened without lang is served in English
+- 0.430.0 · The admin shell workspaces always have the ids tenant-admin and platform
+- 0.430.0 · Deleted rows stay until their retention period is over
+- 0.430.0 · The mailbox connect route is always /api/inbound-mail/connect
+- 0.430.0 · Filed entries in the folder manager always show the file icon
+- 0.430.0 · A document counts as expiring in the 30 days before its expiry date
+- 0.430.0 · A job run stuck at running is marked failed after 24 hours
+- 0.430.0 · The legal pages layout takes its styles only through css
+- 0.430.0 · Event dispatcher, projection rebuild and batched delete have fixed limits
+- 0.430.0 · The MFA routes answer with the status of the handler's error
+- 0.430.0 · Unique names, the console provider and the cache sync bus have fewer options
+- 0.430.0 · Field rules in map form require entity-mapped handlers, as role lists already do
+- 0.430.0 · systemStream without tenancy global is refused at start
+- 0.430.0 · unsafeProjectionUpsert no longer writes rows of another tenant
+- 0.430.0 · Type fields that nothing read are gone
+- 0.430.0 · Screen definitions have fewer options
+- 0.430.0 · Server bundle and few-shot corpus use fixed externals and scan folders
+- 0.430.0 · Unused fields of the codemod helpers and the entity-ref form field are gone
+- 0.430.0 · Every list in the web has the reset button for search, sort, page size, facets and date range
+- 0.430.0 · Every actionForm in a web drawer has Cancel in its footer
+- 0.430.0 · Detail screens always refetch live, lists always have keyboard row navigation
+- 0.430.0 · Record headers always show metrics as tiles
+- 0.430.0 · A form-wide error stays right above the buttons on every form
+- 0.430.0 · The unused disabledReasonVisible flag is removed
+- 0.430.0 · Shell, navigation and routing have fewer options
+- 0.430.0 · Widgets and primitives have fewer options
+- 0.430.0 · Form controller, live refetch and apex pages have fewer options
+
+### Manual migrations
+
+- [not-applicable] 0.430.0:284f1a4f · 0.430.0 · A managed page opened without lang is served in English
+- [not-applicable] 0.430.0:952f5f78 · 0.430.0 · The admin shell workspaces always have the ids tenant-admin and platform
+- [not-applicable] 0.430.0:bee2a5c3 · 0.430.0 · Deleted rows stay until their retention period is over
+- [not-applicable] 0.430.0:38625d73 · 0.430.0 · The mailbox connect route is always /api/inbound-mail/connect
+- [not-applicable] 0.430.0:ccbc9a2b · 0.430.0 · Filed entries in the folder manager always show the file icon
+- [not-applicable] 0.430.0:dceefdf8 · 0.430.0 · A document counts as expiring in the 30 days before its expiry date
+- [not-applicable] 0.430.0:4aaae4e1 · 0.430.0 · A job run stuck at running is marked failed after 24 hours
+- [not-applicable] 0.430.0:3dced920 · 0.430.0 · The legal pages layout takes its styles only through css
+- [not-applicable] 0.430.0:2e01393e · 0.430.0 · Event dispatcher, projection rebuild and batched delete have fixed limits
+- [not-applicable] 0.430.0:9979e9e5 · 0.430.0 · The MFA routes answer with the status of the handler's error
+- [not-applicable] 0.430.0:005b1469 · 0.430.0 · Unique names, the console provider and the cache sync bus have fewer options
+- [not-applicable] 0.430.0:100c552f · 0.430.0 · Field rules in map form require entity-mapped handlers, as role lists already do
+- [not-applicable] 0.430.0:eae37507 · 0.430.0 · systemStream without tenancy global is refused at start
+- [not-applicable] 0.430.0:2ba4a225 · 0.430.0 · unsafeProjectionUpsert no longer writes rows of another tenant
+- [not-applicable] 0.430.0:dd031f9e · 0.430.0 · Type fields that nothing read are gone
+- [not-applicable] 0.430.0:5d9c846f · 0.430.0 · Screen definitions have fewer options
+- [not-applicable] 0.430.0:defc4f9e · 0.430.0 · Server bundle and few-shot corpus use fixed externals and scan folders
+- [not-applicable] 0.430.0:abaa57cb · 0.430.0 · Unused fields of the codemod helpers and the entity-ref form field are gone
+- [not-applicable] 0.430.0:0f370c9f · 0.430.0 · Every list in the web has the reset button for search, sort, page size, facets and date range
+- [not-applicable] 0.430.0:5ed0437f · 0.430.0 · Every actionForm in a web drawer has Cancel in its footer
+- [not-applicable] 0.430.0:aca6b0ac · 0.430.0 · Detail screens always refetch live, lists always have keyboard row navigation
+- [not-applicable] 0.430.0:cc142ae7 · 0.430.0 · Record headers always show metrics as tiles
+- [not-applicable] 0.430.0:bef603f3 · 0.430.0 · A form-wide error stays right above the buttons on every form
+- [not-applicable] 0.430.0:e1747356 · 0.430.0 · The unused disabledReasonVisible flag is removed
+- [not-applicable] 0.430.0:65a751db · 0.430.0 · Shell, navigation and routing have fewer options
+- [not-applicable] 0.430.0:334109d9 · 0.430.0 · Widgets and primitives have fewer options
+- [not-applicable] 0.430.0:d3cab9f3 · 0.430.0 · Form controller, live refetch and apex pages have fewer options
+
 ## [0.430.0-next-20261223181317-f49c299] - 2026-12-23
 
 ### Changed
