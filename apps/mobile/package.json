@@ -11,8 +11,8 @@
     "bundle": "expo export --platform ios --platform android --output-dir .expo/export"
   },
   "dependencies": {
-    "@cosmicdrift/kumiko-locale-de": "0.430.0",
-    "@cosmicdrift/kumiko-renderer": "0.430.0",
+    "@cosmicdrift/kumiko-locale-de": "0.431.0-next-20261225095816-3db8676",
+    "@cosmicdrift/kumiko-renderer": "0.431.0-next-20261225095816-3db8676",
     "@expo/metro-runtime": "~58.0.18",
     "@react-native-community/blur": "^4.4.1",
     "@react-native-community/datetimepicker": "^9.3.0",

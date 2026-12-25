@@ -1,6 +1,6 @@
 {
-  "version": "0.430.0",
-  "appliedAt": "2026-12-24T20:44:35.747702Z",
+  "version": "0.431.0-next-20261225095816-3db8676",
+  "appliedAt": "2026-12-25T10:08:55.930789Z",
   "codemods": [
     {
       "version": "0.372.0",
@@ -91,6 +91,11 @@
       "version": "0.427.0",
       "codemod": "scripts/codemod/security-baseline-stack.ts",
       "title": "Scaffolded apps mount crypto-shredding, rate-limiting and audit next to sessions"
+    },
+    {
+      "version": "0.431.0",
+      "codemod": "scripts/codemod/ai-packages-scope.ts",
+      "title": "The AI, prompt store and OAuth server packages move to the @cosmicdrift scope"
     }
   ],
   "resolvedManual": [
@@ -4333,6 +4338,14 @@
       "resolution": "not-applicable",
       "reason": "systemStream, field rules in map form and the removed settings are not used here; typecheck passes and the app starts",
       "resolvedAt": "2026-12-24T15:12:23.929969Z"
+    },
+    {
+      "id": "0.431.0:7fe5e38d",
+      "version": "0.431.0",
+      "title": "The member list needs no client cell components; `MemberStatusCell` and `MemberRolesCell` are removed",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"MemberStatusCell\", \"MemberRolesCell\", \"MEMBER_STATUS_CELL_COMPONENT\", \"MEMBER_ROLES_CELL_COMPONENT\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-25T10:08:55.630177Z"
     }
   ]
 }
