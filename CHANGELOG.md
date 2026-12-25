@@ -3,6 +3,25 @@
 Kumiko upgrades of this app, written by `kumiko-upgrade --apply`. Newest first.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.431.0-next-20261225095816-3db8676] - 2026-12-25
+
+### Changed
+
+- @cosmicdrift/kumiko-*: 0.430.0 → 0.431.0-next-20261225095816-3db8676
+
+### Breaking
+
+- 0.431.0 · The member list needs no client cell components; `MemberStatusCell` and `MemberRolesCell` are removed
+- 0.431.0 · The AI, prompt store and OAuth server packages move to the @cosmicdrift scope
+
+### Manual migrations
+
+- [not-applicable] 0.431.0:7fe5e38d · 0.431.0 · The member list needs no client cell components; `MemberStatusCell` and `MemberRolesCell` are removed
+
+### Codemods applied
+
+- 0.431.0 · scripts/codemod/ai-packages-scope.ts · The AI, prompt store and OAuth server packages move to the @cosmicdrift scope
+
 ## [0.430.0] - 2026-12-24
 
 ### Changed
