@@ -3,6 +3,20 @@
 Kumiko upgrades of this app, written by `kumiko-upgrade --apply`. Newest first.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.431.0-next-20261228224057-008ae82] - 2026-12-28
+
+### Changed
+
+- @cosmicdrift/kumiko-*: 0.431.0-next-20261228195322-eba951c → 0.431.0-next-20261228224057-008ae82
+
+### Breaking
+
+- 0.431.0 · BrandingLogoTile has no letter prop any more
+
+### Codemods applied
+
+- 0.431.0 · scripts/codemod/branding-logo-tile-letter.ts · BrandingLogoTile has no letter prop any more
+
 ## [0.431.0-next-20261228195322-eba951c] - 2026-12-28
 
 ### Changed

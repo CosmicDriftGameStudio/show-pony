@@ -1,6 +1,6 @@
 {
-  "version": "0.431.0-next-20261228195322-eba951c",
-  "appliedAt": "2026-12-28T21:19:23.338804Z",
+  "version": "0.431.0-next-20261228224057-008ae82",
+  "appliedAt": "2026-12-28T22:53:28.848926Z",
   "codemods": [
     {
       "version": "0.372.0",
@@ -96,6 +96,11 @@
       "version": "0.431.0",
       "codemod": "scripts/codemod/ai-packages-scope.ts",
       "title": "The AI, prompt store and OAuth server packages move to the @cosmicdrift scope"
+    },
+    {
+      "version": "0.431.0",
+      "codemod": "scripts/codemod/branding-logo-tile-letter.ts",
+      "title": "BrandingLogoTile has no letter prop any more"
     }
   ],
   "resolvedManual": [
