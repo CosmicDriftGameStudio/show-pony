@@ -240,7 +240,7 @@ export const BILLING_SCENARIOS: readonly Scenario[] = [
       await tenant.seed("billing-subscription", { tier: "starter", status: "active" });
       await page.goto(`${APEX_URL}/host/billing`);
       await expect(page.getByTestId("billing-plans-panel")).toBeVisible();
-      await expect(page.getByTestId("billing-plan-card-starter")).toBeVisible();
+      await expect(page.getByRole("article", { name: "Starter" })).toContainText("Aktueller Tarif");
     },
   },
   {
@@ -254,10 +254,7 @@ export const BILLING_SCENARIOS: readonly Scenario[] = [
       await tenant.seed("billing-subscription", { tier: "pro", status: "cancelScheduled" });
       await page.goto(`${APEX_URL}/host/billing`);
       await expect(page.getByTestId("billing-plans-panel")).toBeVisible();
-      await expect(page.getByTestId("billing-plans-panel-cancel-scheduled")).toBeVisible();
-      await expect(
-        page.getByTestId("billing-plan-card-pro").getByRole("button", { name: "Abo reaktivieren" }),
-      ).toBeVisible();
+      await expect(page.getByRole("button", { name: "Kündigung zurücknehmen" })).toBeVisible();
     },
   },
   {
@@ -294,7 +291,7 @@ async function openRsvpMailEditor(page: Page, fixtures: ScenarioFixtures): Promi
 }
 
 // Mail templates of the host, edited in the document designer. The locale axis
-// runs en + de so both the labels and the translated example values are captured.
+// runs en + de so the translated example values are captured in both languages.
 export const DESIGNER_SCENARIOS: readonly Scenario[] = [
   {
     name: "host-templates",
@@ -307,27 +304,16 @@ export const DESIGNER_SCENARIOS: readonly Scenario[] = [
   },
   {
     name: "host-mail-editor",
-    description: "Mail editor — variable rail shows translated labels for the RSVP confirmation",
+    description:
+      "Mail editor of the RSVP confirmation with a preview filled with translated example values",
     flow: async (page, fixtures) => {
       await openRsvpMailEditor(page, fixtures);
       const rail = page.getByTestId("mail-editor-placeholders");
       await expect(rail).toContainText(EVENT_TITLE_LABEL);
       await expect(rail).toContainText(GUEST_ANSWER_LABEL);
-    },
-  },
-  {
-    name: "host-mail-preview",
-    description: "Mail editor preview mode — translated example values fill the placeholders",
-    flow: async (page, fixtures) => {
-      await openRsvpMailEditor(page, fixtures);
-      await page
-        .getByTestId("mail-mode-switch")
-        .getByRole("button", { name: /Preview|Vorschau/ })
-        .click();
-      await expect(page.getByTestId("mail-preview-side")).toBeVisible();
-      const frame = page.frameLocator('[data-testid="mail-preview-iframe"]');
-      await expect(frame.locator("body")).toContainText(EXAMPLE_EVENT_TITLE);
-      await expect(frame.locator("body")).toContainText(EXAMPLE_ANSWER);
+      const preview = page.frameLocator("iframe").locator("body");
+      await expect(preview).toContainText(EXAMPLE_EVENT_TITLE);
+      await expect(preview).toContainText(EXAMPLE_ANSWER);
     },
   },
 ];
