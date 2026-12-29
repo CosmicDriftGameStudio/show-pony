@@ -14,6 +14,7 @@ import {
 } from "@cosmicdrift/kumiko-bundled-features/billing-foundation";
 import { TierEngineHandlers } from "@cosmicdrift/kumiko-bundled-features/tier-engine";
 import { defineFeature, type FeatureDefinition } from "@cosmicdrift/kumiko-framework/engine";
+import { getTemporal } from "@cosmicdrift/kumiko-framework/time";
 import type { E2eExtraSeeder } from "@cosmicdrift/kumiko-testing/e2e/seed-route";
 import * as z from "zod";
 
@@ -78,7 +79,7 @@ export function createE2eBillingStubFeature(): FeatureDefinition {
 // subscription stays active (and the tenant keeps its paid tier) until the
 // current period actually ends, so this seeds a "subscription.updated"
 // event with a future cancelAt instead of "subscription.canceled".
-const CANCEL_AT_ISO = "2026-12-01T00:00:00Z";
+const CANCEL_AT_ISO = `${getTemporal().Now.zonedDateTimeISO("UTC").year + 1}-12-01T00:00:00Z`;
 
 const billingSubscriptionSeedSchema = z.object({
   tier: z.enum(STUB_TIERS),
