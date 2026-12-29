@@ -1,6 +1,6 @@
 {
-  "version": "0.431.0-next-20261225095816-3db8676",
-  "appliedAt": "2026-12-25T10:08:55.930789Z",
+  "version": "0.431.0",
+  "appliedAt": "2026-12-29T00:23:57.869714Z",
   "codemods": [
     {
       "version": "0.372.0",
@@ -96,6 +96,11 @@
       "version": "0.431.0",
       "codemod": "scripts/codemod/ai-packages-scope.ts",
       "title": "The AI, prompt store and OAuth server packages move to the @cosmicdrift scope"
+    },
+    {
+      "version": "0.431.0",
+      "codemod": "scripts/codemod/branding-logo-tile-letter.ts",
+      "title": "BrandingLogoTile has no letter prop any more"
     }
   ],
   "resolvedManual": [
@@ -4346,6 +4351,102 @@
       "resolution": "not-applicable",
       "reason": "no file in the app mentions \"MemberStatusCell\", \"MemberRolesCell\", \"MEMBER_STATUS_CELL_COMPONENT\", \"MEMBER_ROLES_CELL_COMPONENT\" (kumiko-upgrade affects scan)",
       "resolvedAt": "2026-12-25T10:08:55.630177Z"
+    },
+    {
+      "id": "0.431.0:4924c820",
+      "version": "0.431.0",
+      "title": "BrandingLogoTile has no letter prop any more",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"BrandingLogoTile\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-28T21:19:22.945762Z"
+    },
+    {
+      "id": "0.431.0:f8725511",
+      "version": "0.431.0",
+      "title": "Report a problem is one page with a conversation per report",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"createHelpdeskFeature\", \"HelpdeskOptions\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-28T21:19:22.945762Z"
+    },
+    {
+      "id": "0.431.0:7c6a7eaa",
+      "version": "0.431.0",
+      "title": "A guided page creates access tokens, and a mail warns before they expire",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"createPersonalAccessTokensFeature\", \"PersonalAccessTokensOptions\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-28T21:19:22.945762Z"
+    },
+    {
+      "id": "0.431.0:d95c6295",
+      "version": "0.431.0",
+      "title": "Sensitive fields cannot be mailed or auto-filled",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"apps with an actionForm whose mailto or fillOnChange names a sensitive\", \"writeOnly or password-format field\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-28T21:19:22.945762Z"
+    },
+    {
+      "id": "0.431.0:4e83f251",
+      "version": "0.431.0",
+      "title": "pagedListSchema no longer declares `search` unless you pass `searchable: true`",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"pagedListSchema\", \"pageRows\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-28T21:19:22.945762Z"
+    },
+    {
+      "id": "0.431.0:b9d92940",
+      "version": "0.431.0",
+      "title": "Mount aiProviderOpenAICompatTenantDataFeature next to tenant-lifecycle",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"apps mounting ai-provider-openai-compat together with tenant-lifecycle\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-28T21:19:22.945762Z"
+    },
+    {
+      "id": "0.431.0:a7ed945a",
+      "version": "0.431.0",
+      "title": "A color input cannot be marked required",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"custom screens that pass required to an Input of kind color\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-28T21:19:22.945762Z"
+    },
+    {
+      "id": "0.431.0:c3f462c6",
+      "version": "0.431.0",
+      "title": "Mount promptStoreTenantDataFeature next to tenant-lifecycle",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"apps mounting prompt-store together with tenant-lifecycle\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-28T21:19:22.945762Z"
+    },
+    {
+      "id": "0.431.0:614c7605",
+      "version": "0.431.0",
+      "title": "The raw prompt-template-version list and detail queries are removed",
+      "resolution": "not-applicable",
+      "reason": "no file in the app mentions \"callers of prompt-store:query:prompt-template-version:list or prompt-store:query:prompt-template-version:detail\" (kumiko-upgrade affects scan)",
+      "resolvedAt": "2026-12-28T21:19:22.945762Z"
+    },
+    {
+      "id": "0.431.0:d1c3025a",
+      "version": "0.431.0",
+      "title": "CapSpec.accentColor and the showLabel prop of CapUsageBar are gone",
+      "resolution": "not-applicable",
+      "reason": "the cap specs set no accentColor and no showLabel",
+      "resolvedAt": "2026-12-28T21:24:52.724894Z"
+    },
+    {
+      "id": "0.431.0:b4378fdf",
+      "version": "0.431.0",
+      "title": "A form whose every field is locked or hidden fails at boot without submitPrefilled",
+      "resolution": "migrated",
+      "reason": "boot validation passes with this version",
+      "resolvedAt": "2026-12-28T21:24:52.911923Z"
+    },
+    {
+      "id": "0.431.0:30eda05e",
+      "version": "0.431.0",
+      "title": "A row action that opens a record page without naming the record fails at boot",
+      "resolution": "migrated",
+      "reason": "boot validation passes with this version",
+      "resolvedAt": "2026-12-28T21:24:52.911923Z"
     }
   ]
 }

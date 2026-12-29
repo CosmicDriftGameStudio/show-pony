@@ -3,6 +3,62 @@
 Kumiko upgrades of this app, written by `kumiko-upgrade --apply`. Newest first.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.431.0] - 2026-12-29
+
+### Changed
+
+- @cosmicdrift/kumiko-*: 0.431.0-next-20261228224057-008ae82 → 0.431.0
+
+## [0.431.0-next-20261228224057-008ae82] - 2026-12-28
+
+### Changed
+
+- @cosmicdrift/kumiko-*: 0.431.0-next-20261228195322-eba951c → 0.431.0-next-20261228224057-008ae82
+
+### Breaking
+
+- 0.431.0 · BrandingLogoTile has no letter prop any more
+
+### Codemods applied
+
+- 0.431.0 · scripts/codemod/branding-logo-tile-letter.ts · BrandingLogoTile has no letter prop any more
+
+## [0.431.0-next-20261228195322-eba951c] - 2026-12-28
+
+### Changed
+
+- @cosmicdrift/kumiko-*: 0.431.0-next-20261225095816-3db8676 → 0.431.0-next-20261228195322-eba951c
+
+### Breaking
+
+- 0.431.0 · BrandingLogoTile has no letter prop any more
+- 0.431.0 · CapSpec.accentColor and the showLabel prop of CapUsageBar are gone
+- 0.431.0 · Report a problem is one page with a conversation per report
+- 0.431.0 · A guided page creates access tokens, and a mail warns before they expire
+- 0.431.0 · Sensitive fields cannot be mailed or auto-filled
+- 0.431.0 · A form whose every field is locked or hidden fails at boot without submitPrefilled
+- 0.431.0 · pagedListSchema no longer declares `search` unless you pass `searchable: true`
+- 0.431.0 · A row action that opens a record page without naming the record fails at boot
+- 0.431.0 · Mount aiProviderOpenAICompatTenantDataFeature next to tenant-lifecycle
+- 0.431.0 · A color input cannot be marked required
+- 0.431.0 · Mount promptStoreTenantDataFeature next to tenant-lifecycle
+- 0.431.0 · The raw prompt-template-version list and detail queries are removed
+
+### Manual migrations
+
+- [not-applicable] 0.431.0:4924c820 · 0.431.0 · BrandingLogoTile has no letter prop any more
+- [not-applicable] 0.431.0:d1c3025a · 0.431.0 · CapSpec.accentColor and the showLabel prop of CapUsageBar are gone
+- [not-applicable] 0.431.0:f8725511 · 0.431.0 · Report a problem is one page with a conversation per report
+- [not-applicable] 0.431.0:7c6a7eaa · 0.431.0 · A guided page creates access tokens, and a mail warns before they expire
+- [not-applicable] 0.431.0:d95c6295 · 0.431.0 · Sensitive fields cannot be mailed or auto-filled
+- [migrated] 0.431.0:b4378fdf · 0.431.0 · A form whose every field is locked or hidden fails at boot without submitPrefilled
+- [not-applicable] 0.431.0:4e83f251 · 0.431.0 · pagedListSchema no longer declares `search` unless you pass `searchable: true`
+- [migrated] 0.431.0:30eda05e · 0.431.0 · A row action that opens a record page without naming the record fails at boot
+- [not-applicable] 0.431.0:b9d92940 · 0.431.0 · Mount aiProviderOpenAICompatTenantDataFeature next to tenant-lifecycle
+- [not-applicable] 0.431.0:a7ed945a · 0.431.0 · A color input cannot be marked required
+- [not-applicable] 0.431.0:c3f462c6 · 0.431.0 · Mount promptStoreTenantDataFeature next to tenant-lifecycle
+- [not-applicable] 0.431.0:614c7605 · 0.431.0 · The raw prompt-template-version list and detail queries are removed
+
 ## [0.431.0-next-20261225095816-3db8676] - 2026-12-25
 
 ### Changed

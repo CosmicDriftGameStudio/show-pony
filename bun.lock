@@ -5,14 +5,14 @@
     "": {
       "name": "show-pony",
       "dependencies": {
-        "@cosmicdrift/kumiko-bundled-features": "0.431.0-next-20261225095816-3db8676",
-        "@cosmicdrift/kumiko-dev-server": "0.431.0-next-20261225095816-3db8676",
-        "@cosmicdrift/kumiko-document-designer": "0.431.0-next-20261225095816-3db8676",
-        "@cosmicdrift/kumiko-framework": "0.431.0-next-20261225095816-3db8676",
-        "@cosmicdrift/kumiko-locale-de": "0.431.0-next-20261225095816-3db8676",
-        "@cosmicdrift/kumiko-renderer": "0.431.0-next-20261225095816-3db8676",
-        "@cosmicdrift/kumiko-server-runtime": "0.431.0-next-20261225095816-3db8676",
-        "@cosmicdrift/kumiko-types": "0.431.0-next-20261225095816-3db8676",
+        "@cosmicdrift/kumiko-bundled-features": "0.431.0",
+        "@cosmicdrift/kumiko-dev-server": "0.431.0",
+        "@cosmicdrift/kumiko-document-designer": "0.431.0",
+        "@cosmicdrift/kumiko-framework": "0.431.0",
+        "@cosmicdrift/kumiko-locale-de": "0.431.0",
+        "@cosmicdrift/kumiko-renderer": "0.431.0",
+        "@cosmicdrift/kumiko-server-runtime": "0.431.0",
+        "@cosmicdrift/kumiko-types": "0.431.0",
         "meilisearch": "^0.64.0",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
@@ -20,9 +20,9 @@
       },
       "devDependencies": {
         "@biomejs/biome": "^2.6.11",
-        "@cosmicdrift/kumiko-cli": "0.431.0-next-20261225095816-3db8676",
-        "@cosmicdrift/kumiko-guards": "0.431.0-next-20261225095816-3db8676",
-        "@cosmicdrift/kumiko-testing": "0.431.0-next-20261225095816-3db8676",
+        "@cosmicdrift/kumiko-cli": "0.431.0",
+        "@cosmicdrift/kumiko-guards": "0.431.0",
+        "@cosmicdrift/kumiko-testing": "0.431.0",
         "@playwright/test": "^1.66.0",
         "@tailwindcss/cli": "^4.3.5",
         "@types/react": "^19.3.3",
@@ -41,6 +41,8 @@
     "react-dom": "19.3.1",
   },
   "packages": {
+    "@anthropic-ai/sdk": ["@anthropic-ai/sdk@0.137.0", "", { "dependencies": { "@opentelemetry/api": "^1.4.1", "json-schema-to-ts": "^3.1.1", "standardwebhooks": "^1.0.0" }, "peerDependencies": { "zod": "^3.25.0 || ^4.0.0" }, "optionalPeers": ["zod"], "bin": { "anthropic-ai-sdk": "bin/cli" } }, "sha512-YpEnbPz8kWF1BWthwUCnRhci7OvDLSUO8NFKoevoPkjNkK9CJeibZITgxr9vhqOP8Le61e5tNDHFTxw1dc6Png=="],
+
     "@babel/code-frame": ["@babel/code-frame@7.29.7", "", { "dependencies": { "@babel/helper-validator-identifier": "^7.29.7", "js-tokens": "^4.0.0", "picocolors": "^1.1.1" } }, "sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw=="],
 
     "@babel/helper-validator-identifier": ["@babel/helper-validator-identifier@7.29.7", "", {}, "sha512-qehxGkRj55h/ff8EMaJ+cYhyaKlHIxqYDn682wQD7RNp9UujOQsHog2uS0r2vzr4pW+sXf90NeeayjcNaX3fFg=="],
@@ -71,29 +73,39 @@
 
     "@colordx/core": ["@colordx/core@5.8.0", "", {}, "sha512-cG0QJAO6VkaRUlIb0zOzX9gfJgs1pjoOL9gZ/PK1kfvBs0GCkADu5oQh6gPxXgQnZ3gV575h+lQRC0NlMDTclA=="],
 
-    "@cosmicdrift/kumiko-bundled-features": ["@cosmicdrift/kumiko-bundled-features@0.431.0-next-20261225095816-3db8676", "", { "dependencies": { "@cosmicdrift/kumiko-framework": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-renderer": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-types": "0.431.0-next-20261225095816-3db8676", "@fontsource/arimo": "^5.3.1", "@fontsource/caladea": "^5.3.1", "@fontsource/carlito": "^5.3.1", "@fontsource/cousine": "^5.3.1", "@fontsource/tinos": "^5.3.1", "@node-rs/argon2": "^2.2.2", "@simplewebauthn/server": "^14.2.0", "@tiptap/core": "^3.35.2", "@tiptap/extension-link": "^3.35.2", "@tiptap/extension-list": "^3.35.2", "@tiptap/extension-table": "^3.35.2", "@tiptap/extensions": "^3.35.2", "@tiptap/html": "^3.35.2", "@tiptap/pm": "^3.35.2", "@tiptap/react": "^3.35.2", "@tiptap/starter-kit": "^3.35.2", "@types/qrcode": "^1.5.6", "clsx": "^2.1.1", "handlebars": "^4.7.10", "happy-dom": "^21.0.4", "hono": "^4.13.27", "html-to-text": "^10.0.1", "imapflow": "^1.7.8", "ioredis": "^5.11.1", "jose": "^6.3.1", "lucide-react": "^1.91.0", "mailparser": "^3.15.5", "marked": "^18.4.1", "mjml": "^5.4.1", "mollie-api-typescript": "1.13.4", "nodemailer": "^10.6.7", "pdf-lib": "1.17.1", "qrcode": "^1.5.4", "react": "^19.3.1", "react-dom": "^19.3.1", "sanitize-html": "^2.18.2", "sharp": "^0.35.6", "stripe": "^22.6.2", "tailwind-merge": "^3.7.3", "temporal-polyfill": "^0.3.2", "uuid": "^14.0.3", "zod": "^4.6.7" }, "peerDependencies": { "@cosmicdrift/kumiko-testing": "0.431.0-next-20261225095816-3db8676" }, "optionalPeers": ["@cosmicdrift/kumiko-testing"] }, "sha512-yoB1KaPKrrkk97hgyW3n4jLkt/FoDRdVEQ5ZGq038LQCRnA9vKRuGBVpnERcOrZAIX6MykuQ/dtoIBju+9Z2DA=="],
+    "@cosmicdrift/kumiko-ai-agent": ["@cosmicdrift/kumiko-ai-agent@0.431.0", "", { "dependencies": { "@cosmicdrift/kumiko-ai-foundation": "0.431.0", "@cosmicdrift/kumiko-bundled-features": "0.431.0", "@cosmicdrift/kumiko-framework": "0.431.0", "@cosmicdrift/kumiko-prompt-store": "0.431.0", "@cosmicdrift/kumiko-renderer": "0.431.0", "@cosmicdrift/kumiko-types": "0.431.0", "react": "^19.3.1", "sharp": "^0.35.6", "uuid": "^14.0.3", "zod": "^4.6.7" }, "peerDependencies": { "@cosmicdrift/kumiko-document-designer": "0.431.0" }, "optionalPeers": ["@cosmicdrift/kumiko-document-designer"] }, "sha512-yYMRWDUwAo+ezPy3IKCPfVmigvm0pRpf+/b0IRBHi824uMM5JfLukecVe1iv4UxbVkQGV3gTcE0wbYgfL6TchQ=="],
 
-    "@cosmicdrift/kumiko-cli": ["@cosmicdrift/kumiko-cli@0.431.0-next-20261225095816-3db8676", "", { "dependencies": { "@cosmicdrift/kumiko-bundled-features": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-dev-server": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-feature-ast": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-framework": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-guards": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-renderer": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-server-runtime": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-testing": "0.431.0-next-20261225095816-3db8676", "create-kumiko-app": "0.431.0-next-20261225095816-3db8676", "marked": "^18.4.1", "zod": "^4.6.7" }, "peerDependencies": { "sharp": "^0.35.6" }, "optionalPeers": ["sharp"], "bin": { "kumiko": "bin/cli.ts", "kumiko-upgrade": "bin/kumiko-upgrade.ts" } }, "sha512-dB1+M7SsREbdTfMMDfbcTTYQr7sH+HkTHHRvt3UrHR5tLkMk24NVYEVPrEa4OBerx5Uh+hnnVORFFa8YyMicIQ=="],
+    "@cosmicdrift/kumiko-ai-foundation": ["@cosmicdrift/kumiko-ai-foundation@0.431.0", "", { "dependencies": { "@cosmicdrift/kumiko-bundled-features": "0.431.0", "@cosmicdrift/kumiko-framework": "0.431.0", "@cosmicdrift/kumiko-types": "0.431.0", "zod": "^4.6.7" } }, "sha512-VHw136jRmNCl3Dlx5Lhz2PCon9eStfhmjuNzUs2aDCA6VfD1aPars2py4yu1f54kyRKfTZRY5z1GhbSlL6hQUg=="],
 
-    "@cosmicdrift/kumiko-dev-server": ["@cosmicdrift/kumiko-dev-server@0.431.0-next-20261225095816-3db8676", "", { "dependencies": { "@cosmicdrift/kumiko-bundled-features": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-feature-ast": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-framework": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-guards": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-renderer": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-server-runtime": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-testing": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-types": "0.431.0-next-20261225095816-3db8676", "ts-morph": "^28.0.0", "zod": "^4.6.7" }, "peerDependencies": { "bun-types": "^1.4.5" }, "bin": { "kumiko-dev": "bin/kumiko-dev.ts", "kumiko-build": "bin/kumiko-build.ts", "kumiko-schema": "bin/kumiko-schema.ts", "kumiko-upgrade": "bin/kumiko-upgrade.ts", "kumiko-init-deploy": "bin/kumiko-init-deploy.ts" } }, "sha512-QAVfJyfIxxvHqPmB+viniqXAZ7IpacWuze2PAXNwmPEWz51VFr+LsvHPZTutVDPxHZVeeNqjIQszWdmsOvoSsw=="],
+    "@cosmicdrift/kumiko-ai-provider-anthropic": ["@cosmicdrift/kumiko-ai-provider-anthropic@0.431.0", "", { "dependencies": { "@anthropic-ai/sdk": "^0.137.0", "@cosmicdrift/kumiko-ai-foundation": "0.431.0", "@cosmicdrift/kumiko-bundled-features": "0.431.0", "@cosmicdrift/kumiko-framework": "0.431.0" } }, "sha512-fReS51zLPslEOw190FwtvgRBvIMhinZJFxvUh0+ZLVPQh2mE1WG4KaYt8pj7ROwRBl2KeNEDmk65JX2fRI5bMQ=="],
 
-    "@cosmicdrift/kumiko-document-designer": ["@cosmicdrift/kumiko-document-designer@0.431.0-next-20261225095816-3db8676", "", { "dependencies": { "@cosmicdrift/kumiko-bundled-features": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-framework": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-renderer": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-types": "0.431.0-next-20261225095816-3db8676", "react": "^19.3.1" } }, "sha512-qDbC9c+Jdqvc81ABtflVx8g/Qr9/SqrYyd8LyAdQriRYv1VebEXmXBYVVaj+FC1XFshCacMxoJsHjLNxizSNlw=="],
+    "@cosmicdrift/kumiko-ai-provider-openai-compat": ["@cosmicdrift/kumiko-ai-provider-openai-compat@0.431.0", "", { "dependencies": { "@cosmicdrift/kumiko-ai-foundation": "0.431.0", "@cosmicdrift/kumiko-bundled-features": "0.431.0", "@cosmicdrift/kumiko-framework": "0.431.0", "zod": "^4.6.7" } }, "sha512-8+v2flqdwjYqaa1ZeSGlciE6yD2DdO+o4JOdT1SRVWE+CS9cqKUog3TN9Rmhn6DqGf3HN+joOHT4K0cHlXpgqA=="],
 
-    "@cosmicdrift/kumiko-feature-ast": ["@cosmicdrift/kumiko-feature-ast@0.431.0-next-20261225095816-3db8676", "", { "dependencies": { "@cosmicdrift/kumiko-framework": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-types": "0.431.0-next-20261225095816-3db8676", "ts-morph": "^28.0.0", "zod": "^4.6.7" } }, "sha512-f0yYqNCUOp54vEvAGMhD+xbFSzTK97UavlDOOEFEzlDrRUgvi9ZNmFe3xhG9HwAUMwRHivBrP74Wurz2TM7R7g=="],
+    "@cosmicdrift/kumiko-bundled-features": ["@cosmicdrift/kumiko-bundled-features@0.431.0", "", { "dependencies": { "@cosmicdrift/kumiko-framework": "0.431.0", "@cosmicdrift/kumiko-renderer": "0.431.0", "@cosmicdrift/kumiko-types": "0.431.0", "@fontsource/arimo": "^5.3.1", "@fontsource/caladea": "^5.3.1", "@fontsource/carlito": "^5.3.1", "@fontsource/cousine": "^5.3.1", "@fontsource/tinos": "^5.3.1", "@node-rs/argon2": "^2.2.2", "@simplewebauthn/server": "^14.2.0", "@tiptap/core": "^3.35.2", "@tiptap/extension-link": "^3.35.2", "@tiptap/extension-list": "^3.35.2", "@tiptap/extension-table": "^3.35.2", "@tiptap/extensions": "^3.35.2", "@tiptap/html": "^3.35.2", "@tiptap/pm": "^3.35.2", "@tiptap/react": "^3.35.2", "@tiptap/starter-kit": "^3.35.2", "@types/qrcode": "^1.5.6", "clsx": "^2.1.1", "handlebars": "^4.7.10", "happy-dom": "^21.0.4", "hono": "^4.13.27", "html-to-text": "^10.0.1", "imapflow": "^1.7.8", "ioredis": "^5.11.1", "jose": "^6.3.1", "lucide-react": "^1.91.0", "mailparser": "^3.15.5", "marked": "^18.4.1", "mjml": "^5.4.1", "mollie-api-typescript": "1.13.4", "nodemailer": "^10.6.7", "pdf-lib": "1.17.1", "qrcode": "^1.5.4", "react": "^19.3.1", "react-dom": "^19.3.1", "sanitize-html": "^2.18.2", "sharp": "^0.35.6", "stripe": "^22.6.2", "tailwind-merge": "^3.7.3", "temporal-polyfill": "^0.3.2", "uuid": "^14.0.3", "zod": "^4.6.7" }, "peerDependencies": { "@cosmicdrift/kumiko-testing": "0.431.0" }, "optionalPeers": ["@cosmicdrift/kumiko-testing"] }, "sha512-NaaHI6DrZhFh0DCLuEdtiKT6bSykWOzaJC9rJ377BJVCDfgPPHdNprI2NlnmFyOh3wn/zw6M29MtrUkcP9Aobw=="],
 
-    "@cosmicdrift/kumiko-framework": ["@cosmicdrift/kumiko-framework@0.431.0-next-20261225095816-3db8676", "", { "dependencies": { "@cosmicdrift/kumiko-types": "0.431.0-next-20261225095816-3db8676", "bullmq": "^5.81.6", "hono": "^4.13.27", "ioredis": "^5.11.1", "jose": "^6.3.1", "pino": "^10.4.0", "temporal-polyfill": "^0.3.2", "uuid": "^14.0.3", "write-excel-file": "^4.1.17", "zod": "^4.6.7" }, "peerDependencies": { "bun-types": "^1.4.5", "meilisearch": "^0.64.0" }, "optionalPeers": ["meilisearch"] }, "sha512-CVQ4FDvNzDSG8pDZ4jmAFcJu0i8wCF42/mr91IWg1sdUf9xw4m8jSJ8yp+GoAjAHRt1oPb9LViIAYuiMf6GxBw=="],
+    "@cosmicdrift/kumiko-cli": ["@cosmicdrift/kumiko-cli@0.431.0", "", { "dependencies": { "@cosmicdrift/kumiko-bundled-features": "0.431.0", "@cosmicdrift/kumiko-dev-server": "0.431.0", "@cosmicdrift/kumiko-feature-ast": "0.431.0", "@cosmicdrift/kumiko-framework": "0.431.0", "@cosmicdrift/kumiko-guards": "0.431.0", "@cosmicdrift/kumiko-renderer": "0.431.0", "@cosmicdrift/kumiko-server-runtime": "0.431.0", "@cosmicdrift/kumiko-testing": "0.431.0", "create-kumiko-app": "0.431.0", "marked": "^18.4.1", "zod": "^4.6.7" }, "peerDependencies": { "sharp": "^0.35.6" }, "optionalPeers": ["sharp"], "bin": { "kumiko": "bin/cli.ts", "kumiko-upgrade": "bin/kumiko-upgrade.ts" } }, "sha512-gaf0b7LINu5WWzMB4dKqjLkqCfPmsYB6iZyio4KcCEXJavbPhLvxZBkdzRNrchQihl/kOFCqI/+ZBmlfS0f5JQ=="],
 
-    "@cosmicdrift/kumiko-guards": ["@cosmicdrift/kumiko-guards@0.431.0-next-20261225095816-3db8676", "", { "dependencies": { "@cosmicdrift/kumiko-types": "0.431.0-next-20261225095816-3db8676", "ts-morph": "^28.0.0", "zod": "^4.6.7" }, "peerDependencies": { "@cosmicdrift/kumiko-framework": "0.431.0-next-20261225095816-3db8676" }, "optionalPeers": ["@cosmicdrift/kumiko-framework"], "bin": { "kumiko-guards": "src/cli.ts", "kumiko-pre-push": "src/pre-push.sh" } }, "sha512-JqUka9qLpwCSiaCxaM90PDytMOzwHEeBBZrhPZbiI50VsL0VOVGLLcx8JFQdorUr5RC0uMhvFrdej5U+Tbzi5g=="],
+    "@cosmicdrift/kumiko-dev-server": ["@cosmicdrift/kumiko-dev-server@0.431.0", "", { "dependencies": { "@cosmicdrift/kumiko-bundled-features": "0.431.0", "@cosmicdrift/kumiko-feature-ast": "0.431.0", "@cosmicdrift/kumiko-framework": "0.431.0", "@cosmicdrift/kumiko-guards": "0.431.0", "@cosmicdrift/kumiko-renderer": "0.431.0", "@cosmicdrift/kumiko-server-runtime": "0.431.0", "@cosmicdrift/kumiko-testing": "0.431.0", "@cosmicdrift/kumiko-types": "0.431.0", "ts-morph": "^28.0.0", "zod": "^4.6.7" }, "peerDependencies": { "bun-types": "^1.4.5" }, "bin": { "kumiko-dev": "bin/kumiko-dev.ts", "kumiko-build": "bin/kumiko-build.ts", "kumiko-schema": "bin/kumiko-schema.ts", "kumiko-upgrade": "bin/kumiko-upgrade.ts", "kumiko-init-deploy": "bin/kumiko-init-deploy.ts" } }, "sha512-bNRmLYRWrRJueFVwAttWPDOkMxitHz63TkDQTxD6ltXrdFie5eivMeuR88zwYiZBCZRs2SiRwM8zxmHI1pnTrw=="],
 
-    "@cosmicdrift/kumiko-locale-de": ["@cosmicdrift/kumiko-locale-de@0.431.0-next-20261225095816-3db8676", "", { "dependencies": { "@cosmicdrift/kumiko-framework": "0.431.0-next-20261225095816-3db8676" } }, "sha512-S5En7yCogBmeBiq0k56cEBKPk9niD0sBwvwav4Z8imNcV8LFg4h/ulPR4Zn+Q81Z6DysjMNAAk3qJmq5pnKOdg=="],
+    "@cosmicdrift/kumiko-document-designer": ["@cosmicdrift/kumiko-document-designer@0.431.0", "", { "dependencies": { "@cosmicdrift/kumiko-bundled-features": "0.431.0", "@cosmicdrift/kumiko-framework": "0.431.0", "@cosmicdrift/kumiko-renderer": "0.431.0", "@cosmicdrift/kumiko-types": "0.431.0", "react": "^19.3.1" } }, "sha512-iAgXZSp7v69Ow7q8FmNZHFxk38YF51V/UhaiR/RuHN4XOFV3hMjHErAxPK5FLLU79Exsytk9j9LzdOLMAZkT9w=="],
 
-    "@cosmicdrift/kumiko-renderer": ["@cosmicdrift/kumiko-renderer@0.431.0-next-20261225095816-3db8676", "", { "dependencies": { "@cosmicdrift/kumiko-framework": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-types": "0.431.0-next-20261225095816-3db8676", "@types/qrcode": "^1.5.6", "class-variance-authority": "^0.7.1", "clsx": "^2.1.1", "cmdk": "^1.1.1", "lucide-react": "^1.91.0", "pdfjs-dist": "6.5.438", "qrcode": "^1.5.4", "radix-ui": "^1.8.4", "react": "^19.3.1", "react-day-picker": "^10.0.3", "react-dom": "^19.3.1", "react-resizable-panels": "^4.27.3", "tailwind-merge": "^3.7.3", "temporal-polyfill": "^0.3.2", "zod": "^4.6.7" }, "peerDependencies": { "@react-native-community/datetimepicker": "^9.3.1", "@react-native-menu/menu": "^2.4.0", "@react-native-segmented-control/segmented-control": "^2.8.0", "@react-navigation/native": "^7.5.3", "@react-navigation/native-stack": "^7.21.2", "@tailwindcss/cli": "^4.3.5", "react-native": "~0.88.1", "react-native-gesture-handler": "~3.5.1", "react-native-haptic-feedback": "^3.0.0", "react-native-reanimated": "~4.8.1", "react-native-safe-area-context": "~5.11.1", "react-native-screens": "~4.31.0", "react-native-worklets": "~0.14.1", "sf-symbols-typescript": "^2.2.0", "tailwindcss": "^4.3.5" }, "optionalPeers": ["@react-native-community/datetimepicker", "@react-native-menu/menu", "@react-native-segmented-control/segmented-control", "@react-navigation/native", "@react-navigation/native-stack", "react-native", "react-native-gesture-handler", "react-native-haptic-feedback", "react-native-reanimated", "react-native-safe-area-context", "react-native-screens", "react-native-worklets", "sf-symbols-typescript"] }, "sha512-4CoU/L256xvUGxfoTCVgpYrssByGcc6pz1pM19PHuKT2CzyUqGWoo+ON/5Qc4IC43qHgk0bJMUaBRuFyBfMOyw=="],
+    "@cosmicdrift/kumiko-feature-ast": ["@cosmicdrift/kumiko-feature-ast@0.431.0", "", { "dependencies": { "@cosmicdrift/kumiko-framework": "0.431.0", "@cosmicdrift/kumiko-types": "0.431.0", "ts-morph": "^28.0.0", "zod": "^4.6.7" } }, "sha512-O2Ic4+zKEoFov3mAdob4Zf12ptwEbR+mgoSPfLAXKujG8Q5m/zyZUY3PgCNCRFcE5CoTM5zxIIwnUmAK+4tDdQ=="],
 
-    "@cosmicdrift/kumiko-server-runtime": ["@cosmicdrift/kumiko-server-runtime@0.431.0-next-20261225095816-3db8676", "", { "dependencies": { "@cosmicdrift/kumiko-bundled-features": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-framework": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-renderer": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-types": "0.431.0-next-20261225095816-3db8676", "ioredis": "^5.11.1", "temporal-polyfill": "^0.3.2", "zod": "^4.6.7" }, "peerDependencies": { "bun-types": "^1.4.5" } }, "sha512-jvQ02nFxTfsgDTPrAELiuKyDMQMfQ5EpgRQPe3G1sgIzVOAO8FmI/dTLMp+QRtLhBUvO1hxTl9wj+QwkMrSGsQ=="],
+    "@cosmicdrift/kumiko-framework": ["@cosmicdrift/kumiko-framework@0.431.0", "", { "dependencies": { "@cosmicdrift/kumiko-types": "0.431.0", "bullmq": "^5.81.6", "hono": "^4.13.27", "ioredis": "^5.11.1", "jose": "^6.3.1", "pino": "^10.4.0", "temporal-polyfill": "^0.3.2", "uuid": "^14.0.3", "write-excel-file": "^4.1.17", "zod": "^4.6.7" }, "peerDependencies": { "bun-types": "^1.4.5", "meilisearch": "^0.64.0" }, "optionalPeers": ["meilisearch"] }, "sha512-dM9CvHky1cKlhTpKZSTknDlLtdKuezgWzGXZjCY1ryxbmhlr4dpAhFfzgu/Nk6EFAkuI3JE2RA2DeQlKJn1JZw=="],
 
-    "@cosmicdrift/kumiko-testing": ["@cosmicdrift/kumiko-testing@0.431.0-next-20261225095816-3db8676", "", { "dependencies": { "@cosmicdrift/kumiko-framework": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-guards": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-types": "0.431.0-next-20261225095816-3db8676", "zod": "^4.6.7" }, "peerDependencies": { "@happy-dom/global-registrator": "^21.0.4", "@playwright/test": "^1.66.0", "@testing-library/dom": "^10.4.2", "@testing-library/react": "^16.3.3" }, "optionalPeers": ["@happy-dom/global-registrator", "@playwright/test", "@testing-library/dom", "@testing-library/react"], "bin": { "kumiko-testing": "bin/kumiko-testing.ts" } }, "sha512-Ih2xzXzvULM2u8Zy/nC4KQbGrkxoLn9X8dfur0wPGYbOa+orXx/zMCCZTf8c7sHrPtynSGdGIeM7hhcrgKGYfg=="],
+    "@cosmicdrift/kumiko-guards": ["@cosmicdrift/kumiko-guards@0.431.0", "", { "dependencies": { "@cosmicdrift/kumiko-types": "0.431.0", "ts-morph": "^28.0.0", "zod": "^4.6.7" }, "peerDependencies": { "@cosmicdrift/kumiko-framework": "0.431.0" }, "optionalPeers": ["@cosmicdrift/kumiko-framework"], "bin": { "kumiko-guards": "src/cli.ts", "kumiko-pre-push": "src/pre-push.sh" } }, "sha512-f0NQD4alcvBfA90EHISPApkT53sN+NZocmQxCR8+PbNB2aiMS9mY30Fq0fUNN2RVo1qfdlz57uOTgtd9fHGjrw=="],
 
-    "@cosmicdrift/kumiko-types": ["@cosmicdrift/kumiko-types@0.431.0-next-20261225095816-3db8676", "", { "peerDependencies": { "bun-types": "^1.4.5", "hono": "^4.13.27", "ioredis": "^5.11.1", "temporal-polyfill": "^0.3.2", "zod": "^4.6.7" }, "optionalPeers": ["ioredis"] }, "sha512-LM24UqbVZchrApHWWEIjZluinuL6noLBvOginr6UHsb7kt82339wPYnVxQ/Cah1jtwSYuBV7StPVfL1axkMCng=="],
+    "@cosmicdrift/kumiko-locale-de": ["@cosmicdrift/kumiko-locale-de@0.431.0", "", { "dependencies": { "@cosmicdrift/kumiko-framework": "0.431.0" } }, "sha512-kCZ3fL3ncqRGdunS9+ouMrfPu2K1X1n9Mamrul0GQLukZwn9rhfOG4dtcoWodCSo0yZ1XyjqDTUSOgZ4hKaG4Q=="],
+
+    "@cosmicdrift/kumiko-prompt-store": ["@cosmicdrift/kumiko-prompt-store@0.431.0", "", { "dependencies": { "@cosmicdrift/kumiko-ai-foundation": "0.431.0", "@cosmicdrift/kumiko-bundled-features": "0.431.0", "@cosmicdrift/kumiko-framework": "0.431.0", "@cosmicdrift/kumiko-renderer": "0.431.0", "react": "^19.3.1", "uuid": "^14.0.3", "zod": "^4.6.7" } }, "sha512-1eMSx9WM3Rv4AYMW2q/K0672wwdGoGbnwlHKaRQwo0ZHqBdj/LIm0Zc3yDdUOuNNdEkgZhEh4h3jHZ06TAr0kA=="],
+
+    "@cosmicdrift/kumiko-renderer": ["@cosmicdrift/kumiko-renderer@0.431.0", "", { "dependencies": { "@cosmicdrift/kumiko-framework": "0.431.0", "@cosmicdrift/kumiko-types": "0.431.0", "@types/qrcode": "^1.5.6", "class-variance-authority": "^0.7.1", "clsx": "^2.1.1", "cmdk": "^1.1.1", "lucide-react": "^1.91.0", "pdfjs-dist": "6.5.438", "qrcode": "^1.5.4", "radix-ui": "^1.8.4", "react": "^19.3.1", "react-day-picker": "^10.0.3", "react-dom": "^19.3.1", "react-resizable-panels": "^4.27.3", "tailwind-merge": "^3.7.3", "temporal-polyfill": "^0.3.2", "zod": "^4.6.7" }, "peerDependencies": { "@react-native-community/datetimepicker": "^9.3.1", "@react-native-menu/menu": "^2.4.0", "@react-native-segmented-control/segmented-control": "^2.8.0", "@react-navigation/native": "^7.5.3", "@react-navigation/native-stack": "^7.21.2", "@tailwindcss/cli": "^4.3.5", "react-native": "~0.88.1", "react-native-gesture-handler": "~3.5.1", "react-native-haptic-feedback": "^3.0.0", "react-native-reanimated": "~4.8.1", "react-native-safe-area-context": "~5.11.1", "react-native-screens": "~4.31.0", "react-native-worklets": "~0.14.1", "sf-symbols-typescript": "^2.2.0", "tailwindcss": "^4.3.5" }, "optionalPeers": ["@react-native-community/datetimepicker", "@react-native-menu/menu", "@react-native-segmented-control/segmented-control", "@react-navigation/native", "@react-navigation/native-stack", "react-native", "react-native-gesture-handler", "react-native-haptic-feedback", "react-native-reanimated", "react-native-safe-area-context", "react-native-screens", "react-native-worklets", "sf-symbols-typescript"] }, "sha512-GqwpRcEOWy0XCXTWgLLQ6GW11EOSLOPojtBOZtoFxT+cyaJaRXSCp5nmOwsP0kirw17vvxv+8lpeXppHQ0qfwA=="],
+
+    "@cosmicdrift/kumiko-server-runtime": ["@cosmicdrift/kumiko-server-runtime@0.431.0", "", { "dependencies": { "@cosmicdrift/kumiko-bundled-features": "0.431.0", "@cosmicdrift/kumiko-framework": "0.431.0", "@cosmicdrift/kumiko-renderer": "0.431.0", "@cosmicdrift/kumiko-types": "0.431.0", "ioredis": "^5.11.1", "temporal-polyfill": "^0.3.2", "zod": "^4.6.7" }, "peerDependencies": { "bun-types": "^1.4.5" } }, "sha512-D5VgvU346YBZZyzB1FpaHVxT+PxGa84cWMM6+Q6VHXGRfwvLGbJteWFDoRon8Bxp2e3OiXeXn6it5ZxokzWKzg=="],
+
+    "@cosmicdrift/kumiko-testing": ["@cosmicdrift/kumiko-testing@0.431.0", "", { "dependencies": { "@cosmicdrift/kumiko-framework": "0.431.0", "@cosmicdrift/kumiko-guards": "0.431.0", "@cosmicdrift/kumiko-types": "0.431.0", "zod": "^4.6.7" }, "peerDependencies": { "@happy-dom/global-registrator": "^21.0.4", "@playwright/test": "^1.66.0", "@testing-library/dom": "^10.4.2", "@testing-library/react": "^16.3.3" }, "optionalPeers": ["@happy-dom/global-registrator", "@playwright/test", "@testing-library/dom", "@testing-library/react"], "bin": { "kumiko-testing": "bin/kumiko-testing.ts" } }, "sha512-He/fVq77AL5WLb/2hmaR+Y7ihLKMc9akHH6uAbNr4Dyo3MQn/M903YZAMb5p7/Hhxzm1VsZ44WDNENKsVDhA5w=="],
+
+    "@cosmicdrift/kumiko-types": ["@cosmicdrift/kumiko-types@0.431.0", "", { "peerDependencies": { "bun-types": "^1.4.5", "hono": "^4.13.27", "ioredis": "^5.11.1", "temporal-polyfill": "^0.3.2", "zod": "^4.6.7" }, "optionalPeers": ["ioredis"] }, "sha512-hw8uErhjEU9AqoVCudzKHaFlDTiNr1pQ8Ylmw9ytqi3YRw7WTXsM2OX4eNpQ74/aXxp5wOCHLDQ9MaMIOT8JnA=="],
 
     "@date-fns/tz": ["@date-fns/tz@1.5.0", "", {}, "sha512-lwYN/vDPeNRULcepoE/LO2Pgx+7/RV+S9ARfbc9lr2DtGkOD7pAiruHvbR1RX3Qyf6ja47EWJDMsNK5vK08DJg=="],
 
@@ -286,6 +298,8 @@
     "@node-rs/argon2-win32-x64-msvc": ["@node-rs/argon2-win32-x64-msvc@2.2.2", "", { "os": "win32", "cpu": "x64" }, "sha512-dQOO9S4QKBaVul0Uyk/2quJc/OBeHNZRJP+GZZTy1A5kYIaAfIJGHUYLY6oFoAlcuLIkdFouLaHX3fCl8tZm/w=="],
 
     "@one-ini/wasm": ["@one-ini/wasm@0.2.1", "", {}, "sha512-TUqERXGNTifZ9y2g3wPxQrw3HpHv/02DsW3D90T9x0hhonrL1ZqpSmNrU2XkoIq0fP1N6gZfVQzy2Fw1ZvGBNg=="],
+
+    "@opentelemetry/api": ["@opentelemetry/api@1.10.0", "", {}, "sha512-lMkyes8iHrG+mk6WH7X70MdCLI2RS0FwNBY1PyQ8UemaijE2m5mv5A0Niy3HtbYTFrgkUEQjFMXmSAk2hQDuPQ=="],
 
     "@parcel/watcher": ["@parcel/watcher@2.6.0", "", { "dependencies": { "detect-libc": "^2.0.3", "is-glob": "^4.0.3", "node-addon-api": "^7.0.0", "picomatch": "^4.0.4" }, "optionalDependencies": { "@parcel/watcher-android-arm64": "2.6.0", "@parcel/watcher-darwin-arm64": "2.6.0", "@parcel/watcher-darwin-x64": "2.6.0", "@parcel/watcher-freebsd-x64": "2.6.0", "@parcel/watcher-linux-arm-glibc": "2.6.0", "@parcel/watcher-linux-arm-musl": "2.6.0", "@parcel/watcher-linux-arm64-glibc": "2.6.0", "@parcel/watcher-linux-arm64-musl": "2.6.0", "@parcel/watcher-linux-x64-glibc": "2.6.0", "@parcel/watcher-linux-x64-musl": "2.6.0", "@parcel/watcher-win32-arm64": "2.6.0", "@parcel/watcher-win32-x64": "2.6.0" }, "hasInstallScript": true }, "sha512-7FNeNl8NCE7aINx7WXiKQrPYZWC/hvrTsmk6zmxbI7LTXE7hVek/n8AfVgpe2y82zl3w0HvCHN0bVKMBoJcC0w=="],
 
@@ -725,7 +739,7 @@
 
     "crc32-stream": ["crc32-stream@7.0.1", "", { "dependencies": { "crc-32": "^1.2.0", "readable-stream": "^4.0.0" } }, "sha512-IBWsY8xznyQrcHn8h4bC8/4ErNke5elzgG8GcqF4RFPw6aHkWWRc7Tgw6upjaTX/CT/yQgqYENkxYsTYN+hW2g=="],
 
-    "create-kumiko-app": ["create-kumiko-app@0.431.0-next-20261225095816-3db8676", "", { "dependencies": { "@cosmicdrift/kumiko-dev-server": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-framework": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-server-runtime": "0.431.0-next-20261225095816-3db8676", "@cosmicdrift/kumiko-testing": "0.431.0-next-20261225095816-3db8676", "@inquirer/core": "^10.3.2", "@inquirer/prompts": "^7.10.1" }, "bin": { "create-kumiko-app": "bin/cli.ts" } }, "sha512-ZBbV/BYk7Ao0e9xzXciy2hRHc9koGMZX8w33lAzDBAkXdKF+0ysM7zws2R0DcmeXQ7TMlmjGF7/6zxvCOFvxPQ=="],
+    "create-kumiko-app": ["create-kumiko-app@0.431.0", "", { "dependencies": { "@cosmicdrift/kumiko-ai-agent": "0.431.0", "@cosmicdrift/kumiko-ai-foundation": "0.431.0", "@cosmicdrift/kumiko-ai-provider-anthropic": "0.431.0", "@cosmicdrift/kumiko-ai-provider-openai-compat": "0.431.0", "@cosmicdrift/kumiko-dev-server": "0.431.0", "@cosmicdrift/kumiko-framework": "0.431.0", "@cosmicdrift/kumiko-prompt-store": "0.431.0", "@cosmicdrift/kumiko-server-runtime": "0.431.0", "@cosmicdrift/kumiko-testing": "0.431.0", "@inquirer/core": "^10.3.2", "@inquirer/prompts": "^7.10.1" }, "bin": { "create-kumiko-app": "bin/cli.ts" } }, "sha512-0BBLpAGFlXbI8r2XEelWl5p7SgVK5QErKyWlOqiY8+CSXAmt9c4LVMix/gIUX5N+yWXJdtk0j9f1FDzd/cnJGg=="],
 
     "cron-parser": ["cron-parser@4.9.0", "", { "dependencies": { "luxon": "^3.2.1" } }, "sha512-p0SaNjrHOnQeR8/VnfGbmg9te2kfyYSQ7Sc/j/6DtPL3JQvKxmjO9TSjNFpujqV3vEYYBvNNvXSxzyksBWAx1Q=="],
 
@@ -823,7 +837,7 @@
 
     "get-nonce": ["get-nonce@1.0.1", "", {}, "sha512-FJhYRoDaiatfEkUK8HKlicmu/3SGFD51q3itKDGoSTysQJBnfOcxU5GxnhE1E6soB76MbT0MBtnKJuXyAx+96Q=="],
 
-    "glob": ["glob@13.0.6", "", { "dependencies": { "minimatch": "^10.2.2", "minipass": "^7.1.3", "path-scurry": "^2.0.2" } }, "sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw=="],
+    "glob": ["glob@13.0.7", "", { "dependencies": { "minimatch": "^10.2.2", "minipass": "^7.1.3", "path-scurry": "^2.0.2" } }, "sha512-wfsFgXQ8A3SEI9XGf7Nl3Y9l7ffSrGh7SUCT7vU/2CzYPep9kjxAn1S40F9OPKxAMGCVl7HtNlJhrCJUeUq83g=="],
 
     "graceful-fs": ["graceful-fs@4.2.11", "", {}, "sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ=="],
 
@@ -882,6 +896,8 @@
     "js-yaml": ["js-yaml@4.3.2", "", { "dependencies": { "argparse": "^2.0.1" }, "bin": { "js-yaml": "bin/js-yaml.js" } }, "sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA=="],
 
     "json-parse-even-better-errors": ["json-parse-even-better-errors@2.3.1", "", {}, "sha512-xyFwyhro/JEof6Ghe2iz2NcXoj2sloNsWr/XsERDK/oiPCfaNhl5ONfp+jQdAZRQQ0IJWNzH9zIZF7li91kh2w=="],
+
+    "json-schema-to-ts": ["json-schema-to-ts@3.1.1", "", { "dependencies": { "@babel/runtime": "^7.18.3", "ts-algebra": "^2.0.0" } }, "sha512-+DWg8jCJG2TEnpy7kOm/7/AxaYoaRbjVB4LFZLySZlWn8exGs3A4OLJR966cVvU26N7X9TWxl+Jsw7dzAqKT6g=="],
 
     "juice": ["juice@11.1.1", "", { "dependencies": { "cheerio": "1.0.0", "commander": "^12.1.0", "entities": "^7.0.0", "mensch": "^0.3.4", "slick": "^1.12.2", "web-resource-inliner": "^8.0.0" }, "bin": { "juice": "bin/juice" } }, "sha512-4SBfZqKcc6DrIS+5b/WiGoWaZsdUPBH+e6SbRlNjJpaIRtfoBhYReAtobIEW6mcLeFFDXLBJMuZwkJLkBJjs2w=="],
 
@@ -1161,7 +1177,7 @@
 
     "postcss-reduce-transforms": ["postcss-reduce-transforms@7.0.3", "", { "dependencies": { "postcss-value-parser": "^4.2.0" }, "peerDependencies": { "postcss": "^8.5.13" } }, "sha512-FXsnN9ZwcZTT8Yf8cAHA8qIGUXcX6WfLd9JoYhrdDfmvsVhhfqkkv7m4AC3rwFOfz+GzkUa87OCKF9dUcicd+g=="],
 
-    "postcss-selector-parser": ["postcss-selector-parser@7.1.6", "", { "dependencies": { "cssesc": "^3.0.0", "util-deprecate": "^1.0.2" } }, "sha512-7qASPzhKF2l2KLboRZux8CCTRMdGiV08vWmyKzPz22qZ7ZjQBOeY7rNzNoCLSUiftJ7HUq0GERHmxw/t0dCdMw=="],
+    "postcss-selector-parser": ["postcss-selector-parser@7.2.1", "", { "dependencies": { "util-deprecate": "^1.0.2" } }, "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ=="],
 
     "postcss-svgo": ["postcss-svgo@7.1.3", "", { "dependencies": { "postcss-value-parser": "^4.2.0", "svgo": "^4.0.1" }, "peerDependencies": { "postcss": "^8.5.13" } }, "sha512-2QfoFOYMcj8lwcVEf9WeTlkVIAm7u2QvOEhMzkQU3KUhhGX/l8hVV9EtjMv4iq3E9iI3OeeMN0YoMLbGusuigw=="],
 
@@ -1293,6 +1309,8 @@
 
     "standard-as-callback": ["standard-as-callback@2.1.0", "", {}, "sha512-qoRRSyROncaz1z0mvYqIE4lCd9p2R90i6GxW3uZv5ucSu8tU7B5HXUP1gG8pVZsYNVaXjk8ClXHPttLyxAL48A=="],
 
+    "standardwebhooks": ["standardwebhooks@1.4.2", "", {}, "sha512-o+vfJtMhDfyEYh9d8qdPcr4OWN7uhru7CARM+sGaGtvc4c8+Sc/tCCFIsixuZK+lGFexM1TRXY4rAKUe7QUHbA=="],
+
     "streamx": ["streamx@2.28.1", "", { "dependencies": { "events-universal": "^1.0.0", "fast-fifo": "^1.3.2", "text-decoder": "^1.1.0" } }, "sha512-zEzXb0s5Cds7tqMH6rhZ05lcJydCWiQPEwiNngVqzsxCc962vLY4Uw+mW7od8kDH258k2Uz/JrOkdIAAhSh9VA=="],
 
     "string-width": ["string-width@4.2.3", "", { "dependencies": { "emoji-regex": "^8.0.0", "is-fullwidth-code-point": "^3.0.0", "strip-ansi": "^6.0.1" } }, "sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g=="],
@@ -1328,6 +1346,8 @@
     "tinyglobby": ["tinyglobby@0.2.17", "", { "dependencies": { "fdir": "^6.5.0", "picomatch": "^4.0.4" } }, "sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g=="],
 
     "tlds": ["tlds@1.261.0", "", { "bin": { "tlds": "bin.js" } }, "sha512-QXqwfEl9ddlGBaRFXIvNKK6OhipSiLXuRuLJX5DErz0o0Q0rYxulWLdFryTkV5PkdZct5iMInwYEGe/eR++1AA=="],
+
+    "ts-algebra": ["ts-algebra@2.0.0", "", {}, "sha512-FPAhNPFMrkwz76P7cdjdmiShwMynZYN6SgOujD1urY4oNm80Ou9oMdmbR45LotcKOXoy7wSmHkRFE6Mxbrhefw=="],
 
     "ts-morph": ["ts-morph@28.0.0", "", { "dependencies": { "@ts-morph/common": "~0.29.0", "code-block-writer": "^13.0.3" } }, "sha512-Wp3tnZ2bzwxyTZMtgWVzXDfm7lB1Drz+y9DmmYH/L702PQhPyVrp3pkou3yIz4qjS14GY9kcpmLiOOMvl8oG1g=="],
 
